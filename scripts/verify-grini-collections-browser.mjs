@@ -139,6 +139,9 @@ try {
         if (Number(card?.dataset?.collectionCount || 0) !== count) return false;
         const editorial = card.classList.contains('is-unified-place')
           && card.classList.contains('is-place-sheet-direct');
+        // This closeout asserts Grini's canonical editorial placement below.
+        // Do not accept transitional legacy rounds before that surface mounts.
+        if (!editorial) return false;
         return collections.every(({ iconId, id }) => {
           const el = document.getElementById(iconId);
           if (!(el instanceof HTMLElement)) return false;
@@ -314,7 +317,12 @@ try {
       });
 
       const popupRoot = page.locator('.hg-popup.placecard-round-popup.visible');
-      await page.waitForFunction(()=>[...document.querySelectorAll('.hg-popup.placecard-round-popup.visible img')].every(img=>img.complete&&img.naturalWidth>0),null,{timeout:30000});
+      await page.waitForFunction(()=>{
+        // makePopup adds .visible on the next animation frame. An empty
+        // image query must not make a not-yet-visible popup look ready.
+        const popup = document.querySelector('.hg-popup.placecard-round-popup.visible');
+        return popup instanceof HTMLElement && [...popup.querySelectorAll('img')].every(img=>img.complete&&img.naturalWidth>0);
+      },null,{timeout:30000});
       if(expected.id === 'people') {
         // Reviewed context rows should not create a second, redundant relation
         // section. The canonical supplement still owns two source links.

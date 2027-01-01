@@ -98,3 +98,5 @@ test('standalone Fagverk photo credit renders translated transformation with exa
   assert.deepEqual(p,before);
  }finally{w.close();}
 });
+
+import "./criciuma-pt-diagram-renderer.test.mjs";

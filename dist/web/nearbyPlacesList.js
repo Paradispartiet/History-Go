@@ -93,7 +93,9 @@
     return parts;
   }
   function createPlaceItem(place, selection, visited) {
+    var _a, _b;
     const image = place.image || place.cardImage || place.popupImage || "";
+    const badgeImage = ((_b = (_a = win.DataHub) == null ? void 0 : _a.getBadgeImagePath) == null ? void 0 : _b.call(_a, place.category)) || "";
     const item = document.createElement("button");
     item.type = "button";
     item.className = "nearby-item";
@@ -104,10 +106,8 @@
     item.innerHTML = `
     <span class="nearby-thumbWrap${image ? "" : " hg-image-missing"}">
       ${image ? `<img class="nearby-thumb" src="${escapeHTML(image)}" alt="" loading="lazy" decoding="async">` : ""}
-      <img class="nearby-badge"
-           src="bilder/merker/${escapeHTML(place.category)}.PNG"
-           loading="lazy" decoding="async"
-           alt="">
+      ${badgeImage ? `<img class="nearby-badge" src="${escapeHTML(badgeImage)}"
+           loading="lazy" decoding="async" alt="">` : ""}
     </span>
     <span class="nearby-content">
       <span class="nearby-title">${escapeHTML(place.name)}</span>
@@ -115,8 +115,8 @@
     </span>
   `;
     item.addEventListener("click", () => {
-      var _a, _b;
-      void ((_b = (_a = win.HGPlaceOpen) == null ? void 0 : _a.preload) == null ? void 0 : _b.call(_a, place));
+      var _a2, _b2;
+      void ((_b2 = (_a2 = win.HGPlaceOpen) == null ? void 0 : _a2.preload) == null ? void 0 : _b2.call(_a2, place));
       routeToPlace(place.id);
     });
     return item;
@@ -155,7 +155,10 @@
       page,
       resultCount,
       createRenderSignature({ ...selection, items }),
-      items.map((place) => Boolean(visited[place.id]))
+      items.map((place) => {
+        var _a2, _b2;
+        return [Boolean(visited[place.id]), ((_b2 = (_a2 = win.DataHub) == null ? void 0 : _a2.getBadgeImagePath) == null ? void 0 : _b2.call(_a2, place.category)) || ""];
+      })
     ]);
     if (listEl.dataset.renderSignature === renderSignature) return;
     listEl.dataset.renderSignature = renderSignature;
@@ -198,4 +201,5 @@
   var api = { render, setSearch };
   win.HGNearbyPlacesList = api;
   win.renderNearbyPlaces = render;
+  win.addEventListener("hg:badgeCatalogReady", render);
 })();

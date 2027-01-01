@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "789cf1f5455b4b8077302987615cbe1d2e9c0a3050ed2c71ae8d43aff9c4eee0",
-    "popupDesc": "13781d57b65367f65eda634c4e35413930b3116694e940b71fd9bcb8bf060765"
+    "desc": "2236708490c789734e0c82d73413e13c9eeb9a9b5390e965a3b7b277dec8dbe1",
+    "popupDesc": "4af3622d28cafa57cdfffe597ccd410e39f32b96278930155604d1b6058a3233"
   },
   "claims": [
     {
@@ -252,6 +252,54 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_a_vida_portuguesa_chiado_tom_figures",
+      "claim": "Desember 2024 gjenutgivelse Bonecos de TOM etter Thomaz de Mello, etter rettighetserverv og tilgang til originaltegninger og uferdige trefigurer.",
+      "sourceUrl": "https://www.avidaportuguesa.com/pt/sobre/cronologia",
+      "sourceLocation": "A Vida Portuguesa, Cronologia, dezembro 2024",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_a_vida_portuguesa_chiado_book2025",
+      "claim": "Januar 2025 ny portugisisk-engelsk bok om ca. 40 produkter og merker, illustrert av Jorge Colombo.",
+      "sourceUrl": "https://www.avidaportuguesa.com/pt/sobre/cronologia",
+      "sourceLocation": "A Vida Portuguesa, Cronologia, janeiro 2025",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_a_vida_portuguesa_chiado_melamine",
+      "claim": "Januar 2025 samarbeid med Faplana om fargeblandinger i melamin fremstilt med kompresjonsmetode.",
+      "sourceUrl": "https://www.avidaportuguesa.com/pt/sobre/cronologia",
+      "sourceLocation": "A Vida Portuguesa, Cronologia, janeiro 2025",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_a_vida_portuguesa_chiado_new_york",
+      "claim": "8. januar–10. mars 2025 midlertidig MoMA Design Store-presentasjon; 7. mars foredragsprogram ved Pratt Institute.",
+      "sourceUrl": "https://www.avidaportuguesa.com/pt/sobre/cronologia",
+      "sourceLocation": "A Vida Portuguesa, Cronologia, janeiro a março 2025",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -260,14 +308,20 @@
         "sentence": 1,
         "claimIds": [
           "claim_lisbon_a_vida_portuguesa_chiado_identity",
-          "claim_lisbon_a_vida_portuguesa_chiado_goods"
+          "claim_lisbon_a_vida_portuguesa_chiado_packaging"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_a_vida_portuguesa_chiado_identity",
-          "claim_lisbon_a_vida_portuguesa_chiado_moved"
+          "claim_lisbon_a_vida_portuguesa_chiado_portas_research"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_a_vida_portuguesa_chiado_moved",
+          "claim_lisbon_a_vida_portuguesa_chiado_ferin"
         ]
       }
     ],
@@ -384,6 +438,25 @@
         "sentence": 19,
         "claimIds": [
           "claim_lisbon_a_vida_portuguesa_chiado_design_week"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_a_vida_portuguesa_chiado_tom_figures"
+        ]
+      },
+      {
+        "sentence": 21,
+        "claimIds": [
+          "claim_lisbon_a_vida_portuguesa_chiado_book2025",
+          "claim_lisbon_a_vida_portuguesa_chiado_melamine"
+        ]
+      },
+      {
+        "sentence": 22,
+        "claimIds": [
+          "claim_lisbon_a_vida_portuguesa_chiado_new_york"
         ]
       }
     ]
@@ -560,31 +633,40 @@
           "claim_lisbon_a_vida_portuguesa_chiado_design_week"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hvilket materiale ble brukt i samarbeidet med Faplana i 2025?",
+        "answer": "Melamin.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_a_vida_portuguesa_chiado_melamine"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Elleve nye direkte primærkildebelegg; korrigerte eksisterende etableringsclaim til mai 2007 etter kronologi. Skilt tidligere Férin, første Anchieta-butikk og trinnvis gjenåpning i 2024; Design Week dokumenterer annonsert program, ikke bekreftet gjennomføring."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk med konkrete personer, bokbinderi og materialkultur; historisk kommunefoto kun som kildelenke. Ingen kart-, GPS-, adgangs-, quiz- eller bildeendring."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 19,
-      "total": 19
+      "verified": 23,
+      "total": 23
     },
     "factualReview": "passed",
     "editorialReview": "passed",

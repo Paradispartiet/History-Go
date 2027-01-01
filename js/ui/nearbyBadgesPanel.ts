@@ -15,6 +15,7 @@ type RuntimeI18n = {
 type RuntimeWindow = Window & typeof globalThis & {
   HG_I18N?: RuntimeI18n;
   CATEGORY_LIST?: CategoryDefinition[];
+  DataHub?: { getBadgeImagePath?: (category: unknown) => string };
   HGNearbyFilters?: NearbyFiltersApi;
   HGNearbyBadgesPanel?: NearbyBadgesPanelApi;
   updateNearbyBadgeFilterButton?: () => void;
@@ -121,13 +122,11 @@ function render(): void {
   box.innerHTML = summaryHtml + categories.map(category => {
     const id = escapeHTML(category.id);
     const name = escapeHTML(category.name);
+    const badgeImage = win.DataHub?.getBadgeImagePath?.(category.id) || "";
     return `
       <button class="chip ghost" data-badge-id="${id}" style="justify-content:flex-start;width:100%;">
-        <img src="bilder/merker/${id}.PNG"
-             alt=""
-             loading="lazy"
-             decoding="async"
-             style="width:18px;height:18px;margin-right:8px;border-radius:4px;">
+        ${badgeImage ? `<img src="${escapeHTML(badgeImage)}" alt="" loading="lazy" decoding="async"
+             style="width:18px;height:18px;margin-right:8px;border-radius:4px;">` : `<span aria-hidden="true" style="margin-right:8px;">${escapeHTML(category.icon || "🏅")}</span>`}
         ${name}
       </button>
     `;
@@ -137,3 +136,4 @@ function render(): void {
 const api: NearbyBadgesPanelApi = { render };
 win.HGNearbyBadgesPanel = api;
 win.renderLeftBadges = render;
+win.addEventListener("hg:badgeCatalogReady", render);

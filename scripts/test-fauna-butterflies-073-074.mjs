@@ -1,3 +1,4 @@
+import { assertFaunaSourceRuntimeParity } from "./lib/fauna-source-runtime-contract.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -9,8 +10,7 @@ const reg=ctx.window.HG_NATURE_FAUNA_APPROVED;assert.equal(reg.count,82);
 const source=json("data/natur/fauna/sommerfugler_oslo.json");assert.equal(source.length,11);
 const runtime=json("data/runtime/nature-all.json").groups.fauna.flatMap(json);
 const flat=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flat(x.items):[x]);
-assert.equal(flat(runtime).length,446);
-assert.equal(new Set(flat(runtime).map(x=>x.id)).size,446);
+assertFaunaSourceRuntimeParity(json);
 const legacy=json("data/natur/fauna/insekter_sommerfugler_og_larver.json")[0].items;
 for(const [n,slug,latin,sha] of [
  [73,"neslesommerfugl","Aglais urticae","f2f68520b12f3c9241f0f2883723304fd57d4dd6"],

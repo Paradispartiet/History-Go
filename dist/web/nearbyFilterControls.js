@@ -92,7 +92,7 @@
     (_b = (_a = win.HGLeftPanelMode) == null ? void 0 : _a.updateControlVisibility) == null ? void 0 : _b.call(_a);
   }
   function updateBadgeFilterButton() {
-    var _a, _b, _c, _d;
+    var _a, _b, _c, _d, _e, _f;
     if (!badgeFilterButton) return;
     if (getMode() === "nature") {
       updateVisibility();
@@ -108,7 +108,17 @@
       updateVisibility();
       return;
     }
-    badgeFilterButton.innerHTML = `<img src="bilder/merker/${category.id}.PNG" alt="" loading="lazy" decoding="async" style="width:22px;height:22px;object-fit:contain;display:block;">`;
+    const badgeImage = ((_f = (_e = win.DataHub) == null ? void 0 : _e.getBadgeImagePath) == null ? void 0 : _f.call(_e, category.id)) || "";
+    badgeFilterButton.textContent = category.icon || "\u{1F3C5}";
+    if (badgeImage) {
+      const img = document.createElement("img");
+      img.src = badgeImage;
+      img.alt = "";
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.style.cssText = "width:22px;height:22px;object-fit:contain;display:block;";
+      badgeFilterButton.replaceChildren(img);
+    }
     const label = tfUI(
       "ui.badges.badgeFilterCategory",
       "Badgefilter: {category}",
@@ -231,6 +241,7 @@
   win.HGNearbyFilterControls = api;
   win.updateNearbyFilterButton = updateFilterButton;
   win.updateNearbyBadgeFilterButton = updateBadgeFilterButton;
+  win.addEventListener("hg:badgeCatalogReady", updateBadgeFilterButton);
   win.updateNearbyFavoritesFilterButton = updateFavoritesFilterButton;
   win.updateNearbySortButton = updateSortButton;
 })();

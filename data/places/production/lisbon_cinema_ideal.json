@@ -20,8 +20,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "40bb2d83b3b3757aa84d6935bc658b10af7d0b197f8b04915e3d133a26f5e9d6",
-    "popupDesc": "ad8213052518c572463c65d4730729ad37f009a408c896fcaa4a17379acb51ea"
+    "desc": "3df37424882240a9a64b81d5e5d4099d3b72d9a2f7227a1ef33d599e813da07b",
+    "popupDesc": "4a06b7bddbe4e9c55f103bb9806b7f33f1aaaa26f162074aebfbc5a2fd9e2d99"
   },
   "claims": [
     {
@@ -245,6 +245,42 @@
       "independentSourceUrls": [
         "https://www.cinemaidealemcasa.pt/historia/"
       ]
+    },
+    {
+      "id": "claim_lisbon_cinema_ideal_medal2024",
+      "claim": "Kulturminister Dalila Rodrigues tildelte Cinema Ideal Medalha de Mérito Cultural i 2024 og fremhevet arbeidet siden 28.08.2014 med portugisisk, europeisk og uavhengig kino.",
+      "sourceUrl": "https://portugal.gov.pt/gc24/comunicacao/noticias/atribuida-medalha-de-merito-cultural-ao-cinema-ideal",
+      "sourceLocation": "Governo de Portugal, Atribuída Medalha de Mérito Cultural ao Cinema Ideal, 2024",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_cinema_ideal_diario_screening",
+      "claim": "Frank Saalfelds Diário de Lisboa, O Legado ble presentert på Cinema Ideal 09.04.2026 i samarbeid mellom Memórias de Lisboa og Hemeroteca Municipal.",
+      "sourceUrl": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/a-cidade-voltou-a-dar-voz-ao-diario-de-lisboa",
+      "sourceLocation": "Câmara Municipal de Lisboa, A cidade voltou a dar voz ao Diário de Lisboa, 09.04.2026",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_cinema_ideal_oral_history",
+      "claim": "Prosjektet intervjuet 22 personer, blant annet journalister, lesere og familie av tidligere eiere, som muntlig historie knyttet til avisen og Bairro Alto.",
+      "sourceUrl": "https://www.lisboa.pt/cidade-informa/noticias/detalhe/a-cidade-voltou-a-dar-voz-ao-diario-de-lisboa",
+      "sourceLocation": "Câmara Municipal de Lisboa, A cidade voltou a dar voz ao Diário de Lisboa, 09.04.2026",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -253,8 +289,7 @@
         "sentence": 1,
         "claimIds": [
           "claim_lisbon_cinema_ideal_identity",
-          "claim_lisbon_cinema_ideal_opened",
-          "claim_lisbon_cinema_ideal_names"
+          "claim_lisbon_cinema_ideal_opened"
         ]
       },
       {
@@ -267,7 +302,8 @@
       {
         "sentence": 3,
         "claimIds": [
-          "claim_lisbon_cinema_ideal_festival"
+          "claim_lisbon_cinema_ideal_festival",
+          "claim_lisbon_cinema_ideal_diario_screening"
         ]
       }
     ],
@@ -383,6 +419,24 @@
           "claim_lisbon_cinema_ideal_reopened",
           "claim_lisbon_cinema_ideal_festival",
           "claim_lisbon_cinema_ideal_six"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_cinema_ideal_medal2024"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_cinema_ideal_diario_screening"
+        ]
+      },
+      {
+        "sentence": 21,
+        "claimIds": [
+          "claim_lisbon_cinema_ideal_oral_history"
         ]
       }
     ]
@@ -541,31 +595,40 @@
           "claim_lisbon_cinema_ideal_heritage_mention"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hvilken avis var tema for dokumentaren som ble presentert på Cinema Ideal i april 2026?",
+        "answer": "Diário de Lisboa.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_cinema_ideal_diario_screening"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Eksisterende ICA/Doclisboa-belegg bevart; direkte HTTP200 arkitekt, Gulbenkian, ICA og Europa Cinemas, åtte nye påstander kildebelagt. Program omtalt som annonsert; avvik i eksakt tidligere årstall og kapasitet holdt utenfor."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, tre nye tematiske arkitekturavsnitt, kildebelegg til hver ny setning; ingen besøks- eller GPS-påstand. Tidligere AI-illustrasjoner bevart."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 18,
-      "total": 18
+      "verified": 21,
+      "total": 21
     },
     "factualReview": "passed",
     "editorialReview": "passed",

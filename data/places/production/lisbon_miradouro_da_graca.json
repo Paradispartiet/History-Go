@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "daeafff9fe6c8572492f0bfd3f85bba8d3b570f28eca547d7271b47f62fb6633",
-    "popupDesc": "d05ddefe64479373656e909e60c61d7a309262e72f5f996f7f1a707ce095f58e"
+    "desc": "c8057c7d88aca92b5275753d1d1cd14486bbf774f2896c046a35839055f06597",
+    "popupDesc": "ddb8d9d1358ec6b3ec0e17013a327bb2f0827243b19744e089c102a23adeeda8"
   },
   "claims": [
     {
@@ -178,6 +178,54 @@
         "https://arquivos.rtp.pt/conteudos/cerimonia-da-trasladacao-de-sophia/",
         "https://www.panteaonacional.gov.pt/homenageados/sophia-de-mello-breyner-andresen"
       ]
+    },
+    {
+      "id": "claim_lisbon_miradouro_da_graca_landscape",
+      "claim": "Miradouro ligger i forlengelsen av klosterfasaden med lite kirke­fortorg og pinjer (pinheiros-mansos).",
+      "sourceUrl": "https://pdn-patrimonia.unicaen.fr/iejp/portugal/PTIEJP_Lisboa.xml/PTIEJP_Lisboa_J83.html",
+      "sourceLocation": "Inventário de jardins e paisagens em Portugal, Lisboa J83, Descrição/História",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_miradouro_da_graca_neighbourhood",
+      "claim": "NOVA-ruten beskriver uregelmessige kvartaler, ulik alder og arbeiderboliger i den historiske bydelen Graça.",
+      "sourceUrl": "https://maislisboa.fcsh.unl.pt/graca-estado-graca/",
+      "sourceLocation": "NOVA FCSH, Graça em estado de graça, entrada do roteiro",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_miradouro_da_graca_botequim",
+      "claim": "Natália Correia etablerte Botequim da Liberdade i 1968 i Largo da Graça, med litterære og politiske samtaler; David Mourão-Ferreira og José Cardoso Pires nevnes.",
+      "sourceUrl": "https://maislisboa.fcsh.unl.pt/graca-estado-graca/",
+      "sourceLocation": "NOVA FCSH, Graça em estado de graça, Vila Sousa",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_miradouro_da_graca_monicas",
+      "claim": "Convento de Santa Mónica ble etter 1834 brukt som casa de correção og fra 1917 som kvinnefengsel.",
+      "sourceUrl": "https://maislisboa.fcsh.unl.pt/graca-estado-graca/",
+      "sourceLocation": "NOVA FCSH, Graça em estado de graça, Travessa das Mónicas",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -186,14 +234,16 @@
         "sentence": 1,
         "claimIds": [
           "claim_lisbon_miradouro_da_graca_s01",
-          "claim_lisbon_miradouro_da_graca_s02"
+          "claim_lisbon_miradouro_da_graca_s02",
+          "claim_lisbon_miradouro_da_graca_landscape"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_miradouro_da_graca_s10",
-          "claim_lisbon_miradouro_da_graca_s11"
+          "claim_lisbon_miradouro_da_graca_s11",
+          "claim_lisbon_miradouro_da_graca_botequim"
         ]
       }
     ],
@@ -268,6 +318,30 @@
         "sentence": 12,
         "claimIds": [
           "claim_lisbon_miradouro_da_graca_s12"
+        ]
+      },
+      {
+        "sentence": 13,
+        "claimIds": [
+          "claim_lisbon_miradouro_da_graca_landscape"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_miradouro_da_graca_neighbourhood"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_miradouro_da_graca_botequim"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_miradouro_da_graca_monicas"
         ]
       }
     ]
@@ -363,31 +437,40 @@
         "claimIds": [
           "claim_lisbon_miradouro_da_graca_s11"
         ]
+      },
+      {
+        "question": "Hvilken forfatter etablerte kulturmøtestedet Botequim da Liberdade ved Largo da Graça?",
+        "answer": "Natália Correia.",
+        "type": "hvem",
+        "claimIds": [
+          "claim_lisbon_miradouro_da_graca_botequim"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Santos/Rijo original forskningsartikkel, NOVA FCSH, Museu do Fado, Património Cultural, kommunal Toponímia, Panteão og RTP; direkte kilder. Eksisterende Alfama-illustrasjoner visuelt kontrollert og originalbytes bevart, Graça-foto uendret; ny fotografikandidat ikke godkjent pga 429 og svak lyssetting."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, stedsspesifikk historisk fortelling og kildebasert quiz-readiness; ingen metatekst, aktive quizsett, kartillustrasjoner eller GPS-endringer."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 12,
-      "total": 12
+      "verified": 16,
+      "total": 16
     },
     "factualReview": "passed",
     "editorialReview": "passed",

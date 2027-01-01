@@ -49,6 +49,7 @@ type RuntimeI18n = {
 type RuntimeWindow = Window & typeof globalThis & {
   HG_I18N?: RuntimeI18n;
   CATEGORY_LIST?: CategoryDefinition[];
+  DataHub?: { getBadgeImagePath?: (category: unknown) => string };
   PEOPLE?: SearchPerson[];
   PLACES?: SearchPlace[];
   distMeters?: (a: { lat: number; lon: number }, b: { lat: number; lon: number }) => number;
@@ -223,8 +224,8 @@ function globalSearch(query: unknown): SearchResults {
 }
 
 function badge(catId: unknown): string {
-  if (!catId) return "";
-  return `<img class="sr-badge" src="bilder/merker/${html(catId)}.PNG" alt="">`;
+  const path = win.DataHub?.getBadgeImagePath?.(catId) || "";
+  return path ? `<img class="sr-badge" src="${html(path)}" alt="">` : "";
 }
 
 function showSearchBox(show: boolean): void {

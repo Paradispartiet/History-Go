@@ -56,3 +56,5 @@ test('stale original rights, path, owner, forbidden translated credit, omitted f
  }
  assert.equal(mediaLabel(src,'image','assetSha256','pt',pack),src.imageMeta.assetSha256);
 });
+
+import "./criciuma-pt-diagram-assets.test.mjs";

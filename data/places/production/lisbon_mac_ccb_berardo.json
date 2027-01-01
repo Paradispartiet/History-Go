@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "65a22516fb3583bd95998a9d920a92fa036ccf843d330bd1ee64d210e64eea07",
-    "popupDesc": "cceec9b0fa3bf190912f664c3a08044ed06795a5ea8d0a0c334c390ef72e3e8e"
+    "desc": "b22498fddc8898b07e658bf6f5bdedb0aadd56b808189c7c9b52f03bf3076163",
+    "popupDesc": "0eba6e101d081b4f113e2d3d69eeb3b42c2d0513ade6f03f5be511ed76e2f077"
   },
   "claims": [
     {
@@ -258,6 +258,42 @@
       "independentSourceUrls": [
         "https://www.ccb.pt/wp-content/uploads/2025/06/Relatorio-Atividades-Gestao-2024.pdf"
       ]
+    },
+    {
+      "id": "claim_lisbon_mac_ccb_berardo_competition",
+      "claim": "Byggingen besluttet 1988; den internasjonale arkitektkonkurransen mottok 57 forslag hvorav seks fikk videreutvikle.",
+      "sourceUrl": "https://www.ccb.pt/sobreoccb/",
+      "sourceLocation": "CCB, Sobre o CCB, História, 1988/Seleção do projeto",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_mac_ccb_berardo_architects",
+      "claim": "Forslaget fra Vittorio Gregotti og Manuel Salgado organiserte kongress, scenekunst og utstilling i tre av fem planlagte moduler.",
+      "sourceUrl": "https://www.ccb.pt/sobreoccb/",
+      "sourceLocation": "CCB, Sobre o CCB, Seleção do projeto",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_mac_ccb_berardo_presidency",
+      "claim": "Kongress- og møtesenteret huset portugisisk europeisk formannskap i 1992; utstillingssenteret åpnet 1993.",
+      "sourceUrl": "https://www.ccb.pt/sobreoccb/",
+      "sourceLocation": "CCB, Sobre o CCB, História, 1988 og museets historikk",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -265,7 +301,8 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_lisbon_mac_ccb_berardo_identity"
+          "claim_lisbon_mac_ccb_berardo_identity",
+          "claim_lisbon_mac_ccb_berardo_architects"
         ]
       },
       {
@@ -278,8 +315,7 @@
         "sentence": 3,
         "claimIds": [
           "claim_lisbon_mac_ccb_berardo_newmuseum",
-          "claim_lisbon_mac_ccb_berardo_programme",
-          "claim_lisbon_mac_ccb_berardo_inauguration"
+          "claim_lisbon_mac_ccb_berardo_programme"
         ]
       }
     ],
@@ -394,6 +430,24 @@
         "sentence": 18,
         "claimIds": [
           "claim_lisbon_mac_ccb_berardo_sandback"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_mac_ccb_berardo_competition"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_mac_ccb_berardo_architects"
+        ]
+      },
+      {
+        "sentence": 21,
+        "claimIds": [
+          "claim_lisbon_mac_ccb_berardo_presidency"
         ]
       }
     ]
@@ -562,31 +616,40 @@
           "claim_lisbon_mac_ccb_berardo_sandback"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hvilke to arkitekter tegnet Centro Cultural de Belém?",
+        "answer": "Vittorio Gregotti og Manuel Salgado.",
+        "type": "hvem",
+        "claimIds": [
+          "claim_lisbon_mac_ccb_berardo_architects"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Ni nye kildebelegg fra direkte innhentede institusjonelle nettsider og rapporter. Historiske fotokilder er visuelt kontrollert og krediteres; ingen ny fysisk inngang, adgang eller GPS."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, konkret kultur- og institusjonshistorie med nye kildekoblede spørsmål. Tidligere kunstillustrasjoner bevares. Kildebilder er uendrede originaler."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 19,
-      "total": 19
+      "verified": 22,
+      "total": 22
     },
     "factualReview": "passed",
     "editorialReview": "passed",

@@ -20,8 +20,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "6965a3f918a99f7e99890a8433fccdb7df2839bce2ef4e0dba723f202d09a5ef",
-    "popupDesc": "e16f6dd4d8ac9f2dfae6605c7778ad701993b4c93f5159e26d5ba5e3c2f0141d"
+    "desc": "a0d1765e44e8040c27c0a5451c43467697a5bdd5f2b9a54ded19772e917662fe",
+    "popupDesc": "18d37de90830e8ade5ef96975259be333cdf3ab1db17dcbb59349bae64b3c0aa"
   },
   "claims": [
     {
@@ -167,6 +167,54 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_tram_28_workshops",
+      "claim": "Museu da Carris: tidlige USA-importerte vogner; 1924 serie med karosseri bygget i Carris-verkstedet.",
+      "sourceUrl": "https://museu.carris.pt/desfile-de-classicos/",
+      "sourceLocation": "Museu da Carris, Desfile de Clássicos, descrição dos elétricos",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_tram_28_bigodes",
+      "claim": "Vogn 535 fra 1928 hadde kallenavnet Bigodes på grunn av svarte kabler for tilhenger med trykkluftbrems.",
+      "sourceUrl": "https://museu.carris.pt/desfile-de-classicos/",
+      "sourceLocation": "Museu da Carris, Desfile de Clássicos, descrição dos elétricos",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_tram_28_generator",
+      "claim": "Museet har delvis rekonstruert paneler fra Arco do Cego og viser kommutatormaskiner for vekselstrøm til likestrøm.",
+      "sourceUrl": "https://museu.carris.pt/nucleos/",
+      "sourceLocation": "Museu da Carris, Núcleos, Geradora",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_tram_28_tickets",
+      "claim": "Carris opprettet typografiverksted i 1878 for billigere billettproduksjon og mindre forfalskning.",
+      "sourceUrl": "https://museu.carris.pt/nucleos/",
+      "sourceLocation": "Museu da Carris, Núcleos, Tipografia",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -180,7 +228,16 @@
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_tram_28_c02"
+          "claim_lisbon_tram_28_c06",
+          "claim_lisbon_tram_28_c08",
+          "claim_lisbon_tram_28_workshops"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_tram_28_c02",
+          "claim_lisbon_tram_28_c11"
         ]
       }
     ],
@@ -243,6 +300,30 @@
         "sentence": 10,
         "claimIds": [
           "claim_lisbon_tram_28_c12"
+        ]
+      },
+      {
+        "sentence": 11,
+        "claimIds": [
+          "claim_lisbon_tram_28_workshops"
+        ]
+      },
+      {
+        "sentence": 12,
+        "claimIds": [
+          "claim_lisbon_tram_28_bigodes"
+        ]
+      },
+      {
+        "sentence": 13,
+        "claimIds": [
+          "claim_lisbon_tram_28_generator"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_tram_28_tickets"
         ]
       }
     ]
@@ -356,31 +437,40 @@
           "claim_lisbon_tram_28_c12"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hvorfor fikk Carris-vogn 535 kallenavnet Bigodes?",
+        "answer": "På grunn av de svarte kablene til tilhengervognens trykkluftbrems.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_tram_28_bigodes"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Carris ordinær rute og flåte, operatørhistorie, Museu Carris 2021 s3, årsrapport 2024 s42, Dinkhuysen 2017 masterstudie s48. Direkte institusjonelle og akademiske kvitteringer i kildearkiv. 1914 beholdes uendret som tidligere metadata, ikke ny påstand om ruteåpning. Foto nøyaktig originalutgivelse fra Commons, 2005, ikke dagens operasjon."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Fire språk; kildebelagt stedshistorie. Gamle emne-/badge-ID-er, Stories, quiz, GPS og kart beholdes.",
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret.",
       "introducedNewFacts": false
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 12,
-      "total": 12
+      "verified": 16,
+      "total": 16
     },
     "factualReview": "passed",
     "editorialReview": "passed",

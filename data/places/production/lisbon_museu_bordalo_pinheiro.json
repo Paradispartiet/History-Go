@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "f4e0294f050eb373d7bcd1fcd70656f71485b981fffcd9ca0112917e9cb0d3cb",
-    "popupDesc": "ada8dc0ccd8ea547600e675744fa5699c831a41ff51becb147712bdc9b820cc0"
+    "desc": "f415792deab2da438db5fa6aa8573fb58e6d23c3e4ee62adddbebf8d280a96ee",
+    "popupDesc": "57b27b83dd8ec349a4a8cd7cfc94d1e242d0a663636bdfd09cca499baab81e55"
   },
   "claims": [
     {
@@ -180,6 +180,66 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_museu_bordalo_pinheiro_catalog",
+      "claim": "Katalogen fra 1919 beskriver rom, vegger og plassering, skiller originaler og reproduksjoner, og dokumenterer overvekt av grafikk.",
+      "sourceUrl": "https://museubordalopinheiro.pt/item/catalogo-do-museu-bordalo-pinheiro/",
+      "sourceLocation": "Museu Bordalo Pinheiro, Catálogo do Museu Bordalo Pinheiro, katalogomtale 1919",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_museu_bordalo_pinheiro_watercolour",
+      "claim": "Katalogen omtaler blant annet en akvarelleske brukt av Rafael Bordalo Pinheiro.",
+      "sourceUrl": "https://museubordalopinheiro.pt/item/catalogo-do-museu-bordalo-pinheiro/",
+      "sourceLocation": "Museu Bordalo Pinheiro, katalogomtale 1919",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_museu_bordalo_pinheiro_library1924",
+      "claim": "Biblioteket hadde over 3000 registreringer da museet ble donert til Lisboa kommune i 1924.",
+      "sourceUrl": "https://museubordalopinheiro.pt/museu/biblioteca/",
+      "sourceLocation": "Museu Bordalo Pinheiro, Biblioteca",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_museu_bordalo_pinheiro_interiors",
+      "claim": "Bordalo kombinerte møbler, fliser og butikkvindusdekorasjon; møbler med fliser ble utviklet i samarbeid med Frederico Ribeiro.",
+      "sourceUrl": "https://museubordalopinheiro.pt/bordalo-decorador/",
+      "sourceLocation": "Museu Bordalo Pinheiro, Bordalo Decorador, Mobiliário e Decoração",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_museu_bordalo_pinheiro_decor2020",
+      "claim": "Museet åpnet et eget utstillingsområde for Bordalos dekorative arbeid i oktober 2020.",
+      "sourceUrl": "https://museubordalopinheiro.pt/bordalo-decorador/",
+      "sourceLocation": "Museu Bordalo Pinheiro, Bordalo Decorador, innledning",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -195,8 +255,15 @@
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_museu_bordalo_pinheiro_s01",
-          "claim_lisbon_museu_bordalo_pinheiro_s02",
           "claim_lisbon_museu_bordalo_pinheiro_s08"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_museu_bordalo_pinheiro_s13",
+          "claim_lisbon_museu_bordalo_pinheiro_library1924",
+          "claim_lisbon_museu_bordalo_pinheiro_interiors"
         ]
       }
     ],
@@ -277,6 +344,31 @@
         "sentence": 13,
         "claimIds": [
           "claim_lisbon_museu_bordalo_pinheiro_s13"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_museu_bordalo_pinheiro_catalog"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_museu_bordalo_pinheiro_watercolour",
+          "claim_lisbon_museu_bordalo_pinheiro_library1924"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_museu_bordalo_pinheiro_interiors"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_museu_bordalo_pinheiro_decor2020"
         ]
       }
     ]
@@ -372,31 +464,40 @@
         "claimIds": [
           "claim_lisbon_museu_bordalo_pinheiro_s12"
         ]
+      },
+      {
+        "question": "Hva kan katalogen fra 1919 fortelle om den tidlige museumsutstillingen?",
+        "answer": "Hvordan verkene var plassert i hvert rom og hvilke som var originaler eller reproduksjoner.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_museu_bordalo_pinheiro_catalog"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte FASVS, Gulbenkian, Museu Bordalo Pinheiro, originalfoto med eksakt SHA; kildebevis, sikre årstall, arkitektur og konkrete hendelser. Fotografier visuelt kontrollert og originalbytes bevart."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, stedsspesifikk historisk fortelling og kildebasert quiz-readiness; ingen metatekst, aktive quizsett, kartillustrasjoner eller GPS-endringer."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 13,
-      "total": 13
+      "verified": 18,
+      "total": 18
     },
     "factualReview": "passed",
     "editorialReview": "passed",

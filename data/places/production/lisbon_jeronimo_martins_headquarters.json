@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "997a6e18dea018ffdbc3ca7c21043a88cf54f41b78aa379dee740fbcfe54bc59",
-    "popupDesc": "954a8a54b1172fbb830d7ad1673dfc5ee81ef93a08344cf68c6e33ac37a69cb5"
+    "desc": "84154184f20d40a71b1fb54aec74006dd7d5da66a18ab75f6ed3b05982057598",
+    "popupDesc": "055d6b35419533e4a181b26d07de11b50eec726f89b68c999a3bb3d12ac41490"
   },
   "claims": [
     {
@@ -216,6 +216,54 @@
       "independentSourceUrls": [
         "https://commons.wikimedia.org/wiki/File:Pingo_Doce_-_panoramio.jpg"
       ]
+    },
+    {
+      "id": "claim_lisbon_jeronimo_martins_headquarters_almanacs",
+      "claim": "Almanaque Preço Corrente utgitt årlig fra slutten av 1800-tallet til tidlige 1900-talls tiår, som vare-/prisdokumentasjon.",
+      "sourceUrl": "https://www.jeronimomartins.com/pt/230-anos-de-historia/",
+      "sourceLocation": "Jerónimo Martins, 230 anos de história, Exposição Virtual",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_jeronimo_martins_headquarters_anniversary",
+      "claim": "230-årsjubileet omfattet virtuell historisk utstilling om varealmanakker og en særutgave av Almanaque Bertrand.",
+      "sourceUrl": "https://www.jeronimomartins.com/pt/230-anos-de-historia/",
+      "sourceLocation": "Jerónimo Martins, 230 anos de história, Almanaque / Exposição Virtual",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_jeronimo_martins_headquarters_listing",
+      "claim": "Morselskapet notert på Euronext Lisboa siden 1989 ifølge konsernets rapporter.",
+      "sourceUrl": "https://reports.jeronimomartins.com/annual-report/2025/financial-statements/consolidated-financial-statements/notes-to-the-consolidated-financial-statements/1-activity.html",
+      "sourceLocation": "Jerónimo Martins, annual report 2025, Note 1 Activity",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_jeronimo_martins_headquarters_address2018",
+      "claim": "2018 årsrapport oppga Rua Actor António Silva 7, samme selskapsadresse som 2025-rapporten.",
+      "sourceUrl": "https://live.euronext.com/sites/default/files/Connect_AnnualReportJeronimoMartins2018.pdf",
+      "sourceLocation": "Jerónimo Martins, Annual Report 2018, Notes to consolidated financial statements, Activity",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -229,7 +277,10 @@
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_jeronimo_martins_headquarters_c02"
+          "claim_lisbon_jeronimo_martins_headquarters_c02",
+          "claim_lisbon_jeronimo_martins_headquarters_c14",
+          "claim_lisbon_jeronimo_martins_headquarters_listing",
+          "claim_lisbon_jeronimo_martins_headquarters_address2018"
         ]
       }
     ],
@@ -304,6 +355,30 @@
         "sentence": 12,
         "claimIds": [
           "claim_lisbon_jeronimo_martins_headquarters_c14"
+        ]
+      },
+      {
+        "sentence": 13,
+        "claimIds": [
+          "claim_lisbon_jeronimo_martins_headquarters_almanacs"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_jeronimo_martins_headquarters_anniversary"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_jeronimo_martins_headquarters_listing"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_jeronimo_martins_headquarters_address2018"
         ]
       }
     ]
@@ -417,31 +492,40 @@
           "claim_lisbon_jeronimo_martins_headquarters_c13"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hva het vare- og prisalmanakken Jerónimo Martins utga rundt forrige århundreskifte?",
+        "answer": "Almanaque Preço Corrente.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_jeronimo_martins_headquarters_almanacs"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Konsernets historie, kontakt, land og 2025-rapport direkte200. Rua Actor António Silva7 registrert adresse; ikke nytt besøksanker. CML32754/OSM496679452 ikke uavhengig navngitt hovedkontorgeometri, ~3641m avvik fra canonical. GPS og map hold. Elektro-Reclamo 1937 lenket uten kopiering pga arkivvilkår og Commons PD-US mangler. Pingo Doce 2013 kontekstfoto markert eksplisitt, original CC BY3.0."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Fire språk med setningsparitet; identitet, historisk bruk og eksisterende kartanker holdt adskilt; kun kildebelagte redaksjonelle fakta.",
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret.",
       "introducedNewFacts": false
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 14,
-      "total": 14
+      "verified": 18,
+      "total": 18
     },
     "factualReview": "passed",
     "editorialReview": "passed",

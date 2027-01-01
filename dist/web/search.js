@@ -105,8 +105,9 @@
     return { people, places, categories };
   }
   function badge(catId) {
-    if (!catId) return "";
-    return `<img class="sr-badge" src="bilder/merker/${html(catId)}.PNG" alt="">`;
+    var _a, _b;
+    const path = ((_b = (_a = win.DataHub) == null ? void 0 : _a.getBadgeImagePath) == null ? void 0 : _b.call(_a, catId)) || "";
+    return path ? `<img class="sr-badge" src="${html(path)}" alt="">` : "";
   }
   function showSearchBox(show) {
     const box = document.getElementById("searchResults");

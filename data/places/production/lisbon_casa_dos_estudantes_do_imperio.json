@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "38a4589bc396c62f337a7d27614451cd7121faa7b220a0822cb5a3a856f8a678",
-    "popupDesc": "c84bccd6f6a62fb628b8e858861569d513eca4148501e41c412564e75c053cd4"
+    "desc": "64334e1abaf24969f74a99b4879d2a6233005c37a12b453a93146372b77dae14",
+    "popupDesc": "2b86b93c5d744fdf44da6dbcf10d6f2eafae56cbf7916f239d90edf61d84b976"
   },
   "claims": [
     {
@@ -252,6 +252,42 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_cei_memory1989",
+      "claim": "I 1989 forsøkte tidligere CEI-medlemmer å sikre kulturmiljøets tidligere bygning som minnested.",
+      "sourceUrl": "https://repositorio.iscte-iul.pt/bitstream/10071/2244/1/CIEA7_6_CASTELO%2C%20A%20Casa%20dos%20Estudantes%20do%20Imp%C3%A9rio.pdf",
+      "sourceLocation": "Cláudia Castelo, A Casa dos Estudantes do Império, lugar de memória anticolonial, p. 2",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_cei_negotiations1991",
+      "claim": "I 1991 innledet Lisboa kommune forhandlinger med eieren om et mulig museum eller afrikansk kultursenter i bygningen.",
+      "sourceUrl": "https://repositorio.iscte-iul.pt/bitstream/10071/2244/1/CIEA7_6_CASTELO%2C%20A%20Casa%20dos%20Estudantes%20do%20Imp%C3%A9rio.pdf",
+      "sourceLocation": "Cláudia Castelo, A Casa dos Estudantes do Império, lugar de memória anticolonial, pp. 2–3",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_cei_memorial_civic",
+      "claim": "Forhandlingene trakk ut mens huset forfalt; kalksteinsplaten ble innviet 25.04.1992 av Jorge Sampaio, med João Soares som kulturbyråd.",
+      "sourceUrl": "https://repositorio.iscte-iul.pt/bitstream/10071/2244/1/CIEA7_6_CASTELO%2C%20A%20Casa%20dos%20Estudantes%20do%20Imp%C3%A9rio.pdf",
+      "sourceLocation": "Cláudia Castelo, A Casa dos Estudantes do Império, lugar de memória anticolonial, p. 3",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -268,13 +304,14 @@
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_cei_debate",
-          "claim_lisbon_cei_identity"
+          "claim_lisbon_cei_mensagem"
         ]
       },
       {
         "sentence": 3,
         "claimIds": [
-          "claim_lisbon_cei_plaque"
+          "claim_lisbon_cei_plaque",
+          "claim_lisbon_cei_historic_address"
         ]
       }
     ],
@@ -386,6 +423,19 @@
         "sentence": 18,
         "claimIds": [
           "claim_lisbon_cei_archive_deposit"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_cei_memory1989",
+          "claim_lisbon_cei_negotiations1991"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_cei_memorial_civic"
         ]
       }
     ]
@@ -553,31 +603,40 @@
           "claim_lisbon_cei_archive_deposit"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hvem tok initiativ i 1989 til å bevare den tidligere CEI-bygningen som minnested?",
+        "answer": "En gruppe tidligere medlemmer.",
+        "type": "hvem",
+        "claimIds": [
+          "claim_lisbon_cei_memory1989"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Ni nye kildebelegg fra direkte UCCLA-katalog og stiftelsens deponeringsmelding. Historisk hovedsete og arkivfoto skilt fra dagens adgang. Eksisterende symbolillustrasjon bevares."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk; nye person-, litteratur- og organisasjonshistorier med kildeankere. Fotodokumentasjon kun som krediterte kildelenker, ingen fysisk inngang, kart/GPS eller adgangsendring."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 19,
-      "total": 19
+      "verified": 22,
+      "total": 22
     },
     "factualReview": "passed",
     "editorialReview": "passed",

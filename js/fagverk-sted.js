@@ -12,6 +12,7 @@
   // subject curricula, canonical ids, link parameters and rights stay intact.
   let ptPlaceView = false;
   let ptMediaHelper = null;
+  let ptMediaAssetHelper = null;
   let ptMediaPack = null;
   const ui = (nb, pt) => ptPlaceView ? pt : nb;
 
@@ -29,11 +30,12 @@
       if (ptPlaceView) {
         try {
           const [mediaHelper, mediaPack] = await Promise.all([
-            import('./i18n/place-media-labels.mjs?v=20261225-criciuma-media-pt1'),
+            import('./i18n/place-media-labels.mjs?v=20270101-criciuma-diagrams-pt1'),
             fetchJson('data/i18n/content/place-media/pt.json')
           ]);
           if (typeof mediaHelper.mediaLabel === 'function') {
             ptMediaHelper = mediaHelper.mediaLabel;
+            ptMediaAssetHelper = typeof mediaHelper.mediaAsset === "function" ? mediaHelper.mediaAsset : null;
             ptMediaPack = mediaPack;
           }
         } catch { /* Keep the exact original media credits if the pack is absent. */ }
@@ -507,9 +509,15 @@
         : 'Dette stedet har en operativ fagverksrute, men mangler fortsatt stedsspesifikke linser, spørsmål, spor og kildebelagt læringstekst.';
       document.getElementById('fagverkPlaceMapLink').href = `index.html#/place/${encodeURIComponent(placeId)}`;
 
-      const imageUrl = text(place?.popupImage || place?.cardImage || place?.image);
+      const canonicalImage = text(place?.popupImage || place?.cardImage || place?.image);
+      const variant = ptPlaceView && ptMediaAssetHelper && canonicalImage === place?.image
+        ? ptMediaAssetHelper(place, 'image', 'pt', ptMediaPack) : canonicalImage;
+      const imageUrl = text(variant || canonicalImage);
       const image = document.getElementById('fagverkPlaceImage');
       if (imageUrl && image) {
+        if (imageUrl !== canonicalImage) image.addEventListener("error", () => {
+          if (image.getAttribute("src") === imageUrl) image.src = canonicalImage;
+        }, { once: true });
         image.src = imageUrl;
         image.alt = title;
         image.hidden = false;

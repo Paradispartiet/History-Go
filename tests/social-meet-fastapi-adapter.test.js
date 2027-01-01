@@ -211,7 +211,7 @@ async function testLazyLoadsTypedClientOnce() {
     if (node?.dataset?.hgSocialMeetFastapiClient === '1') {
       scriptLoads += 1;
       assert(new URL(node.src).pathname.endsWith('/dist/web/hgSocialMeetFastApiClient.js'));
-      assert.equal(new URL(node.src).searchParams.get('v'),'20261225-motes-alias1');
+      assert.equal(new URL(node.src).searchParams.get('v'),'20270101-motes-json1-motes-alias1');
       window.HG_SocialMeetFastApiClient = fakeFastApiClient();
       queueMicrotask(() => node.dispatchEvent(new window.Event('load')));
     }
@@ -344,7 +344,91 @@ async function testFriendAdapterRejectsFallbackAndNonFriendRows() {
   window.close();
 }
 
+async function testRenderInterstitialIsNotAConfirmedMeetResponse(){
+  const window=makeWindow();
+  window.HG_SOCIAL_MEET_BACKEND='fastapi';
+  window.HG_SOCIAL_MEET_API={enabled:true,baseUrl:'https://api.example.test'};
+  window.HG_SocialMeetSupabaseClient={getClient:()=>({ok:true,client:{auth:{
+    getSession:async()=>({data:{session:{access_token:'fixture-token'}}})
+  }}})};
+  window.Headers=global.Headers;
+  let status=200, body='<html><title>Service is spinning up</title></html>', calls=0;
+  window.fetch=async()=>{calls+=1;return {ok:status>=200&&status<300,status,text:async()=>body};};
+  runScript(window,'dist/web/hgSocialMeetFastApiClient.js');
+  const api=window.HG_SocialMeetFastApiClient;
+  try{
+    for (const invoke of [()=>api.discoverCandidates({}),()=>api.createInvite({}),()=>api.getMe()]){
+      const before=calls;
+      const result=await invoke();
+      assert.strictEqual(result.ok,false,'HTML 200 must never confirm a discovery, invitation or profile');
+      assert.strictEqual(result.reason,'backend_unavailable');
+      assert.strictEqual(calls,before+1,'do not automatically retry a request or a mutation');
+      assert(!JSON.stringify(result).includes('<html>'),'do not pass interstitial HTML through result');
+    }
+    status=503;
+    const unavailable=await api.getMe();assert.strictEqual(unavailable.ok,false);
+    assert.strictEqual(unavailable.reason,'backend_unavailable');
+    status=200;
+    for(const malformed of ['', 'null', 'true', '42', '"success"']){
+      body=malformed;assert.strictEqual((await api.getMe()).ok,false,'success requires JSON object or array');
+    }
+    body=JSON.stringify({profileId:'fixture-profile'});assert.strictEqual((await api.getMe()).ok,true);
+    body=JSON.stringify([]);assert.deepStrictEqual(JSON.parse(JSON.stringify((await api.listPresets()).data)),[]);
+    status=429;body=JSON.stringify({detail:{code:'rate_limited'}});
+    assert.equal((await api.createInvite({})).reason,'rate_limited','known JSON error codes survive');
+  }finally{window.close();}
+}
+
+
+async function testStructuredResponseNeedsCorrelatedInviteAndCandidateList(){
+  const window=makeWindow();
+  window.HG_SOCIAL_MEET_BACKEND='fastapi';
+  window.HG_SOCIAL_MEET_API={enabled:true,baseUrl:'https://api.example.test'};
+  window.HG_SocialMeetSupabaseClient={getClient:()=>({ok:true,client:{auth:{
+    getSession:async()=>({data:{session:{access_token:'fixture-token'}}})
+  }}})};
+  window.Headers=global.Headers;
+  let status=201, body={}, calls=0;
+  window.fetch=async()=>{calls++;return {ok:status>=200&&status<300,status,text:async()=>JSON.stringify(body)};};
+  runScript(window,'dist/web/hgSocialMeetFastApiClient.js');
+  runScript(window,'js/social/HGSocialMeetAdapter.js');
+  const api=window.HG_SocialMeetAdapter;
+  const context={contextType:'place',contextId:'akershus_festning',title:'Akershus',reason:'Møte',sourceSurface:'placeCardPeople'};
+  const target='11111111-1111-4111-8111-111111111111';
+  const preset='compare_place_learning';
+  const valid={inviteId:'22222222-2222-4222-8222-222222222222',
+    recipientProfileId:target,senderProfileId:'33333333-3333-4333-8333-333333333333',
+    context,presetMessageId:preset,state:'pending',version:1};
+  try{
+    for(const malformed of [{},[],{...valid,inviteId:''},{...valid,recipientProfileId:'44444444-4444-4444-8444-444444444444'},{...valid,context:{...context,contextId:'other'}},{...valid,presetMessageId:'quiz_together'}]){
+      body=malformed;
+      const before=calls;
+      const result=await api.createInvite(context,target,preset);
+      assert.strictEqual(result.ok,false,'structured HTTP success is not proof of a matching invite receipt');
+      assert.strictEqual(result.reason,'backend_unavailable');
+      assert.strictEqual(calls,before+1,'no duplicate write');
+    }
+    body=valid;const receipt=await api.createInvite(context,target,preset);
+    assert.strictEqual(receipt.ok,true);assert.strictEqual(receipt.invite.inviteId,valid.inviteId);
+    status=200;
+    for(const malformed of [{},[],{candidates:null},{candidates:{}}]){
+      body=malformed;
+      const result=await api.discoverCandidates(context,{mode:'match'});
+      assert.strictEqual(result.ok,false,'missing candidate list must not masquerade as confirmed empty results');
+      assert.strictEqual(result.reason,'backend_unavailable');
+    }
+    body={mode:'match',contextType:'place',contextId:context.contextId,candidates:[]};
+    const empty=await api.discoverCandidates(context,{mode:'match'});
+    assert.strictEqual(empty.ok,true);
+    assert.strictEqual(empty.suggestions.length,0,'explicit empty list remains a valid result');
+    status=409;body={detail:{code:'duplicate_active_invite'}};
+    assert.strictEqual((await api.createInvite(context,target,preset)).reason,'duplicate_active_invite');
+  }finally{window.close();}
+}
+
 (async () => {
+  await testStructuredResponseNeedsCorrelatedInviteAndCandidateList();
+  await testRenderInterstitialIsNotAConfirmedMeetResponse();
   await testCompiledNameClientRequiresAuthAndUsesNarrowRoute();
   await testDisplayNameUsesOnlyExplicitOwnAliasContract();
   await testAdapterUsesPublicProfileIdsAndFastApiPayloads();
