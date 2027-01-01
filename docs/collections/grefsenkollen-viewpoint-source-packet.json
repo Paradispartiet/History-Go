@@ -1,0 +1,177 @@
+{
+  "scope": "research_only_not_live_place_data",
+  "place_id": "grefsenkollen",
+  "identity": "Utsiktspunktet på Grefsenkollen. Restauranten er en separat virksomhet ved turmålet.",
+  "status": "source_draft_not_activated",
+  "sources": [
+    {
+      "id": "tour",
+      "url": "https://www.visitnorway.no/listings/outtt/182186/",
+      "publisher": "VisitOSLO via VisitNorway",
+      "supports": "Utsyn, beliggenhet og publisert turbeskrivelse; turdata gjelder kildens rute, ikke alle adkomster."
+    },
+    {
+      "id": "venue",
+      "url": "https://www.grefsenkollen.no/historie",
+      "publisher": "Grefsenkollen restaurant",
+      "supports": "Virksomhetens egen historikk; brukes med attribusjon."
+    }
+  ],
+  "descDraft": "Fra Grefsenkollen ser man Oslo, fjorden, Holmenkollen og Marka. Utsikten er selve turmålet; sportsstua ved toppen forteller om et utfartsliv der servering, skiturer og kulturarrangementer møtes.",
+  "claims": [
+    {
+      "id": "view",
+      "source": "tour",
+      "text": "Turbeskrivelsen oppgir utsyn mot Oslo, fjorden, Holmenkollen og Marka."
+    },
+    {
+      "id": "route",
+      "source": "tour",
+      "text": "Den beskrevne turen er 3,1 km én vei med 140 meter høydeforskjell; dette er rutedata."
+    },
+    {
+      "id": "timber",
+      "source": "venue",
+      "text": "Sportsstua beskrives som laftet tømmerbygning reist av Ringnes."
+    },
+    {
+      "id": "transport",
+      "source": "venue",
+      "text": "Virksomhetens historikk beskriver materialtransport med hester før vei til toppen."
+    },
+    {
+      "id": "war",
+      "source": "venue",
+      "text": "Historikken oppgir radio- og peilestasjon under okkupasjonen."
+    },
+    {
+      "id": "festival",
+      "source": "venue",
+      "text": "Historikken daterer første OverOslo til 2011."
+    }
+  ],
+  "quizCardDraft": [
+    {
+      "q": "Hvilken fjord inngår i utsikten?",
+      "options": [
+        "Oslofjorden",
+        "Sognefjorden",
+        "Trondheimsfjorden"
+      ],
+      "correctIndex": 0,
+      "claim": "view"
+    },
+    {
+      "q": "Hvilket skianlegg nevnes i turbeskrivelsens utsyn?",
+      "options": [
+        "Holmenkollen",
+        "Granåsen",
+        "Lysgårdsbakkene"
+      ],
+      "correctIndex": 0,
+      "claim": "view"
+    },
+    {
+      "q": "Hva er lengden én vei for kildens tur?",
+      "options": [
+        "3,1 km",
+        "8,4 km",
+        "12 km"
+      ],
+      "correctIndex": 0,
+      "claim": "route"
+    },
+    {
+      "q": "Hva betyr de oppgitte 140 høydemeterne?",
+      "options": [
+        "Rutens høydeforskjell",
+        "Toppens høyde over havet",
+        "Restaurantens høyde"
+      ],
+      "correctIndex": 0,
+      "claim": "route"
+    },
+    {
+      "q": "Hvilket materiale preger sportsstua?",
+      "options": [
+        "Laftet tømmer",
+        "Stålplater",
+        "Glassblokker"
+      ],
+      "correctIndex": 0,
+      "claim": "timber"
+    },
+    {
+      "q": "Hvem bygde sportsstua ifølge historikken?",
+      "options": [
+        "Ringnes",
+        "NSB",
+        "Postverket"
+      ],
+      "correctIndex": 0,
+      "claim": "timber"
+    },
+    {
+      "q": "Hvordan ble materialer fraktet før veien kom?",
+      "options": [
+        "Med hester",
+        "Med taubane",
+        "Med helikopter"
+      ],
+      "correctIndex": 0,
+      "claim": "transport"
+    },
+    {
+      "q": "Hvilken funksjon fikk stedet under okkupasjonen?",
+      "options": [
+        "Radio- og peilestasjon",
+        "Skipsverft",
+        "Kornmølle"
+      ],
+      "correctIndex": 0,
+      "claim": "war"
+    },
+    {
+      "q": "Hvilken festival knyttes til toppen?",
+      "options": [
+        "OverOslo",
+        "Øyafestivalen",
+        "Inferno"
+      ],
+      "correctIndex": 0,
+      "claim": "festival"
+    },
+    {
+      "q": "Når ble OverOslo først arrangert ifølge historikken?",
+      "options": [
+        "2011",
+        "1981",
+        "1951"
+      ],
+      "correctIndex": 0,
+      "claim": "festival"
+    }
+  ],
+  "exclusions": [
+    {
+      "topic": "Kommunal overtakelse",
+      "reason": "Kildene spriker mellom 1930/Oslo og 1934/Aker; utelatt fra tekst og quiz til primærdokumentasjon foreligger."
+    },
+    {
+      "topic": "Høyde over havet",
+      "reason": "Sprikende høydeangivelser og ulike toppankre; ingen høyde eller koordinat velges uten kartkontroll."
+    },
+    {
+      "topic": "Bilder",
+      "reason": "Bilder på nettsidene er ikke dokumentert frilisensierte; ingen kopieres."
+    }
+  ],
+  "remaining": [
+    "Kartverifisert utsiktspunkt med koordinatbevis og radius",
+    "Rettighetsklarerte og visuelt kontrollerte bilder",
+    "Fullquiz med forklaringer og kildeparitet; ti utkast er ikke fullquiz",
+    "Place-eid Fagverk og naturinnhold med lokal evidens",
+    "Canonical produksjonspakke, manifester, runtime og browser-QA"
+  ],
+  "review": "Ingen publiseringsgodkjenning eller complete-status. Fasitstokking eies av runtime."
+}
