@@ -193,5 +193,29 @@
       "status": "metadata_candidate_not_downloaded_or_visually_reviewed",
       "useBoundary": "Kan eventuelt illustrere historisk sammenheng; er ikke dokumentasjon av dagens utsiktspunkt."
     }
+  ],
+  "viewpointAnchorCandidate": {
+    "lat": 59.9587591,
+    "lon": 10.80342,
+    "source": "https://www.openstreetmap.org/node/5335903055",
+    "sourceVersion": 1,
+    "sourceType": "tourism=viewpoint",
+    "status": "map_candidate_pending_visual_and_access_review",
+    "identity": "Separat utendørs utsiktspunkt ved sportsstua, ikke restaurantbygningen eller toppunktet.",
+    "radius": null
+  },
+  "rejectedMapMatches": [
+    {
+      "osm": "way/61815190",
+      "reason": "Kartobjektet har både restaurant- og viewpoint-tag, men geometrien er selve bygningen."
+    },
+    {
+      "osm": "node/301173334",
+      "reason": "Toppunktet er et annet fysisk anker enn utendørs utsiktspunkt."
+    },
+    {
+      "osm": "node/7626196291",
+      "reason": "Grefsenkollen øst er en separat topp."
+    }
   ]
 }
