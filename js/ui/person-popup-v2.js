@@ -528,6 +528,18 @@
       } catch {}
     }
     button.hidden = false;
+    // The active app router owns quiz navigation. This popup lives outside the
+    // PlaceCard event surface, and the legacy delegated events script no longer
+    // loads on the normal map route.
+    button.onclick = (event) => {
+      event?.preventDefault?.();
+      event?.stopPropagation?.();
+      if (typeof global.HGAppRouter?.toQuiz === "function") {
+        global.HGAppRouter.toQuiz(personId);
+      } else if (typeof engine?.start === "function") {
+        void engine.start(personId);
+      }
+    };
     helper("enhanceQuizButton")?.(button, personId);
   }
 

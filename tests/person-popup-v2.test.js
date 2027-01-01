@@ -10,7 +10,7 @@ function createHarness({ hasQuiz = true } = {}) {
     "utf8"
   );
 
-  const captured = { html: "", extraClass: "", quizTarget: "" };
+  const captured = { html: "", extraClass: "", quizTarget: "", routedQuiz: [], engineQuiz: [] };
   const mediaClasses = new Set(["is-missing"]);
   const imageListeners = {};
   const image = {
@@ -71,8 +71,10 @@ function createHarness({ hasQuiz = true } = {}) {
     hasCompletedQuiz() { return false; },
     HGStories: { getByPerson() { return []; } },
     HGReads: { recordPerson() {}, recordStory() {} },
+    HGAppRouter: { toQuiz(id) { captured.routedQuiz.push(id); } },
     QuizEngine: {
-      async getTargetSummary() { return { hasAny: hasQuiz }; }
+      async getTargetSummary() { return { hasAny: hasQuiz }; },
+      async start(id) { captured.engineQuiz.push(id); }
     },
     setInterval(fn) { fn(); return 1; },
     clearInterval() {}
@@ -348,4 +350,26 @@ test("person surface follows PlaceCard framing while quiz stays compact", () => 
   assert.match(css, /\.hg-popup-inner\{[\s\S]*?border-radius:\s*var\(--pc-radius, 22px\)/);
   assert.match(css, /hg-person-quiz-btn\.hg-quiz-btn\{[\s\S]*?width:\s*auto/);
   assert.doesNotMatch(css, /hg-person-quiz-btn\.hg-quiz-btn\{[\s\S]*?background:\s*#FFD600/);
+});
+
+ test("person quiz button uses existing route exactly once and never duplicates engine call", async () => {
+  const { window, captured, quizButton } = createHarness();
+  window.showPersonPopup({ id: "route_person", name: "Testperson", category: "historie" });
+  await new Promise(resolve => setImmediate(resolve));
+  let prevented = 0, stopped = 0;
+  quizButton.onclick({ preventDefault(){prevented++;}, stopPropagation(){stopped++;} });
+  assert.deepEqual(captured.routedQuiz, ["route_person"]);
+  assert.deepEqual(captured.engineQuiz, []);
+  assert.equal(prevented,1);
+  assert.equal(stopped,1);
+});
+
+test("person quiz retains existing direct engine fallback without router", async () => {
+  const { window, captured, quizButton } = createHarness();
+  delete window.HGAppRouter;
+  window.showPersonPopup({ id: "fallback_person", name: "Testperson", category: "historie" });
+  await new Promise(resolve => setImmediate(resolve));
+  quizButton.onclick({});
+  assert.deepEqual(captured.routedQuiz, []);
+  assert.deepEqual(captured.engineQuiz, ["fallback_person"]);
 });
