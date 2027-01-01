@@ -82,7 +82,14 @@
       "selection_bytes": 1298,
       "selection_sha256": "63e523c68c7dd592a85032f8c21b0d05eb8da87956acce620f814e9fa95e2cb4"
     },
-    "relations": [],
+    "relations": [
+      {
+        "path": "data/relations.json",
+        "matches": 1,
+        "selection_bytes": 298,
+        "selection_sha256": "10676d5ebcb048bef67e0eccd9eab90c6424f8d78bd12b92a017a2216bf9b07c"
+      }
+    ],
     "stories": []
   },
   "planned_quiz_file": "data/quiz/historie/vestre_gravlund_sets.json",
@@ -511,7 +518,14 @@
       "emne_id": "em_his_minnesteder_historiebruk"
     }
   ],
-  "story_units": [],
+  "story_units": [
+    {
+      "type": "relation",
+      "id": "rel_vestre_gravlund_andre_bjerke_buried",
+      "source_file": "data/relations.json",
+      "summary": "André Bjerke er gravlagt på Vestre gravlund i Oslo."
+    }
+  ],
   "set_plan": [
     {
       "set_id": "historie_vestre_gravlund_set_1",
