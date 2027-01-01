@@ -125,5 +125,25 @@ assert.equal(window.CivicationScoreUI.getModel({ state: life }).pcBalance, null,
 assert.equal(window.CivicationScoreUI.getModel({ state: {}, lifeRole: "Arbeidsledig" }).status[0][1], "Arbeidsledig");
 assert.equal(window.CivicationScoreUI.getModel({ state: {} }).score, null,
   "missing capability measurements are not quietly reported as a real zero");
+// An unlocked or suggested life path is not a selected role. A real
+// independent life position can be shown without pretending it is a job.
+const skaper = {badge_id:"liv_treuker",id:"skaper",label:"Skaper",employment_independent:true};
+let positions={primary:skaper,active_by_badge:{}};
+window.CivicationLifePositions={getState:()=>positions};
+window.CivicationDashboardUI.updateHeaderStatus();
+assert.match(header.textContent,/Ingen aktiv rolle/);
+assert.doesNotMatch(header.textContent,/Livsposisjon: Skaper/);
+positions={primary:skaper,active_by_badge:{liv_treuker:skaper}};
+const beforePositions=JSON.stringify(positions);
+window.CivicationDashboardUI.updateHeaderStatus();
+assert.match(header.textContent,/Livsposisjon: Skaper/);
+assert.doesNotMatch(header.textContent,/Ingen aktiv rolle/);
+assert.equal(window.CivicationDashboardUI.getCanonicalActiveRoleTitle(),"","a life position is not a formal job");
+assert.equal(JSON.stringify(positions),beforePositions);
+window.CivicationState.getActivePosition=()=>({title:"Museumsvert",career_id:"kunst"});
+window.CivicationDashboardUI.updateHeaderStatus();
+assert.match(header.textContent,/Museumsvert/);
+assert.doesNotMatch(header.textContent,/Livsposisjon: Skaper/,"existing formal job chip takes precedence");
+assert.equal(JSON.stringify(positions),beforePositions);
 console.log("civication-score-header: PASS");
 dom.window.close();

@@ -52,6 +52,7 @@ type RuntimeWindow = Window & typeof globalThis & {
   PLACES?: MapPlace[];
   DataHub?: {
     loadBadges?: (options?: { cache?: RequestCache; bust?: boolean }) => Promise<BadgeMeta[]>;
+    getBadgeImagePath?: (category: unknown) => string;
   };
   DomainRegistry?: {
     toRuntimeCategoryId?: (value: unknown) => unknown;
@@ -196,7 +197,7 @@ function mapApplicableCategories(): CategoryMeta[] {
     .filter((category) => category.scope !== "subfield_display")
     .map((category) => ({
       ...category,
-      image: `bilder/merker/${category.id}.PNG`
+      image: win.DataHub?.getBadgeImagePath?.(category.id) || ""
     }));
 }
 function sanitizeActiveCategories(): void {

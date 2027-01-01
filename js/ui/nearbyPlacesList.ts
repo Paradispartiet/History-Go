@@ -27,6 +27,7 @@ type RuntimeWindow = Window & typeof globalThis & {
   HGNearbyPlaceSelector?: NearbyPlaceSelectorApi;
   HGNearbyFilters?: NearbyFiltersApi;
   HG_I18N?: I18nRuntime;
+  DataHub?: { getBadgeImagePath?: (category: unknown) => string };
   HGAppRouter?: RouterRuntime;
   HGPlaceOpen?: { preload?: (place: NearbyListPlace) => Promise<unknown> };
   visited?: Record<string, unknown>;
@@ -149,6 +150,7 @@ function createPlaceItem(
   visited: Record<string, unknown>
 ): HTMLButtonElement {
   const image = place.image || place.cardImage || place.popupImage || "";
+  const badgeImage = win.DataHub?.getBadgeImagePath?.(place.category) || "";
   const item = document.createElement("button");
   item.type = "button";
   item.className = "nearby-item";
@@ -161,10 +163,8 @@ function createPlaceItem(
   item.innerHTML = `
     <span class="nearby-thumbWrap${image ? "" : " hg-image-missing"}">
       ${image ? `<img class="nearby-thumb" src="${escapeHTML(image)}" alt="" loading="lazy" decoding="async">` : ""}
-      <img class="nearby-badge"
-           src="bilder/merker/${escapeHTML(place.category)}.PNG"
-           loading="lazy" decoding="async"
-           alt="">
+      ${badgeImage ? `<img class="nearby-badge" src="${escapeHTML(badgeImage)}"
+           loading="lazy" decoding="async" alt="">` : ""}
     </span>
     <span class="nearby-content">
       <span class="nearby-title">${escapeHTML(place.name)}</span>
@@ -216,7 +216,7 @@ function render(): void {
 
   const renderSignature = JSON.stringify([
     search, page, resultCount, createRenderSignature({ ...selection, items }),
-    items.map((place) => Boolean(visited[place.id]))
+    items.map((place) => [Boolean(visited[place.id]), win.DataHub?.getBadgeImagePath?.(place.category) || ""])
   ]);
   if (listEl.dataset.renderSignature === renderSignature) return;
   listEl.dataset.renderSignature = renderSignature;
@@ -265,3 +265,4 @@ document.querySelectorAll<HTMLButtonElement>("#nearbyPlacePager [data-page-step]
 const api: NearbyPlacesListApi = { render, setSearch };
 win.HGNearbyPlacesList = api;
 win.renderNearbyPlaces = render;
+win.addEventListener("hg:badgeCatalogReady", render);

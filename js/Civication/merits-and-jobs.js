@@ -416,7 +416,7 @@ async function updateMeritLevel(cat, oldPoints, newPoints) {
     window.dispatchEvent(new CustomEvent("hg:badge-tier-unlock", { detail: {
       categoryId: badge.id,
       categoryName: badge.name,
-      badgeImage: `bilder/merker/${badge.id}.PNG`,
+      badgeImage: window.DataHub?.getBadgeImagePath?.(badge.id) || String(badge.image || ""),
       prevTierIndex: prev.tierIndex ?? 0,
       nextTierIndex: next.tierIndex ?? 0,
       newTierLabel: String(next.label || "").trim(),
