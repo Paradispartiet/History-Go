@@ -1,0 +1,27 @@
+name: Oslo Sporveismuseet and Lambertseter Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/sporveismuseet.json'
+      - 'data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/lambertseter_gard.json'
+      - 'data/runtime/place-open/sporveismuseet.json'
+      - 'data/runtime/place-open/lambertseter_gard.json'
+      - 'bilder/places/historie/sporveismuseet-*-original.jpg'
+      - 'bilder/places/historie/lambertseter-*-original.jpg'
+      - 'tests/oslo-sporvei-lambertseter-fagverk.test.mjs'
+      - '.github/workflows/oslo-sporvei-lambertseter-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-sporvei-lambertseter-fagverk.test.mjs

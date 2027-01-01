@@ -1,0 +1,355 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "sporveismuseet",
+  "placeFile": "data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_10/sporveismuseet.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Bevart Vognhall 5 fra 1913 for Kristiania Elektriske Sporvei, senere Sporveismuseet.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Det stående bygget er det opprinnelige hallobjektet, ikke hele tidligere depotet.",
+    "temporalScope": {
+      "start": "1913",
+      "end": "2027-01-01",
+      "precision": "period",
+      "rationale": "Fra bygging til kildekontroll."
+    },
+    "sourceIds": [
+      "source_sporvei_city",
+      "source_sporvei_dm",
+      "source_sporvei_byleks"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Hallens porter, bygning og materielle transportkilder gir fysisk kontekst.",
+      "caseIds": [
+        "case_sporvei_depot_bevaring",
+        "case_sporvei_museum_kilder"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Depot, lager og museum viser ulike brukslag i samme bygning.",
+      "caseIds": [
+        "case_sporvei_depot_bevaring"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Bevaring av vognhall og samling krever organisering og vedlikehold.",
+      "caseIds": [
+        "case_sporvei_museum_kilder"
+      ]
+    },
+    {
+      "emneId": "em_his_samtid_ettertid_fortelling",
+      "siteSpecificRationale": "Historiske gjenstander, årsberetning og senere museumsformidling har ulike kildegrenser.",
+      "caseIds": [
+        "case_sporvei_museum_kilder"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_sporvei_city",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/sporveismuseet/",
+      "sourceLocation": "Om kultureiendommen: Vognhall 5, leie og sporforbindelse",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "current",
+      "provenance": "Kommunen er byggets eier og oppgir bygnings- og brukshistorikk.",
+      "limitations": "Retrospektiv tekst dokumenterer ikke alle driftsdetaljer eller dagens inngang."
+    },
+    {
+      "id": "source_sporvei_byleks",
+      "url": "https://oslobyleksikon.no/side/Sporveismuseet",
+      "sourceLocation": "Sporveismuseet, første avsnitt og samlingsomtale",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Redaksjonelt byleksikon, arkitekt, museets faser og gjenåpning.",
+      "limitations": "Sammenfatter kilder, uten fullstendige saksdokumenter."
+    },
+    {
+      "id": "source_sporvei_ltf",
+      "url": "https://ltf.no/wp-content/uploads/2025/04/Arsberetning-2013.pdf",
+      "sourceLocation": "Årsberetning 2013, side 2 og 19",
+      "sourceType": "primary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "mixed",
+      "provenance": "Foreningens samtidige årsberetning om eget arbeid, med retrospektiv hallhistorikk.",
+      "limitations": "Egen institusjonsfortelling fra 2013, ikke kontroll av dagens tilbud."
+    },
+    {
+      "id": "source_sporvei_dm",
+      "url": "https://digitaltmuseum.org/spv",
+      "sourceLocation": "Om Sporveismuseet, institusjonsoppføring",
+      "sourceType": "primary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "current",
+      "provenance": "Museets egen institusjons- og samlingspresentasjon på DigitaltMuseum.",
+      "limitations": "Historikk og drift i egen fortelling; ingen verifisert fysisk besøksinngang."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_sporvei_depot_bevaring",
+      "claim": "Den femte hallen ble bevart da et større driftsmiljø ble bygget ned. Den stående hallen fikk en ny funksjon som museum.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1913",
+          "end": "1985",
+          "precision": "period",
+          "rationale": "Hallens opprinnelse og første museumsåpning."
+        },
+        "startPoint": "Vognhall 5 ble oppført i 1913 og tatt i bruk 1914.",
+        "endPoint": "Museet åpnet i hallen i 1985.",
+        "breaks": [
+          "Gradvis utfasing av hallens ordinære drift 1964–1966",
+          "Riving av de andre hallbygningene 1983"
+        ],
+        "continuities": [
+          "Den stående hallen og dens industrielle karakter",
+          "Transportmateriell beholdt som historiske gjenstander"
+        ],
+        "sourceIds": [
+          "source_sporvei_city",
+          "source_sporvei_dm",
+          "source_sporvei_ltf"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Kristiania Elektriske Sporvei",
+          "roleOrInterest": "Driftsorganisasjon som fikk reist hallen",
+          "powerPosition": "Eier-/driftsmakt i opprinnelig anlegg",
+          "sourceIds": [
+            "source_sporvei_city"
+          ]
+        },
+        {
+          "name": "Lokaltrafikkhistorisk Forening",
+          "roleOrInterest": "Bevaringsorganisasjon og museumsdriver",
+          "powerPosition": "Praktisk organisering og kulturarbeid",
+          "sourceIds": [
+            "source_sporvei_ltf",
+            "source_sporvei_dm"
+          ]
+        },
+        {
+          "name": "Oslo kommune",
+          "roleOrInterest": "Byggets kommunale forvalter og eier",
+          "powerPosition": "Forvaltnings- og utleierrolle",
+          "sourceIds": [
+            "source_sporvei_city",
+            "source_sporvei_dm"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Utfasing og riving av eldre driftsbygg konkurrerte med bevaring; LTFs egen beretning dokumenterer rednings- og museumsarbeid, men faktiske beslutningsdokumenter er ikke her lest.",
+        "sourceIds": [
+          "source_sporvei_ltf",
+          "source_sporvei_city"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_sporvei_city",
+          "source_sporvei_dm",
+          "source_sporvei_ltf"
+        ],
+        "comparison": "Kommunen og museet beskriver samme bevarte hall, men kommunen oppgir leie 1984 og museet innflytting 1983.",
+        "contradictionsOrSilences": [
+          "Kildene skiller ikke detaljert alle leieavtaler og faktisk bruk.",
+          "De tidligere hallene er ikke dokumentert i en komplett situasjonsplan."
+        ],
+        "conclusionLimits": "Konklusjon om bevaring av Vognhall 5, ikke hele anlegget eller nåværende inngang."
+      },
+      "comparativeScale": {
+        "localFinding": "Den bevarte teglhallen er et materielt spor etter Majorstuas transportsystem.",
+        "widerContext": "LTFs beretning nevner flere tidligere haller i Oslo; Majorstua er én lokal dokumentert bevaringshistorie.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_sporvei_ltf",
+          "source_sporvei_dm"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Utfasing av eldre vognhallbruk og bevaringsarbeid er dokumentert som forskjellige sider av endringen.",
+        "alternativeExplanations": [
+          "Nyere driftsanlegg på Grefsen og endret linjenett bidro til redusert behov."
+        ],
+        "uncertainty": "Eksakt vekting av kommunale, tekniske og økonomiske hensyn i rivevedtak krever samtidige beslutningsdokumenter.",
+        "sourceIds": [
+          "source_sporvei_ltf",
+          "source_sporvei_city"
+        ]
+      }
+    },
+    {
+      "id": "case_sporvei_museum_kilder",
+      "claim": "Museet og den gjenetablerte sporforbindelsen gjør hallen til et sted for tolkning av kollektivhistorien gjennom bygg, kjøretøy og andre kilder.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1985",
+          "end": "2027-01-01",
+          "precision": "period",
+          "rationale": "Museumsetableringen og institusjonsomtalen kontrollert på rapportdato."
+        },
+        "startPoint": "Museet åpnet i 1985.",
+        "endPoint": "Byleksikonet registrerer gjenåpning i 2025; samlingsbeskrivelse kontrollert i 2027.",
+        "breaks": [
+          "Gjenetablert sporforbindelse 1994",
+          "Utstillingen ble gjenoppbygd i 1995–1996, ny gjenåpning i 2025"
+        ],
+        "continuities": [
+          "Bevaring av kollektivmateriell og dokumentasjon",
+          "Frivillig museumsdrift"
+        ],
+        "sourceIds": [
+          "source_sporvei_city",
+          "source_sporvei_byleks",
+          "source_sporvei_dm"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Lokaltrafikkhistorisk Forening",
+          "roleOrInterest": "Museumsdrift og katalogisering",
+          "powerPosition": "Praktisk kunnskaps- og frivillighetsarbeid",
+          "sourceIds": [
+            "source_sporvei_dm",
+            "source_sporvei_ltf"
+          ]
+        },
+        {
+          "name": "Ruter",
+          "roleOrInterest": "Samarbeid om museets drift",
+          "powerPosition": "Institusjonell samarbeidspartner",
+          "sourceIds": [
+            "source_sporvei_dm"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Vedlikehold og kjørbarhet krever praktisk kompetanse og organisering, mens museumssamlingen også har gjenstander som skal forvaltes som historiske kilder.",
+        "sourceIds": [
+          "source_sporvei_ltf",
+          "source_sporvei_dm"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_sporvei_ltf",
+          "source_sporvei_byleks",
+          "source_sporvei_dm"
+        ],
+        "comparison": "LTFs samtidige årsberetning om 2013 viser organisatorisk innsats. Byleksikonet og DigitaltMuseum beskriver utstilling og samlingsinnhold i ulike tidsperioder.",
+        "contradictionsOrSilences": [
+          "Kilder dokumenterer ikke den aktuelle kjørbarheten til hver vogn.",
+          "En sporforbindelse gir ikke garanti for veterantur eller besøksadgang."
+        ],
+        "conclusionLimits": "Ingen påstand om rutetider, fysisk adgang eller at alle vogner kan kjøres."
+      },
+      "comparativeScale": {
+        "localFinding": "Hall, skinner, vogner og billettmateriale som forskjellige historiske spor.",
+        "widerContext": "Samlingsoppføringen dekker Oslo og Akershus; ulike gjenstandstyper gir kilder til kollektivtransport utover hallen.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_sporvei_dm",
+          "source_sporvei_city"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Sporforbindelsen gir en fysisk kobling til linjenettet; organisering og vedlikehold påvirker hvordan den historiske infrastrukturen kan brukes.",
+        "alternativeExplanations": [
+          "Materiellets tekniske tilstand og driftsvilkår kan begrense aktiv bruk."
+        ],
+        "uncertainty": "Sporforbindelsen alene dokumenterer ikke dagens drift eller åpenhet.",
+        "sourceIds": [
+          "source_sporvei_city",
+          "source_sporvei_ltf"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "original",
+    "statement": "Den stående Vognhall 5 er dokumentert som bevaringsobjekt og museum.",
+    "originalSiteRelationship": "Den konkrete hallen på Gardeveien 15, ikke de øvrige revne hallene. Ingen fysisk besøks- eller GPS-verifisering.",
+    "sourceIds": [
+      "source_sporvei_city",
+      "source_sporvei_dm",
+      "source_sporvei_byleks"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Eksisterende aktive quizsett er bevart uendret. Beskrivelsespakken inneholder bare kildebasert quiz-readiness, ikke nye aktive quizsett."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Stedlige hendelser er registrert i den nye claim-baserte epoch-pakken; eldre kollektivtrafikkhistorie er kontekst. Eksisterende PlaceOpen Stories er tomme. Ingen Story- eller aktiv quizendring."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.actors",
+        "caseRealizations.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.comparativeScale",
+        "caseRealizations.causationAndUncertainty",
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Eksisterende aktive quizsett er bevart uendret. Beskrivelsespakken inneholder bare kildebasert quiz-readiness, ikke nye aktive quizsett."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go redaksjonell kildekontroll",
+    "reviewedAt": "2027-01-01",
+    "notes": "A–F kildebelagt og gjennomgått med identitet, spor, tidsforløp, aktører, kildetyper og inferensgrenser. H er kontrollert mot de nye stedlige epoch-claimene og eksisterende native PlaceOpen Stories; ingen ny aktiv quiz eller ubegrunnet besøks-/GPS-endring."
+  }
+}
