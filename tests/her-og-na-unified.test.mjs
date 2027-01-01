@@ -45,3 +45,36 @@ test('editorial cards use safe local venue images, calm source class and expanda
   scope(doc,'Dette stedet').click();await pause();assert.equal(doc.querySelector('.hg-area-event img'),null);
  }finally{dom.window.close();}
 });
+
+test('seven Oslo venues use source-verified originals in cold city cards without loading a PlaceCard',async()=>{
+ const {w,doc,dom}=setup();
+ try{
+  const {createHash}=await import('node:crypto');
+  const index=JSON.parse(fs.readFileSync('data/places/places_index.json','utf8'));
+  const ids=['nationaltheatret','det_andre_teatret','sentrum_scene','kulturkirken_jakob_litteratur','dramatikkens_hus','teater_manu','munch_museet'];
+  w.PLACES=ids.map(id=>index.find(p=>p.id===id));
+  assert(w.PLACES.every(Boolean));
+  w.HGPlaceOpen={getPlace:()=>null}; // cold index path: no PlaceCard has been loaded
+  w.HGEvents.all=w.PLACES.map(p=>({id:'fixture-venue-'+p.id,place_id:p.id,title:'Arrangement '+p.name,start:future,end:'',status:'upcoming',category:'stage',source_url:'https://example.com/program'}));
+  w.HGEvents.byPlace=Object.fromEntries(w.PLACES.map(p=>[p.id,w.HGEvents.all.filter(e=>e.place_id===p.id)]));
+  for(const p of w.PLACES){
+   const m=p.imageMeta;
+   assert.match(p.image,/^bilder\/places\/[a-z0-9_/-]+\.(?:jpg|jpeg)$/i,p.id);
+   assert.match(m.license,/^(?:CC BY-SA [34]\.0|Public domain)$/);
+   assert.match(m.sourcePage,/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+   assert.equal(createHash('sha256').update(fs.readFileSync(p.image)).digest('hex'),m.sourceSha256,p.id+' exact original source bytes');
+   assert.equal(m.assetSha256,m.sourceSha256,p.id+' exact original publication');
+   w.HGAreaPortal.open({placeId:p.id});await pause();
+   const card=doc.querySelector('.hg-area-event'),img=card?.querySelector('img');
+   assert(img,p.id+' image must render from the cold index');
+   assert.equal(img.getAttribute('src'),p.image);
+   assert.equal(img.getAttribute('loading'),'lazy');
+   assert.match(card.querySelector('figcaption').textContent,/Stedsbilde/);
+   assert(card.querySelector('figcaption').textContent.includes(m.credit));
+   assert(card.querySelector('figcaption').textContent.includes(m.license));
+   assert(card.querySelector('figcaption a[href^="https://commons.wikimedia.org/"]'));
+   assert(card.querySelector('a[href="https://example.com/program"]'));
+   doc.getElementById('hgAreaPortal').close();
+  }
+ }finally{dom.window.close();}
+});
