@@ -14,6 +14,38 @@ const grid=document.getElementById("natureGrid"),stats=document.getElementById("
  search=/** @type {HTMLInputElement} */ (document.getElementById("natureSearch")),message=document.getElementById("natureMessage"),more=document.getElementById("natureMore"),
  dialog=/** @type {HTMLDialogElement} */ (document.getElementById("natureDialog")),details=document.getElementById("natureDetails");
 let all=[],activeFilter="all",limit=36;
+let faunaQuizLinks=null;
+// Read only the same mapping used by HGNatureUnlocks. Unknown is distinct
+// from known-unlinked; this explorer never awards, persists or creates quizzes.
+function faunaLinksFromMap(value){
+ if(!value||typeof value!=="object"||Array.isArray(value))throw new Error("Ugyldig samlequizkart");
+ const linked=new Set();
+ for(const route of Object.values(value)){
+  if(!route||typeof route!=="object"||Array.isArray(route))throw new Error("Ugyldig samlequizrad");
+  if(route.fauna===undefined)continue;
+  if(!Array.isArray(route.fauna)||route.fauna.some(id=>typeof id!=="string"||!id.trim()))throw new Error("Ugyldig faunakobling");
+  route.fauna.forEach(id=>linked.add(id.trim()));
+ }
+ return linked;
+}
+async function readFaunaQuizLinks(){
+ if(kind!=="fauna")return null;
+ try{
+  const res=await fetch("data/natur/nature_unlock_map.json",{cache:"no-store"});
+  if(!res.ok)throw new Error("Kunne ikke laste samlequizkartet");
+  return faunaLinksFromMap(await res.json());
+ }catch(error){
+  console.warn("[NatureExplorer] Samlequizkart utilgjengelig",error);
+  return null;
+ }
+}
+function collectionStatus(a,have,detail=false){
+ if(have)return detail?"✓ Samlet gjennom quiz":"✓ Samlet";
+ if(kind!=="fauna")return detail?"Ikke samlet ennå":"Ikke samlet";
+ if(faunaQuizLinks===null)return "Samlequizstatus ukjent";
+ if(faunaQuizLinks.has(String(a.id).trim()))return "Samlequiz knyttet";
+ return "Ingen samlequiz knyttet ennå";
+}
 const node=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!=null)x.textContent=String(txt);return x;};
 const list=(v)=>Array.isArray(v)?v.filter(Boolean).map(String):v?[String(v)]:[];
 const name=(a)=>String(a.taxonomy?.norsk_navn || a.title || a.name || a.id || "Ukjent art");
@@ -64,7 +96,7 @@ function openArt(a){
  details.appendChild(node("div","",icon));
  const h=node("h2","",name(a));h.id="natureDetailTitle";details.appendChild(h);
  if(latin(a))details.appendChild(node("p","ne-detail-latin",latin(a)));
- details.appendChild(node("p","ne-detail-status",collected().has(String(a.id))?"✓ Samlet gjennom quiz":"Ikke samlet ennå"));
+ details.appendChild(node("p","ne-detail-status",collectionStatus(a,collected().has(String(a.id)),true)));
  const imageInfo=media(a);
  if(imageInfo){
   const wrap=node("div","ne-detail-artwork");
@@ -92,7 +124,7 @@ function openArt(a){
  else dialog.setAttribute("open","");
 }
 function card(a,have){
- const b=node("button","ne-card");b.type="button";b.setAttribute("aria-label",name(a)+(have?", samlet":", ikke samlet"));
+ const b=node("button","ne-card");b.type="button";b.setAttribute("aria-label",name(a)+", "+collectionStatus(a,have).replace(/^✓ /,"").toLocaleLowerCase("nb"));
  const image=node("div","ne-photo",kind==="flora"?"":icon);
  const imageInfo=media(a);
  if(imageInfo){image.textContent="";appendImage(image,imageInfo,name(a));}
@@ -103,7 +135,7 @@ function card(a,have){
  const body=node("div","ne-card-body");body.appendChild(node("span","ne-card-title",name(a)));
  if(latin(a))body.appendChild(node("span","ne-latin",latin(a)));
  if(imageInfo?.exampleLabel)body.appendChild(node("span","ne-latin",imageInfo.exampleLabel));
- body.appendChild(node("span","ne-status"+(have?" collected":""),have?"✓ Samlet":"Ikke samlet"));
+ body.appendChild(node("span","ne-status"+(have?" collected":""),collectionStatus(a,have)));
  b.appendChild(body);b.addEventListener("click",()=>openArt(a));return b;
 }
 function render(){
@@ -127,7 +159,8 @@ function render(){
 }
 async function load(){
  try{
-  const res=await fetch("data/runtime/nature-all.json");
+  const [res,quizLinks]=await Promise.all([fetch("data/runtime/nature-all.json"),readFaunaQuizLinks()]);
+  faunaQuizLinks=quizLinks;
   if(!res.ok)throw new Error("Kunne ikke laste artsmanifestet");
   const manifest=await res.json();
   const files=manifest?.groups?.[kind];
