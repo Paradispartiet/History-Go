@@ -78,3 +78,26 @@ test('seven Oslo venues use source-verified originals in cold city cards without
   }
  }finally{dom.window.close();}
 });
+
+test('Kloden Pilotscenen cold event card displays explicitly marked original illustration, not documentary photography',async()=>{
+ const {w,doc,dom}=setup();
+ try{
+  const {createHash}=await import('node:crypto');
+  const index=JSON.parse(fs.readFileSync('data/places/places_index.json','utf8'));
+  const p=index.find(p=>p.id==='kloden_teater_pilotscenen');
+  assert(p);w.PLACES=[p];w.HGPlaceOpen={getPlace:()=>null};
+  const m=p.imageMeta;
+  assert.equal(m?.assetType,'ai_generated_illustration');
+  assert.equal(m.isDocumentaryPhoto,false);
+  assert.equal(m.label,'Illustrasjon – ikke fotografi');
+  assert.equal(createHash('sha256').update(fs.readFileSync(p.image)).digest('hex'),m.originalSha256);
+  const e={id:'fixture-kloden',place_id:p.id,title:'Pilotscenen på programmet',start:future,end:'',status:'upcoming',category:'stage',source_url:'https://www.kloden.no/'};
+  w.HGEvents.all=[e];w.HGEvents.byPlace={[p.id]:[e]};
+  w.HGAreaPortal.open({placeId:p.id});await pause();
+  const card=doc.querySelector('.hg-area-event');
+  assert.equal(card.querySelector('img').getAttribute('src'),p.image);
+  assert.match(card.querySelector('figcaption').textContent,/Illustrasjon, ikke fotografi/);
+  assert(card.querySelector('a[href="https://www.kloden.no/"]'));
+  assert.equal(w.getGeoCalls(),0);
+ }finally{dom.window.close();}
+});
