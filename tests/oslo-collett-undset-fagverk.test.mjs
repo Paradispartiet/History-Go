@@ -14,3 +14,10 @@ test('Collett original documentary images are byte-identical and credited; archi
 });
 test('Undset statue remains a distinct source-bound approximate digital anchor; existing photo unchanged',()=>{const p=j(owner(ids[1])),a=p.fagverk.article.join(' ');assert.match(a,/Kjersti Wexelsen Goksøyr.*1991.*omtrentlige.*Stensgata 5.*1894 til 1897.*ingeniørkontor.*1928/s);assert.match(a,/ikke dagens tilgjengelighet eller nøyaktig plassering/);assert.equal(p.image,'bilder/places/Sigrid_Undset_statuen.JPG');assert.equal(sha(p.image),'3882b26a46ce62d107d0e654aa303bbc89732a88d3f25dc04e618609dce8b4fd');assert.equal(p.cardImage,'');});
 test('both places bind only to operative chapter emne targets',()=>{for(const id of ids){const f=j(owner(id)).fagverk;const allowed=new Set(f.subject_ids.flatMap(s=>reg.subjects[s].chapters.flatMap(c=>c.emne_ids)));for(const e of f.emne_ids)assert(allowed.has(e),e);for(const l of f.lenses){assert(f.emne_ids.includes(l.emne_id));assert(reg.subjects[l.subject_id].chapters.some(x=>x.emne_ids.includes(l.emne_id)));}}});
+test('both places satisfy native substance thresholds for inquiry and observable evidence',()=>{
+ const words=v=>String(v??'').trim().split(/\s+/u).filter(Boolean).length;
+ for(const id of ids){const f=j(owner(id)).fagverk;
+  for(const q of f.guiding_questions)assert(words(q)>=7&&q.trim().endsWith('?'),id+': '+q);
+  for(const tr of f.observable_traces)assert(words(tr.title)>=2&&words(tr.observation)>=6&&words(tr.interpretation_boundary)>=6,id+': '+tr.title);
+ }
+});
