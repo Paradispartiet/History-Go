@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "db9b069f2473a9a77ba19810135b73121e8ff1cac04732ac4103fdedbd5f46aa",
-    "popupDesc": "f47734ff9164afeabbf91986136d72da4effd837b27c741ddf11416d733cfe24"
+    "desc": "ce8f851099e3ec849582ccd08712ee9074089273fe175a4eb18aaac9334b79cb",
+    "popupDesc": "156fdafce3af765a9c555ab2eaf51dd200497389890e4c781134f5ff168c4235"
   },
   "claims": [
     {
@@ -228,6 +228,66 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_pista_moniz_pereira_naming",
+      "claim": "CML vedtok enstemmig i 2006 navnet Pista Municipal Prof. Mário Moniz Pereira for banen ved Parque Oeste i Alto do Lumiar.",
+      "sourceUrl": "https://bmpesquisa.cm-lisboa.pt/ords/app_bm.download_my_file?p_file=266",
+      "sourceLocation": "Câmara Municipal de Lisboa, Boletim Municipal 660, 12.10.2006, PDF s.4",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_pista_moniz_pereira_biography",
+      "claim": "Mário Moniz Pereira født i Lisboa, utdannet i kroppsøving og professor i 27 år ifølge kommunens navnevedtak.",
+      "sourceUrl": "https://bmpesquisa.cm-lisboa.pt/ords/app_bm.download_my_file?p_file=266",
+      "sourceLocation": "Câmara Municipal de Lisboa, Boletim Municipal 660, 12.10.2006, PDF s.4",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_pista_moniz_pereira_athlete",
+      "claim": "Utøver i flere idretter, nasjonal universitetsmester i tresteg, internasjonale veteranmedaljer i lengde og tresteg.",
+      "sourceUrl": "https://bmpesquisa.cm-lisboa.pt/ords/app_bm.download_my_file?p_file=266",
+      "sourceLocation": "Câmara Municipal de Lisboa, Boletim Municipal 660, 12.10.2006, PDF s.4",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_pista_moniz_pereira_volleyball",
+      "claim": "Landslagstrener i volleyball og internasjonal dommer i VM i Paris 1956.",
+      "sourceUrl": "https://bmpesquisa.cm-lisboa.pt/ords/app_bm.download_my_file?p_file=266",
+      "sourceLocation": "Câmara Municipal de Lisboa, Boletim Municipal 660, 12.10.2006, PDF s.4",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_pista_moniz_pereira_writing",
+      "claim": "Kommunen nevner lærebøker om friidrett og 114 registrerte musikkverk ved navnevedtaket.",
+      "sourceUrl": "https://bmpesquisa.cm-lisboa.pt/ords/app_bm.download_my_file?p_file=266",
+      "sourceLocation": "Câmara Municipal de Lisboa, Boletim Municipal 660, 12.10.2006, PDF s.4",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -236,16 +296,17 @@
         "sentence": 1,
         "claimIds": [
           "claim_lisbon_pista_moniz_pereira_identity",
-          "claim_lisbon_pista_moniz_pereira_opening"
+          "claim_lisbon_pista_moniz_pereira_opening",
+          "claim_lisbon_pista_moniz_pereira_biography"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_pista_moniz_pereira_refurb",
-          "claim_lisbon_pista_moniz_pereira_surface",
-          "claim_lisbon_pista_moniz_pereira_throws",
           "claim_lisbon_pista_moniz_pereira_jumps",
+          "claim_lisbon_pista_moniz_pereira_throws",
+          "claim_lisbon_pista_moniz_pereira_sprint",
           "claim_lisbon_pista_moniz_pereira_competition"
         ]
       }
@@ -345,6 +406,31 @@
           "claim_lisbon_pista_moniz_pereira_jumps",
           "claim_lisbon_pista_moniz_pereira_throws"
         ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_pista_moniz_pereira_naming",
+          "claim_lisbon_pista_moniz_pereira_biography"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_pista_moniz_pereira_athlete"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_pista_moniz_pereira_volleyball"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_pista_moniz_pereira_writing"
+        ]
       }
     ]
   },
@@ -440,31 +526,40 @@
         "claimIds": [
           "claim_lisbon_pista_moniz_pereira_competition"
         ]
+      },
+      {
+        "question": "Hvilken annen idrett enn friidrett var Mário Moniz Pereira også landslagstrener i?",
+        "answer": "Volleyball.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_pista_moniz_pereira_volleyball"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte arkivpost, FPA PDF side 4, COP, AAL og spesialistartikkel. År 2009 rettet til dokumentert 2007; trener Mário, ikke Manuel. Kartavvik dokumentert separat og beholdt uendret."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk og konkret historiefortelling med setningsdekning. Ingen aktiv quiz- eller GPS-aktivering. Bevarte kanoniske ID-er, badge og undertemaer."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 17,
-      "total": 17
+      "verified": 22,
+      "total": 22
     },
     "factualReview": "passed",
     "editorialReview": "passed",

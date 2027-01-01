@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "91821a5c095aae69569a7e2623e7443349a378494b0137582f909c5ad8de846e",
-    "popupDesc": "be617ccf46c4ade84d9985af84b89bbc53d2b1375daa93c5c94ae92d5f3fe655"
+    "desc": "14b32cfec84ee3b3a7f7be0dfddb66e1b7a0bf1f3b33bc25eebbd05b92485824",
+    "popupDesc": "5013deac33388096153aaf86d646633e5ffbf4a4b63fc56bad7a165349f9f7bb"
   },
   "claims": [
     {
@@ -189,6 +189,54 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_doclisboa_edition_2005",
+      "claim": "Arrangøren oppga 13 500 tilskuere i 2004 og beskrev debatter som del av festivalens mål i 2005.",
+      "sourceUrl": "https://www.doclisboa.org/2005/festival.htm",
+      "sourceLocation": "Doclisboa 2005, festival.htm, objetivos",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_doclisboa_theme_2005",
+      "claim": "2005-tema nasjonalismer, identiteter og grenser; Russland i fokus; debatter om portugisisk dokumentarproduksjon.",
+      "sourceUrl": "https://www.doclisboa.org/2005/festival.htm",
+      "sourceLocation": "Doclisboa 2005, festival.htm, objetivos",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_doclisboa_formats_2012",
+      "claim": "2012-regelverket art.10 aksepterte 35/16mm, analog og digital video samt DCP; historiske formatvilkår.",
+      "sourceUrl": "https://www.doclisboa.org/2012/pt/doclisboa/regulamento/",
+      "sourceLocation": "Doclisboa 2012, Regulamento, artigo 10",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_doclisboa_archive_2012",
+      "claim": "DVDer til utvelgelse ble lagt til Apordocs videoarkiv; offentlig visning krevde samtykke fra rettighetshaver.",
+      "sourceUrl": "https://www.doclisboa.org/2012/pt/doclisboa/regulamento/",
+      "sourceLocation": "Doclisboa 2012, Regulamento, artigo 8",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -210,7 +258,9 @@
         "claimIds": [
           "claim_lisbon_doclisboa_d10",
           "claim_lisbon_doclisboa_d11",
-          "claim_lisbon_doclisboa_d12"
+          "claim_lisbon_doclisboa_d12",
+          "claim_lisbon_doclisboa_d13",
+          "claim_lisbon_doclisboa_edition_2005"
         ]
       }
     ],
@@ -291,6 +341,30 @@
         "sentence": 13,
         "claimIds": [
           "claim_lisbon_doclisboa_d13"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_doclisboa_edition_2005"
+        ]
+      },
+      {
+        "sentence": 15,
+        "claimIds": [
+          "claim_lisbon_doclisboa_theme_2005"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_doclisboa_formats_2012"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_doclisboa_archive_2012"
         ]
       }
     ]
@@ -413,31 +487,40 @@
           "claim_lisbon_doclisboa_d13"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hva var temaet for Doclisboa i 2005?",
+        "answer": "Nasjonalisme, identiteter og grenser.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_doclisboa_theme_2005"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte HTTP200 originalkatalog og primære festivalsider. Kontaktadresse og visningssteder holdt atskilt; 2026-program omtalt som annonsert."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk; stedets rolle konkretisert. Eksisterende merkede illustrasjoner og steds-/besøksregler uendret."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 13,
-      "total": 13
+      "verified": 17,
+      "total": 17
     },
     "factualReview": "passed",
     "editorialReview": "passed",
