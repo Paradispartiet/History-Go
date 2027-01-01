@@ -12,7 +12,7 @@ const data = JSON.parse(fs.readFileSync('data/runtime/place-open/blaa.json','utf
 const collection = JSON.parse(fs.readFileSync('data/quizcards/musikk/topp10_musikk_oslo_v1_batch01.json','utf8'));
 const card = collection.cards.find(c => c.targetId === id);
 assert.ok(card && card.questions.length === 10);
-assert.equal(data.people.length,3);
+assert.deepEqual(data.people.map(person=>person.id).sort(),["bugge_wesseltoft", "kjell_einar_karlsen", "martin_revheim"]);
 assert.equal(data.place.fagverk?.status,'curated');
 const out = 'artifacts/blaa-v1-app-qa';
 fs.mkdirSync(out,{recursive:true});
@@ -55,20 +55,10 @@ try {
    await page.waitForFunction(title=>{const el=document.getElementById('pcQuizCardContent');return !el?.hidden && el?.querySelector('h3')?.textContent===title && el.querySelectorAll('.pc-rendered-quiz-list > li').length===10},card.title,{timeout:20000});
    const flip=page.locator('#pcFrontCardFlip');
    await page.evaluate(()=>document.querySelector('#hgOnboardingModal .hg-onb-close')?.click());
-   await flip.scrollIntoViewIfNeeded();
-   // The card may extend beyond a mobile viewport; click the first unobstructed point.
-   const point=await flip.evaluate(el=>{
-     const r=el.getBoundingClientRect(),minY=Math.max(r.top,0),maxY=Math.min(r.bottom,innerHeight);
-     for(const fraction of [0.5,0.75,0.25,0.9,0.1]){
-       const y=minY+(maxY-minY)*fraction;
-       for(const x of [r.left+20,r.left+r.width/2]){
-         if(el.contains(document.elementFromPoint(x,y)))return {x:x-r.left,y:y-r.top};
-       }
-     }
-     return null;
-   });
-   assert.ok(point,'PlaceCard flip not clickable');
-   await flip.click({position:point,timeout:20000});
+   // The photo opens full-size; the separate public QuizCard control flips the card.
+   const publicFlip=page.locator('#placeCard .pc-photo-quiz-flip');
+   await publicFlip.waitFor({state:'visible',timeout:20000});
+   await publicFlip.click({timeout:20000});
    assert.equal(await flip.evaluate(el=>el.classList.contains('is-flipped')),true);
    await page.locator('#pcQuizExpandBtn').click({timeout:20000});
    const expanded=page.locator('#pcQuizExpanded');
@@ -83,9 +73,24 @@ try {
 
    await page.keyboard.press('Escape');
    assert.equal(await expanded.evaluate(el=>el.hidden),true);
-   const people=page.locator('#pcPeopleIcon');
+   const peopleSource=page.locator('#pcPeopleIcon');
+   // The magazine layout keeps the canonical owner as backing data and shows
+   // the separate contextual inline public control. Keep exact collection count.
+   await page.waitForFunction(expected=>{
+     const card=document.getElementById('placeCard');
+     const source=document.getElementById('pcPeopleIcon');
+     if(!source||source.hidden||source.getAttribute('aria-hidden')==='true'||source.dataset.collectionItemCount!==String(expected))return false;
+     const inline=card?.querySelector('[data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button');
+     if(card?.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place')){
+       const img=inline?.querySelector('img');const rect=inline?.getBoundingClientRect();
+       return inline instanceof HTMLButtonElement&&rect?.width>0&&rect?.height>0&&img instanceof HTMLImageElement&&img.complete&&img.naturalWidth>0;
+     }
+     const rect=source.getBoundingClientRect();return rect.width>0&&rect.height>0;
+   },data.people.length,{timeout:25000});
+   assert.equal(await peopleSource.getAttribute('aria-hidden'),'false');
+   const editorial=await page.locator('#placeCard').evaluate(card=>card.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place'));
+   const people=editorial?page.locator('[data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button'):peopleSource;
    await people.waitFor({state:'visible',timeout:15000});
-   assert.equal(await people.getAttribute('aria-hidden'),'false');
    await people.click({timeout:15000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');
    await popup.waitFor({state:'visible',timeout:15000});
