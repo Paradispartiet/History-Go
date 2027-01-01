@@ -326,7 +326,10 @@ earlyToastQueue.forEach((args) => {
     n.setAttribute("aria-label","Tilbake fra History Go");
     n.setAttribute("data-map-return","true");
     n.innerHTML = `<div class="top"><div class="toggle"><span class="mark">C</span><span class="copy"><small>${clock ? `<span class="map-return-origin">Fra Civication-kartet · </span><span class="map-return-clock">Spilltid ${clock}</span>` : "Fra Civication-kartet"}</small><strong>${esc(ticket.place_name || ticket.place_id)}</strong></span></div><button type="button" class="return" data-return-map>Tilbake til Civication</button></div>`;
-    if (focused) n.querySelector("[data-return-map]")?.focus({preventScroll:true});
+    if (focused) {
+      const returnButton = /** @type {HTMLButtonElement | null} */ (n.querySelector("[data-return-map]"));
+      returnButton?.focus({preventScroll:true});
+    }
     n.style.bottom = "var(--hg-map-return-bottom, calc(env(safe-area-inset-bottom,0px) + 86px))";
     const top = n.getBoundingClientRect?.().top;
     if (Number.isFinite(top)) document.body?.style?.setProperty?.("--hg-mission-notification-bottom",`${Math.ceil(innerHeight-top+12)}px`);

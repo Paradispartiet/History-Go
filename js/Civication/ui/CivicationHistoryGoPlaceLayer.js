@@ -709,7 +709,7 @@
       if (!ticket?.entry_token || typeof ticket.place_id !== "string" || !Number.isFinite(age) || age < 0 || age >= MAP_RETURN_MAX_AGE) return;
       const explicit = url.searchParams.get("civiReturnPlace");
       const navigation = window.performance?.getEntriesByType?.("navigation")?.[0];
-      const back = (event?.type === "pageshow" && event.persisted === true) || navigation?.type === "back_forward";
+      const back = (event?.type === "pageshow" && event.persisted === true) || (navigation != null && "type" in navigation && navigation.type === "back_forward");
       const historyToken = window.history.state?.[MAP_RETURN_ENTRY_KEY];
       if (explicit !== null) {
         if (ticket.returning !== true || explicit !== ticket.place_id) return;
