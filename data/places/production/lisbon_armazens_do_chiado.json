@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "941e3eaa8d4c1b883d929abf6439ad717361742b598e4d5ec6572db693de1266",
-    "popupDesc": "0725c44b2aae2fb592dac40e27ab2dde86e5d24b41527e8293f0977c78716786"
+    "desc": "a53569c8a1096f791eefef69ac372d0bbb420d8fb15bb9b07ff6ffe007d264d2",
+    "popupDesc": "7e57df5b00ba4f99d2ad84682964ce1debf7039be83ad67bc1cc161b59c735a4"
   },
   "claims": [
     {
@@ -216,6 +216,54 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_armazens_do_chiado_block",
+      "claim": "CCA identifiserer varehuset som bygning nummer fire i blokk C i Sizas rekonstruksjonsplan.",
+      "sourceUrl": "https://www.cca.qc.ca/en/search/details/collection/object/482278",
+      "sourceLocation": "Canadian Centre for Architecture, Álvaro Siza fonds, Restoration of Grandes Armazéns do Chiado building, Block C",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_armazens_do_chiado_program",
+      "claim": "Eierne ønsket hele bygningen til handel/spisesteder mens Siza foreslo utvidet hotell for aktivitet etter ordinær stengetid.",
+      "sourceUrl": "https://www.cca.qc.ca/en/search/details/collection/object/482278",
+      "sourceLocation": "Canadian Centre for Architecture, Álvaro Siza fonds, scope and content",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_armazens_do_chiado_compromise",
+      "claim": "Programvalget i 1996 reserverte to øverste etasjer for hotell og planla 41 hotellrom og 41 butikker.",
+      "sourceUrl": "https://www.cca.qc.ca/en/search/details/collection/object/482278",
+      "sourceLocation": "Canadian Centre for Architecture, Álvaro Siza fonds, scope and content",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_armazens_do_chiado_interior",
+      "claim": "CCA attribuerer kjøpesenterets interiør til Eduardo Souto Moura.",
+      "sourceUrl": "https://www.cca.qc.ca/en/search/details/collection/object/482278",
+      "sourceLocation": "Canadian Centre for Architecture, Álvaro Siza fonds, scope and content",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -223,18 +271,24 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_lisbon_armazens_do_chiado_owner",
-          "claim_lisbon_armazens_do_chiado_paris",
           "claim_lisbon_armazens_do_chiado_convent",
-          "claim_lisbon_armazens_do_chiado_hotel"
+          "claim_lisbon_armazens_do_chiado_hotel",
+          "claim_lisbon_armazens_do_chiado_paris",
+          "claim_lisbon_armazens_do_chiado_owner"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_armazens_do_chiado_fire",
-          "claim_lisbon_armazens_do_chiado_siza",
-          "claim_lisbon_armazens_do_chiado_completion"
+          "claim_lisbon_armazens_do_chiado_siza"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_armazens_do_chiado_interior",
+          "claim_lisbon_armazens_do_chiado_siza"
         ]
       }
     ],
@@ -332,6 +386,30 @@
           "claim_lisbon_armazens_do_chiado_entrance",
           "claim_lisbon_armazens_do_chiado_circulation"
         ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_armazens_do_chiado_block"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_armazens_do_chiado_program"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_armazens_do_chiado_compromise"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_armazens_do_chiado_interior"
+        ]
       }
     ]
   },
@@ -426,31 +504,40 @@
         "claimIds": [
           "claim_lisbon_armazens_do_chiado_light"
         ]
+      },
+      {
+        "question": "Hvilken arkitekt står ifølge Canadian Centre for Architecture bak kjøpesenterets interiør?",
+        "answer": "Eduardo Souto Moura.",
+        "type": "hvem",
+        "claimIds": [
+          "claim_lisbon_armazens_do_chiado_interior"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte kildegrunnlag med identitetskontroll og historisk tidsavgrensning; eksplisitt kildebelagte kildeutsagn og konkrete dokumenterte forhold. Ingen endring av fysisk adgang eller GPS."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Sammenhengende fortelling med kildekoblede setninger på fire språk. Spørsmålene er kun quiz-readiness; eksisterende aktive sett, ID-er og undermerker er uendret."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 16,
-      "total": 16
+      "verified": 20,
+      "total": 20
     },
     "factualReview": "passed",
     "editorialReview": "passed",

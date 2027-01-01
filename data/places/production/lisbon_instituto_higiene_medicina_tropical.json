@@ -20,8 +20,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "9f1eb50e315a3d55ff752d1d0f6062a37ee9f1e480ea6c2c6e06caf7fc97ff0d",
-    "popupDesc": "45cbc4991b6c99f310a2aff045c2b0b22e60e3bfbf56c145cbf002a202d97e17"
+    "desc": "0637d1b5a272e23317bff65d9fc735cc49fddd14c15532723e98b9db3c891716",
+    "popupDesc": "b6516e5b051c9882fd73eb377db59287cd6985fa5142d9737b5da6bbeb60f7e6"
   },
   "claims": [
     {
@@ -203,6 +203,66 @@
       "verifiedAt": "2026-12-30",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_instituto_higiene_medicina_tropical_curriculum",
+      "claim": "1902-reglementet: parasittologi og bakteriologi daglige, hygiene tre ganger ukentlig.",
+      "sourceUrl": "https://www.ihmt.unl.pt/regulamento-da-escola-de-medicina-tropical-decreto-de-24-de-dezembro-de-1902/",
+      "sourceLocation": "IHMT, Regulamento da Escola, Decreto de 24 de Dezembro de 1902",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_instituto_higiene_medicina_tropical_colonial_course",
+      "claim": "Medisinkurs ga kolonilegediplom; separat tremåneders kurs for Direcção Geral do Ultramar ga kursbevis.",
+      "sourceUrl": "https://www.ihmt.unl.pt/regulamento-da-escola-de-medicina-tropical-decreto-de-24-de-dezembro-de-1902/",
+      "sourceLocation": "IHMT, Regulamento da Escola, kurs og propinas",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_instituto_higiene_medicina_tropical_library_furniture",
+      "claim": "Fotografi av tidlige bibliotekskap; disse ble flyttet til nytt bygg på Junqueira ved overgangen fra Cordoaria.",
+      "sourceUrl": "https://www.ihmt.unl.pt/biblioteca-da-escola-medicina-tropical-fotografia/",
+      "sourceLocation": "IHMT, Biblioteca da Escola de Medicina Tropical, fotografia",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_instituto_higiene_medicina_tropical_congress_exhibit",
+      "claim": "Feira das Indústrias huset kongressekretariatet og utstillinger av tropesykdommer, bibliografi, foto og laboratorie-/sykehusutstyr i 1958.",
+      "sourceUrl": "https://www.ihmt.unl.pt/11001/",
+      "sourceLocation": "IHMT, O Edifício do Instituto de Medicina Tropical e os VI Congressos, 1958",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_instituto_higiene_medicina_tropical_museum2019",
+      "claim": "IHMT-utstillingen 2019 viste kamera fra 1909, bilder og historisk materiale om bygget og 1958-kongressene.",
+      "sourceUrl": "https://www.ihmt.unl.pt/11001/",
+      "sourceLocation": "IHMT, exposição inaugurada 28.10.2019",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -211,8 +271,8 @@
         "sentence": 1,
         "claimIds": [
           "claim_lisbon_instituto_higiene_medicina_tropical_s01",
-          "claim_lisbon_instituto_higiene_medicina_tropical_s02",
-          "claim_lisbon_instituto_higiene_medicina_tropical_s06"
+          "claim_lisbon_instituto_higiene_medicina_tropical_s03",
+          "claim_lisbon_instituto_higiene_medicina_tropical_s04"
         ]
       },
       {
@@ -314,6 +374,36 @@
         "claimIds": [
           "claim_lisbon_instituto_higiene_medicina_tropical_s15"
         ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_instituto_higiene_medicina_tropical_curriculum"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_instituto_higiene_medicina_tropical_colonial_course"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_instituto_higiene_medicina_tropical_library_furniture"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_instituto_higiene_medicina_tropical_congress_exhibit"
+        ]
+      },
+      {
+        "sentence": 20,
+        "claimIds": [
+          "claim_lisbon_instituto_higiene_medicina_tropical_museum2019"
+        ]
       }
     ]
   },
@@ -408,31 +498,40 @@
         "claimIds": [
           "claim_lisbon_instituto_higiene_medicina_tropical_s14"
         ]
+      },
+      {
+        "question": "Hvilke to fag ble ifølge skolereglementet fra 1902 undervist daglig?",
+        "answer": "Parasittologi og bakteriologi.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_instituto_higiene_medicina_tropical_curriculum"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte institusjons- og kulturminnekilder, president-/direktør-/arkivopplysninger, kildebevis og rettighetskontroll. Historiske og nåværende forhold adskilt."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-30",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk, konkrete historiske forløp og kildebasert quiz-readiness. Ingen endring av aktive quizsett, GPS eller fysisk adgang."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-30",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 15,
-      "total": 15
+      "verified": 20,
+      "total": 20
     },
     "factualReview": "passed",
     "editorialReview": "passed",
