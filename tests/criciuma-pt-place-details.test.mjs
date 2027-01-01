@@ -305,3 +305,26 @@ test('Rio sampling-method preview resolves to exact five-point original in both 
  assert.equal(place.physicalVisitDisabled,true);
  assert.equal(view.physicalVisitDisabled,true);
 });
+
+test('MuZoo Parque das Nações distinguishes dated visit counts and future exhibition, with localized sources and unchanged visit lock',async()=>{
+ const {localizePlaceDetails}=await load();
+ const id='criciuma_museu_zoologia_parque_das_nacoes';
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const locale=JSON.parse(readFileSync(new URL('../data/i18n/content/places/pt.json',import.meta.url),'utf8'))[id];
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+ const view=localizePlaceDetails(place,'pt',pack);
+ assert.match(place.popupDesc,/26 000 besøk/);
+ assert.match(place.popupDesc,/over 30 000 besøk/);
+ assert.match(place.popupDesc,/åpningen kunne vente til 2027/);
+ assert.match(locale.popupDesc,/26 mil visitas/);
+ assert.match(locale.popupDesc,/mais de 30 mil visitas/);
+ assert.match(locale.popupDesc,/inauguração poderia ficar para 2027/);
+ const url='https://engeplus.com.br/noticia/museu-de-zoologia-do-parque-das-nacoes-completa-um-ano-de-funcionamento-em-crici-224743';
+ const oldLink=place.externalLinks.find(x=>x.url===url);
+ assert.equal(oldLink?.label,'Engeplus: besøkstall og museumskoordinatorens intervju, desember 2025');
+ assert.deepEqual(view.externalLinks.find(x=>x.url===url),{...oldLink,label:'Engeplus: números de visitantes e entrevista com a coordenadora do museu, dezembro de 2025'});
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+ assert.equal(Object.keys(pack.entries).length,43);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+});
