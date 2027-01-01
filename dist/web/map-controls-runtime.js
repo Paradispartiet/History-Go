@@ -114,10 +114,13 @@
         return runtimeDomain || placeCategoryIds.has(category.id);
       });
     }
-    return runtimeCategories().filter((category) => category.scope !== "subfield_display").map((category) => ({
-      ...category,
-      image: `bilder/merker/${category.id}.PNG`
-    }));
+    return runtimeCategories().filter((category) => category.scope !== "subfield_display").map((category) => {
+      var _a, _b;
+      return {
+        ...category,
+        image: ((_b = (_a = win.DataHub) == null ? void 0 : _a.getBadgeImagePath) == null ? void 0 : _b.call(_a, category.id)) || ""
+      };
+    });
   }
   function sanitizeActiveCategories() {
     const validIds = new Set(mapApplicableCategories().map((category) => category.id));
