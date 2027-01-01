@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "mariakirken_ruin_oslo",
+  "placeFile": "data/places/historie/oslo/places_historie/mariakirken_ruin_oslo.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Ruin av Mariakirken, Riksantikvarens kirkested 42178 ved Kongsgården på Øren, flere kirkefaser fra omkring 1000-tallet.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Bevarte og delvis supplerte murpartier og markerte eldre stolpespor på det konkrete kirkestedet, ikke hele middelalderbyen.",
+    "temporalScope": {
+      "start": "omkring 1050",
+      "end": "2027-01-01",
+      "precision": "period",
+      "rationale": "Omtrentlig tidlig kirke, videre bygge- og brukshistorie og senere ruinbevaring."
+    },
+    "sourceIds": [
+      "source_maria_ra",
+      "source_maria_scholarly"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_tid_periodisering_epoker",
+      "siteSpecificRationale": "Byggefasene og forskjellen mellom revidert vestfrontdatering og større teglkor viser historisk periodisering.",
+      "caseIds": [
+        "case_maria_byggefaser"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Kirken, kongsgården, havneområdet, ruinbevaring og parkanlegg har ulike historiske lag som kan leses kildekritisk.",
+      "caseIds": [
+        "case_maria_byggefaser",
+        "case_maria_kongemakt_ruin"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_maria_ra",
+      "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/42178?f=json",
+      "sourceLocation": "Lokalitet 42178, informasjon om kirken, byggefaser, kapellrett og graver",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "current",
+      "provenance": "Riksantikvarens Askeladden-registrering med NIKUs dokumentasjon og kildehenvisninger.",
+      "limitations": "Revisjoner av dateringen må skilles fra selve registerets historikk; polygonet er ikke plan over inngang."
+    },
+    {
+      "id": "source_maria_scholarly",
+      "url": "https://ojs.novus.no/index.php/CM/article/download/1484/1468",
+      "sourceLocation": "Stige og Snekkestad 2017, s.147–155 og s.194–196",
+      "sourceType": "scholarly",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Fagartikkel som sammenholder original murverk, tidligere utgravingshistorie og skriftlige kilder, samt fremmer revidert kronologi.",
+      "limitations": "Forfatternes hypotetiske modell er ikke original middelaldertegning eller sikker detaljoppmåling."
+    },
+    {
+      "id": "source_maria_snl",
+      "url": "https://snl.no/Mariakirken_-_Oslo",
+      "sourceLocation": "Mariakirken, byggefaser og utgravninger",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Fagredigert leksikon, med oversikt over kirkehistorien.",
+      "limitations": "Oppgir undersøkelse 1867, forskningsartikkelen 1868; dette behandles kildekritisk."
+    },
+    {
+      "id": "source_maria_oppdag",
+      "url": "https://www.oppdagmiddelalderbyen.no/lokasjoner/mariakirken",
+      "sourceLocation": "Mariakirken, Skiltet",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "current",
+      "provenance": "Oslo kommunes stedlige formidling av ruin, stolpemarkeringer og gravsted.",
+      "limitations": "Populær formidling av byggehistorie, ikke fullstendig vitenskapelig dateringsdiskusjon eller besøksveiledning."
+    },
+    {
+      "id": "source_park_city",
+      "url": "https://www.oslo.kommune.no/natur-kultur-og-fritid/kunst-og-kultur/kultureiendommer/middelalderparken/",
+      "sourceLocation": "Om kultureiendommen, rekonstruert strandlinje",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "current",
+      "provenance": "Kommunal forvaltningsside om middelalderparkens geografiske avgrensing.",
+      "limitations": "Parkens moderne opparbeiding skal ikke leses som eksakt historisk fjordlinje eller bekreftet adgang."
+    },
+    {
+      "id": "source_niku_bispevika",
+      "url": "https://www.niku.no/prosjekter/arkeologiske-undersokelser-i-bispevika-tomt-b8b/",
+      "sourceLocation": "Prosjektomtale, bryggeanlegg og Kongsgården på Øra",
+      "sourceType": "institutional",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "NIKUs egen faglige prosjektomtale av feltarbeid i Bispevika 2022–23.",
+      "limitations": "Bryggeanleggene er kontekst for kongsgården, ikke direkte ny utgraving av Mariakirken."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_maria_byggefaser",
+      "claim": "Kirkeruinen dokumenterer overgang fra en liten trekirke til steinkirke og senere omfattende utvidelser; enkelte ledd har konkurrerende dateringer.",
+      "temporalSequence": {
+        "scope": {
+          "start": "omkring 1050",
+          "end": "tidlig 1300-tall",
+          "precision": "period",
+          "rationale": "Omtrentlig tidlig kirkefase og nyere gotiske utvidelser, uten falske innvielsesår."
+        },
+        "startPoint": "Jordgravde stolpespor og graver under steinkirken.",
+        "endPoint": "Teglkor og monumentale bygningselementer knyttet til høymiddelalderen.",
+        "breaks": [
+          "Trebygning erstattet av romansk steinbygg",
+          "Utvidelse av kor og vestparti i flere faser"
+        ],
+        "continuities": [
+          "Kirkested ved kongsgården",
+          "Stedets tilknytning til kongemakten"
+        ],
+        "sourceIds": [
+          "source_maria_ra",
+          "source_maria_scholarly"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Kongens institusjon",
+          "roleOrInterest": "Bygge- og kapellmiljø ved kongsgården",
+          "powerPosition": "Bestiller og maktforankring, men enkelte byggherrer uavklart",
+          "sourceIds": [
+            "source_maria_ra",
+            "source_maria_scholarly"
+          ]
+        },
+        {
+          "name": "Morten Stige og Petter Snekkestad",
+          "roleOrInterest": "Forskere som reviderer byggekronologien",
+          "powerPosition": "Faglig tolkning av kilder og murverk",
+          "sourceIds": [
+            "source_maria_scholarly"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Mulig tidligere vestfront endrer forståelsen av byggeprogrammet; det er en faglig uenighet som krever analyse, ikke et dokumentert konfliktforløp mellom middelalderens byggeaktører.",
+        "sourceIds": [
+          "source_maria_ra",
+          "source_maria_scholarly"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_maria_ra",
+          "source_maria_oppdag",
+          "source_maria_scholarly"
+        ],
+        "comparison": "Askeladden og kommunens formidling beskriver ny vestfront i ombyggingen omkring 1300; forskningsartikkelen foreslår vestfront fra en tidligere fase i 1200-tallet.",
+        "contradictionsOrSilences": [
+          "Ulike dateringer av bygningens vestre deler.",
+          "Ingen komplett middelaldersk byggeplan eller detaljert dokumentasjon av den eldste byggmesteren."
+        ],
+        "conclusionLimits": "Tre- og steinfaser og den gotiske ombyggingen er dokumentert, mens deler av den presise faserekkefølgen fortsatt er en faglig vurdering."
+      },
+      "comparativeScale": {
+        "localFinding": "Ruinens ulike murpartier og stolpemarkører gir lesbare historiske lag.",
+        "widerContext": "Artikkelen sammenligner bygningsform, murteknikk og andre nordiske middelalderkirker. Ikke generaliser ett sted uten slik sammenligning.",
+        "scale": "nordic",
+        "sourceIds": [
+          "source_maria_scholarly",
+          "source_maria_ra"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Materialer og murforband tyder på flere byggeprosjekter; forfatterne argumenterer for en tidligere vestfront i stedet for ett samlet byggeprogram.",
+        "alternativeExplanations": [
+          "Vestfront og kor kan etter tidligere oppfatning ha vært knyttet til ombyggingen omkring 1300."
+        ],
+        "uncertainty": "Eksakt byggherre, byggeår og overbygning kan ikke avgjøres av den stående ruinen alene.",
+        "sourceIds": [
+          "source_maria_scholarly",
+          "source_maria_ra"
+        ]
+      }
+    },
+    {
+      "id": "case_maria_kongemakt_ruin",
+      "claim": "Kongelig kapell, kanslerfunksjon og kongelig gravsted viser forbindelsen mellom kirkelig institusjon og kongemakt; dagens park og konservering utgjør et senere historielag.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1308",
+          "end": "2027-01-01",
+          "precision": "period",
+          "rationale": "Kapellbrev og senere bruk, tap, utgraving og kildekontroll."
+        },
+        "startPoint": "Mariakirken ble ett av de kongelige kapellene i 1308.",
+        "endPoint": "Det bevarte murmiljøet og kommunens formidling er kildekontrollert i 2027.",
+        "breaks": [
+          "Kanslerembete knyttet til prosten i 1314",
+          "Kirken forfalt i 1500-årene",
+          "Arkeologisk undersøkelse og konservering på 1900-tallet"
+        ],
+        "continuities": [
+          "Kirkestedets fysiske lokalisering",
+          "Minne om kongelige graver"
+        ],
+        "sourceIds": [
+          "source_maria_ra",
+          "source_maria_scholarly",
+          "source_maria_oppdag"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Håkon V Magnusson",
+          "roleOrInterest": "Kongelig institusjonsbygging og kanslerordning",
+          "powerPosition": "Kongelig administrativ makt",
+          "sourceIds": [
+            "source_maria_ra"
+          ]
+        },
+        {
+          "name": "Clemens V",
+          "roleOrInterest": "Kapellbrev 1308",
+          "powerPosition": "Kirkelig autoritet i kapellprivilegiet",
+          "sourceIds": [
+            "source_maria_ra"
+          ]
+        },
+        {
+          "name": "Håkon Christie",
+          "roleOrInterest": "Arkeologisk undersøkelse og ruinbevaring",
+          "powerPosition": "Faglig dokumentasjon og konservering",
+          "sourceIds": [
+            "source_maria_scholarly"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Kapellrett og kanslerembete viser administrativ og kirkelig myndighet i samme institusjon, mens senere vern og formidling av ruinen handler om hvilke spor som kan synliggjøres.",
+        "sourceIds": [
+          "source_maria_ra",
+          "source_maria_scholarly"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_maria_ra",
+          "source_maria_scholarly",
+          "source_park_city"
+        ],
+        "comparison": "Det offisielle registerets diplomreferanser dokumenterer kapellfunksjonen. Forskningsartikkelen beskriver restaurering og nye markeringer, kommunen presenterer ruinen i modernisert landskapsmiljø.",
+        "contradictionsOrSilences": [
+          "Kildene bekrefter ikke alle seremonier eller samtidige romfunksjoner.",
+          "Nicolaysens første undersøkelse dateres ulikt 1867 og 1868."
+        ],
+        "conclusionLimits": "Ingen påstand om eksakt historisk ferdselslinje, fysisk inngang eller full rekonstruksjon."
+      },
+      "comparativeScale": {
+        "localFinding": "Kongegravene, ruinpartiene og parkens moderne formidling binder ulike tidslag sammen.",
+        "widerContext": "Kirken var ett av flere kongelige kapeller med nasjonal institusjonell betydning; lokal topografi og nyere bryggefunn kan drøftes i dette større bildet.",
+        "scale": "national",
+        "sourceIds": [
+          "source_maria_ra",
+          "source_niku_bispevika",
+          "source_maria_scholarly"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kongekapellrett, kanslerfunksjon og gravsted kan knyttes til konkrete dokumenterte institusjonsfunksjoner; synlige murmarkeringer er delvis senere konservering.",
+        "alternativeExplanations": [
+          "Andre kirkelige og praktiske havnefunksjoner kan også ha formet det sørlige bymiljøet."
+        ],
+        "uncertainty": "Dagens park og vannspeil er rekreasjon av historiske trekk, ikke komplett middelalderlandskap.",
+        "sourceIds": [
+          "source_maria_ra",
+          "source_park_city",
+          "source_maria_scholarly"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den konkrete Mariakirkeruinen har bevarte, supplerte og rekonstruerte murpartier; eldre trestolper markeres moderne.",
+    "originalSiteRelationship": "Samme kirkeruinlokalitet med konservering på opprinnelig sted; ingen påstand om originalitet i alle detaljer eller fysisk tilgang.",
+    "sourceIds": [
+      "source_maria_ra",
+      "source_maria_scholarly",
+      "source_maria_oppdag",
+      "source_park_city"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Eksisterende aktive quizsett er bevart uendret. Beskrivelsespakken inneholder bare kildebasert quiz-readiness, ikke nye aktive quizsett."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende tre canonical kildebaserte epoch-milepæler beholdes og nye påstander føyes til med kildebelegg. Omtrentlige tidligfaser og andre institusjoners feltarbeid er kontekst. PlaceOpen Stories er tomme, ingen aktiv quiz endret."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.actors",
+        "caseRealizations.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.comparativeScale",
+        "caseRealizations.causationAndUncertainty",
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Eksisterende aktive quizsett er bevart uendret. Beskrivelsespakken inneholder bare kildebasert quiz-readiness, ikke nye aktive quizsett."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go redaksjonell kildekontroll",
+    "reviewedAt": "2027-01-01",
+    "notes": "A–F kildebelagt og gjennomgått med identitet, spor, tidsforløp, aktører, kildetyper og inferensgrenser. H er kontrollert mot de nye stedlige epoch-claimene og eksisterende native PlaceOpen Stories; ingen ny aktiv quiz eller ubegrunnet besøks-/GPS-endring."
+  }
+}
