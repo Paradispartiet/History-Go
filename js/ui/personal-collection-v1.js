@@ -2092,6 +2092,8 @@
     "group": "by_natur",
     "description": "Kuraterte utsiktspunkter og utsiktstårn. Bruk trygge og lovlige adkomstveier.",
     "ids": [
+      "kampen_park",
+      "frognerseteren",
       "st_hanshaugen_park",
       "ekebergparken",
       "holmenkollen_nasjonalanlegg",
