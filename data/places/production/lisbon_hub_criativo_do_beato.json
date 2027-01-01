@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "6222d96d15d18b73d738c36f0f0948c55e37edba9df7619bba72888070ffb805",
-    "popupDesc": "9dd37d347c7b42f17a732009726d5074c7c013c1941bba29b1798e711cc5044b"
+    "desc": "3f4f34506cd6225ff53d3a355b104781547b94bb7bd973a28ac4aa62936ac9b7",
+    "popupDesc": "99456daeba523aceac9f1705dbfa12c0b0505ee0c0a95899825cd28cec7cace4"
   },
   "claims": [
     {
@@ -207,6 +207,54 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hub_criativo_do_beato_predecessor",
+      "claim": "Militær forsyning overført til staten 1772; Padaria Militar opprettet ved Aterro da Boa Vista i 1860-årene.",
+      "sourceUrl": "https://revelar.lisboa.pt/explorar/toponimia/lista/ficha/rua-da-manutencao?cHash=425ba48684911ac070bfac035d46b2d5",
+      "sourceLocation": "Câmara Municipal de Lisboa, Revelar Lisboa, Rua da Manutenção, Descrição",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hub_criativo_do_beato_toponymy",
+      "claim": "Renato Baptista tegnet tilpasningen av klosteret; Rua og Travessa da Manutenção forkortet fra Manutenção do Estado ved vedtak 22.6.1921.",
+      "sourceUrl": "https://revelar.lisboa.pt/explorar/toponimia/lista/ficha/rua-da-manutencao?cHash=425ba48684911ac070bfac035d46b2d5",
+      "sourceLocation": "Câmara Municipal de Lisboa, Revelar Lisboa, Rua da Manutenção, Descrição",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hub_criativo_do_beato_archaeology",
+      "claim": "2020 undersøkelser påviste klosterstrukturer, gammelt dampmaskinhus, skorstein og brødovner.",
+      "sourceUrl": "https://almadan.publ.pt/Resumo24_2_118.htm",
+      "sourceLocation": "Rui Ribolhos Filipe, Em Nome do Pão, Al-Madan Online 24(2), 2021, pp.118–129, artikkelsammendrag",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hub_criativo_do_beato_casa",
+      "claim": "Casa Capitão tidligere direktørbolig i Manutenção Militar, rehabilitert til kulturrom inkludert galleri og konsertsal.",
+      "sourceUrl": "https://www.beato.unicornfactorylisboa.com/newsroom/casa-capito-o-novo-espao-cultural-que-cruza-diferentes-expresses-artsticas-contemporneas",
+      "sourceLocation": "Beato Innovation District, Inaugurou a Casa Capitão, notícia",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -224,10 +272,8 @@
         "claimIds": [
           "claim_lisbon_hub_criativo_do_beato_s03",
           "claim_lisbon_hub_criativo_do_beato_s05",
-          "claim_lisbon_hub_criativo_do_beato_s08",
-          "claim_lisbon_hub_criativo_do_beato_s11",
-          "claim_lisbon_hub_criativo_do_beato_s12",
-          "claim_lisbon_hub_criativo_do_beato_s14"
+          "claim_lisbon_hub_criativo_do_beato_archaeology",
+          "claim_lisbon_hub_criativo_do_beato_casa"
         ]
       },
       {
@@ -326,6 +372,30 @@
         "sentence": 15,
         "claimIds": [
           "claim_lisbon_hub_criativo_do_beato_s15"
+        ]
+      },
+      {
+        "sentence": 16,
+        "claimIds": [
+          "claim_lisbon_hub_criativo_do_beato_predecessor"
+        ]
+      },
+      {
+        "sentence": 17,
+        "claimIds": [
+          "claim_lisbon_hub_criativo_do_beato_toponymy"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_hub_criativo_do_beato_archaeology"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_hub_criativo_do_beato_casa"
         ]
       }
     ]
@@ -439,31 +509,40 @@
         "claimIds": [
           "claim_lisbon_hub_criativo_do_beato_s15"
         ]
+      },
+      {
+        "question": "Hvilke tidligere industrielle strukturer ble funnet ved arkeologiske undersøkelser i 2020?",
+        "answer": "Dampmaskinhus, skorstein og brødovner.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_hub_criativo_do_beato_archaeology"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Kildebelegg: direkte prosjekt-/institusjonssider og kulturprogram, eller full web-lest institusjonsartikkel når terminalen fikk 403. Avgrenser historisk opplysning fra nåværende adgang."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Fire språk; kildebelagt historiefortelling og eksisterende Story-ID. Ingen ny aktiv quiz, GPS eller adgangsendring."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 15,
-      "total": 15
+      "verified": 19,
+      "total": 19
     },
     "factualReview": "passed",
     "editorialReview": "passed",

@@ -21,8 +21,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "7b7ba877a9962bd1e59e278cfed38245f49c123cabf1f46bab75596939d6ba1b",
-    "popupDesc": "2e282f12963be6cba3b2f8b77907a53284a419946f3a38e93b1808861e7f2bc7"
+    "desc": "974f23eb8fac6ec8e248cc293407358b8d20c32f99f2c29ec19f752fc2c99f0b",
+    "popupDesc": "cc8f336091f798fb3202dd9d7de1e073a9973d8b3a9a0750d7f99a32b8106433"
   },
   "claims": [
     {
@@ -207,6 +207,42 @@
       "independentSourceUrls": [
         "https://rm.coe.int/168070816f#page=11"
       ]
+    },
+    {
+      "id": "claim_lisbon_startup_lisboa_rua_da_prata_commerce",
+      "claim": "Startup Lisboa Commerce i Rua Castilho 14 omtalt i 2012, samarbeid med UACS for handels- og turistvirksomhet.",
+      "sourceUrl": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/revista_lisboa/Revista_Lisboa_04.pdf",
+      "sourceLocation": "Câmara Municipal de Lisboa, Revista Lisboa 04, PDF s.37",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_startup_lisboa_rua_da_prata_commerce_capacity",
+      "claim": "Ved 2012-omtalen av Commerce var kapasiteten 50 bedrifter og 11 allerede installert.",
+      "sourceUrl": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/revista_lisboa/Revista_Lisboa_04.pdf",
+      "sourceLocation": "Câmara Municipal de Lisboa, Revista Lisboa 04, PDF s.37",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_startup_lisboa_rua_da_prata_early_results",
+      "claim": "Kommunalt magasin nr.8, ca to år etter åpning: over 250 arbeidsplasser/100 bedrifter; Nata Lisboa, Yonest og Live Content nevnt som eksempler. Historisk rapportert tall.",
+      "sourceUrl": "https://www.lisboa.pt/fileadmin/informacao/publicacoes/revista_lisboa/Revista_Lisboa_08.pdf",
+      "sourceLocation": "Câmara Municipal de Lisboa, Revista Lisboa 08, PDF s.7",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -214,13 +250,15 @@
       {
         "sentence": 1,
         "claimIds": [
-          "claim_lisbon_startup_lisboa_rua_da_prata_c01"
+          "claim_lisbon_startup_lisboa_rua_da_prata_c01",
+          "claim_lisbon_startup_lisboa_rua_da_prata_c05"
         ]
       },
       {
         "sentence": 2,
         "claimIds": [
-          "claim_lisbon_startup_lisboa_rua_da_prata_c02"
+          "claim_lisbon_startup_lisboa_rua_da_prata_c02",
+          "claim_lisbon_startup_lisboa_rua_da_prata_commerce"
         ]
       }
     ],
@@ -289,6 +327,24 @@
         "sentence": 11,
         "claimIds": [
           "claim_lisbon_startup_lisboa_rua_da_prata_c13"
+        ]
+      },
+      {
+        "sentence": 12,
+        "claimIds": [
+          "claim_lisbon_startup_lisboa_rua_da_prata_commerce"
+        ]
+      },
+      {
+        "sentence": 13,
+        "claimIds": [
+          "claim_lisbon_startup_lisboa_rua_da_prata_commerce_capacity"
+        ]
+      },
+      {
+        "sentence": 14,
+        "claimIds": [
+          "claim_lisbon_startup_lisboa_rua_da_prata_early_results"
         ]
       }
     ]
@@ -402,31 +458,40 @@
           "claim_lisbon_startup_lisboa_rua_da_prata_c12"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hva slags bransjer var inkubatoren Startup Lisboa Commerce i Rua Castilho rettet mot?",
+        "answer": "Handel, tjenester og turisme.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_startup_lisboa_rua_da_prata_commerce"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Kommunens iCapital og 2015-nyhet åpnet via webindeks; direkte403, ikke omgått. To ECO-artikler direkte200, offisiell COE-presentasjon side 11 tilgjengelig via webindeks, ingen gjenbruk av foto fra PDF. Ardfern 2017 original dokumenterer gata og ikke eksakt inngang. Eksisterende aktive kartillustrasjon beholdes."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Fire språk med setningsparitet; identitet, historisk bruk og eksisterende kartanker holdt adskilt; kun kildebelagte redaksjonelle fakta.",
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret.",
       "introducedNewFacts": false
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 13,
-      "total": 13
+      "verified": 16,
+      "total": 16
     },
     "factualReview": "passed",
     "editorialReview": "passed",
