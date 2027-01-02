@@ -13,12 +13,43 @@ test("generated epoch-place index is deterministic and current", () => {
   assert.equal(index.version, 6);
   assert.equal(index.locations.contract, "canonical-place-geography-v1");
   assert.equal(index.stats.canonical_claim_count, 315);
-  assert.equal(index.stats.canonical_source_count, 256);
+  assert.equal(index.stats.canonical_source_count, 257);
   assert.equal(index.stats.place_evidence_link_count, 325);
   assert.equal(index.stats.period_case_count, 9);
   // Rockefeller's 1986 milestone and Tøyenbadet's demolition/new-build Story are both source-backed.
   assert.ok(index.stats.canonical_story_milestone_count >= 243, "previous source-backed Story milestones must remain available");
   assert.ok(index.stats.verified_place_production_milestone_count >= 593, "previous verified milestones must remain available");
+});
+
+
+test("Eidsvoll distinguishes the 16 May constitutional vote from the 17 May document date", () => {
+  const index = buildEpokePlaceIndex();
+  const registry = JSON.parse(fs.readFileSync("data/fag/historie/claims_historie_canonical_v1.json", "utf8"));
+  const sources = JSON.parse(fs.readFileSync("data/fag/historie/sources_historie_canonical_v1.json", "utf8"));
+  const claimId = "claim_his_eidsvollsbygningen_constitution_1814";
+  const claim = registry.claims.find((row) => row.claim_id === claimId);
+  const sourceIds = [
+    "src_his_eidsvoll1814_eidsvollsbygningen",
+    "src_his_storting_constitution_document",
+    "src_his_storting_constitution_overview"
+  ];
+  assert.deepEqual(claim?.source_ids, sourceIds);
+  const milestones = Object.values(index.domains.historie.epochs)
+    .flatMap((epoch) => epoch.places || [])
+    .filter((place) => place.place_id === "eidsvollsbygningen")
+    .flatMap((place) => place.milestones || [])
+    .filter((milestone) => milestone.claim_id === claimId);
+  assert.equal(milestones.length, 1, "the corrected canonical claim must have one projected milestone");
+  const milestone = milestones[0];
+  assert.equal(milestone.year, 1814);
+  assert.equal(milestone.evidence_type, "canonical_place_claim");
+  assert.equal(milestone.consequence, claim.statement);
+  assert.match(milestone.consequence, /vedtatt 16\. mai og fikk dokumentdato 17\. mai/u);
+  assert.equal(milestone.limitations[0], claim.uncertainty.note);
+  assert.match(milestone.limitations[0], /ikke den presise vedtaksdatoen/u);
+  assert.deepEqual(milestone.sources.map((source) => source.url),
+    sourceIds.map((sourceId) => sources.sources.find((source) => source.source_id === sourceId)?.url));
+  assert.ok(milestone.sources.every((source) => /^https?:\/\//.test(source.url)));
 });
 
 
