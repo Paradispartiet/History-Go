@@ -1,0 +1,25 @@
+name: Grotten Fagverk and People source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/litteratur/oslo/places_litteratur/grotta.json'
+      - 'data/people/litteratur/oslo/people_litteratur_oslo.json'
+      - 'data/runtime/place-open/grotta.json'
+      - 'data/relations.json'
+      - 'tests/grotten-fagverk-people.test.mjs'
+      - '.github/workflows/grotten-fagverk-people.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/grotten-fagverk-people.test.mjs

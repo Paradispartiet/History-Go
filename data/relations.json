@@ -135,15 +135,6 @@
     "source": ""
   },
   {
-    "id": "mig_henrik_wergeland_voienvolden_fb4a4cbcef",
-    "type": "tilknytning",
-    "place": "voienvolden",
-    "person": "henrik_wergeland",
-    "label": "",
-    "why": "Migrert fra people.placeId/people.places.",
-    "source": ""
-  },
-  {
     "id": "mig_henrik_wergeland_henrik_wergeland_statue_5b4e20bcbe",
     "type": "tilknytning",
     "place": "henrik_wergeland_statue",
@@ -234,42 +225,6 @@
     "source": ""
   },
   {
-    "id": "mig_andre_bjerke_grotta_80de420510",
-    "type": "tilknytning",
-    "place": "grotta",
-    "person": "andre_bjerke",
-    "label": "",
-    "why": "Migrert fra people.placeId/people.places.",
-    "source": ""
-  },
-  {
-    "id": "mig_andre_bjerke_grotten_utsikt_fa25a482f8",
-    "type": "tilknytning",
-    "place": "grotten_utsikt",
-    "person": "andre_bjerke",
-    "label": "",
-    "why": "Migrert fra people.placeId/people.places. NB: place finnes ikke i places.json (ID mismatch eller mangler).",
-    "source": ""
-  },
-  {
-    "id": "mig_inger_hagerup_grotta_a06fcdcb1d",
-    "type": "tilknytning",
-    "place": "grotta",
-    "person": "inger_hagerup",
-    "label": "",
-    "why": "Migrert fra people.placeId/people.places.",
-    "source": ""
-  },
-  {
-    "id": "mig_inger_hagerup_grotten_utsikt_420809b2df",
-    "type": "tilknytning",
-    "place": "grotten_utsikt",
-    "person": "inger_hagerup",
-    "label": "",
-    "why": "Migrert fra people.placeId/people.places. NB: place finnes ikke i places.json (ID mismatch eller mangler).",
-    "source": ""
-  },
-  {
     "id": "mig_inger_hagerup_inger_hagerup_minne_a52aaea9b9",
     "type": "tilknytning",
     "place": "inger_hagerup_minne",
@@ -279,13 +234,16 @@
     "source": ""
   },
   {
-    "id": "mig_jon_fosse_grotta_7b6b6df748",
-    "type": "tilknytning",
+    "id": "rel_grotta_jon_fosse_aeresbolig_2011",
+    "type": "bodde_her",
     "place": "grotta",
     "person": "jon_fosse",
-    "label": "",
-    "why": "Migrert fra people.placeId/people.places.",
-    "source": ""
+    "label": "Tildelt æresboligen i 2011",
+    "why": "Jon Fosse fikk tildelt statens æresbolig i 2011.",
+    "source": "https://snl.no/Grotten",
+    "ui": {
+      "contextualTeaser": true
+    }
   },
   {
     "id": "mig_jon_fosse_grotten_utsikt_f9393192f7",
@@ -2653,6 +2611,66 @@
       "https://snl.no/Frode_Rinnan"
     ],
     "verifiedAt": "2026-12-31",
+    "ui": {
+      "contextualTeaser": true
+    }
+  },
+  {
+    "id": "rel_grotta_henrik_wergeland_bodde_1841_1845",
+    "type": "bodde_her",
+    "place": "grotta",
+    "person": "henrik_wergeland",
+    "label": "Wergelands hjem 1841–1845",
+    "why": "Henrik Wergeland fikk reist Grotten i 1841 og bodde der til april 1845.",
+    "source": "https://snl.no/Grotten",
+    "ui": {
+      "contextualTeaser": true
+    }
+  },
+  {
+    "id": "rel_grotta_arnulf_overland_bodde_1946_1968",
+    "type": "bodde_her",
+    "place": "grotta",
+    "person": "arnulf_overland",
+    "label": "Æresbolig 1946–1968",
+    "why": "Arnulf Øverland bodde i æresboligen fra 1946 til sin død i 1968.",
+    "source": "https://snl.no/Grotten",
+    "ui": {
+      "contextualTeaser": true
+    }
+  },
+  {
+    "id": "rel_vestre_gravlund_andre_bjerke_buried",
+    "type": "gravlagt_ved",
+    "place": "vestre_gravlund",
+    "person": "andre_bjerke",
+    "label": "Gravlagt på Vestre gravlund",
+    "why": "André Bjerke er gravlagt på Vestre gravlund i Oslo.",
+    "source": "https://snl.no/Andr%C3%A9_Bjerke",
+    "ui": {
+      "contextualTeaser": true
+    }
+  },
+  {
+    "id": "rel_nasjonalbiblioteket_andre_bjerke_archive",
+    "type": "tilknytning",
+    "place": "nasjonalbiblioteket",
+    "person": "andre_bjerke",
+    "label": "Forfatterarkivet bevart ved Nasjonalbiblioteket",
+    "why": "Nasjonalbiblioteket har privatarkivet etter André Bjerke med brev, manuskripter og fotografier.",
+    "source": "https://www.nb.no/artikler/andre-bjerke-andsmenneske-og-tusenkunstner/",
+    "ui": {
+      "contextualTeaser": true
+    }
+  },
+  {
+    "id": "rel_inger_hagerups_plass_inger_hagerup_home",
+    "type": "bodde_her",
+    "place": "inger_hagerups_plass",
+    "person": "inger_hagerup",
+    "label": "Bodde i Hagapynten ved plassen",
+    "why": "Inger Hagerup bodde ved plassen som fikk navnet hennes i 1999.",
+    "source": "https://oslobyleksikon.no/side/Inger_Hagerups_plass",
     "ui": {
       "contextualTeaser": true
     }

@@ -231,7 +231,7 @@ export interface Place {
   frontImage?: string;
   /** Dedicated local transparent landmark artwork for the map, not the PlaceCard. */
   mapIllustration?: string;
-  /** Source-verified Lisbon map/camera presentation only; never a GPS or visit anchor. */
+  /** Source-verified, explicitly scoped map/camera presentation only; never a GPS or visit anchor. */
   mapDisplayCoordinate?: {
     displayOnly: true;
     lat: number;

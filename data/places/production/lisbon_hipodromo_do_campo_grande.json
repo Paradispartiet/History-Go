@@ -22,7 +22,7 @@
   "textHashes": {
     "algorithm": "sha256",
     "desc": "072bc21522bbdbb770dd2c67d02c457832076aa6199c4b7208bdf8947d86d139",
-    "popupDesc": "a73331ff8bb999900b48a2fecd2dfdfe653030978a149769fcf5be1f939b03b6"
+    "popupDesc": "c22bd4b999491d158c98599e29f08e8217b49e1b35c9662b63fac6d53a9ebbf4"
   },
   "claims": [
     {
@@ -276,6 +276,30 @@
       "verifiedAt": "2027-01-01",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hipodromo_do_campo_grande_csio2009",
+      "claim": "Equisport rapporterte 31. mai 2009 om den 89. utgaven av CSIO på Hipódromo do Campo Grande, med omkring 200 hester fra 14 land.",
+      "sourceUrl": "https://www.equisport.pt/noticias/saltos-de-obstaculos/portugal-setimo-na-taca-das-nacoes-do-csio-de-lisboa/",
+      "sourceLocation": "Artikkelinnledning, 31.05.2009.",
+      "sourceType": "reputable_secondary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_hipodromo_do_campo_grande_nations2009",
+      "claim": "Equisport rapporterte at tolv nasjonslag deltok i nasjonscupen; Frankrike vant, og Portugal endte på sjuendeplass.",
+      "sourceUrl": "https://www.equisport.pt/noticias/saltos-de-obstaculos/portugal-setimo-na-taca-das-nacoes-do-csio-de-lisboa/",
+      "sourceLocation": "Avsnitt om Taça das Nações og resultatlisten.",
+      "sourceType": "reputable_secondary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -432,6 +456,18 @@
         "claimIds": [
           "claim_lisbon_hipodromo_do_campo_grande_hippo"
         ]
+      },
+      {
+        "sentence": 22,
+        "claimIds": [
+          "claim_lisbon_hipodromo_do_campo_grande_csio2009"
+        ]
+      },
+      {
+        "sentence": 23,
+        "claimIds": [
+          "claim_lisbon_hipodromo_do_campo_grande_nations2009"
+        ]
       }
     ]
   },
@@ -534,14 +570,14 @@
       "status": "passed",
       "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander. Tillegg: samtidige resultatopplysninger fra Equisport 31.05.2009, direkte HTTP200; ingen bilde- eller tilgangspåstand."
     },
     "editorial": {
       "status": "passed",
       "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
       "introducedNewFacts": false,
-      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret."
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret. Kort historisk resultattillegg på fire språk. Omfang og dato avgrenset."
     }
   },
   "completion": {
@@ -549,8 +585,8 @@
     "currentStatus": "current",
     "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 21,
-      "total": 21
+      "verified": 23,
+      "total": 23
     },
     "factualReview": "passed",
     "editorialReview": "passed",

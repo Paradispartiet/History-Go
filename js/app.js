@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadNatureUnlockToast", () => loadScriptOnce("js/ui/nature-unlock-toast.js"));
     await safeRun("loadPersonPlaceUnlockToast", () => loadScriptOnce("js/ui/person-place-unlock-toast.js"));
     await safeRun("loadBadgeUnlockToast", () => loadScriptOnce("js/ui/badge-unlock-toast.js"));
-    await safeRun("loadMap", () => loadScriptOnce("js/map.js?v=20261218-compact-overview-badges1-discovery-v7b-map-logos5-measured-labels3-labeltype1-approved-art2-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-style-stable-tier2-glow-valid-favsequence2-marker-image-frame1-dot-fallback-v3-lisboa-display-coordinate-v1"));
+    await safeRun("loadMap", () => loadScriptOnce("js/map.js?v=20261218-compact-overview-badges1-discovery-v7b-map-logos5-measured-labels3-labeltype1-approved-art2-overview2-city-art2-source-stable1-kart04-badges-kart05-art-kart06-spacing-kart08-labels-kart09-hit-kart10-source-style-stable-tier2-glow-valid-favsequence2-marker-image-frame1-dot-fallback-v3-lisboa-display-coordinate-v1-lambertseter-display-v1"));
     await safeRun("loadAhaMusicBridge", () => loadScriptOnce("js/integrations/aha-music.js"));
     await safeRun("loadNearbyPlaceSelector", () => loadScriptOnce("dist/web/nearbyPlaceSelector.js"));
     await safeRun("loadNearbyPlacesList", () => loadScriptOnce("dist/web/nearbyPlacesList.js?v=20261127-mobile1"));
@@ -124,7 +124,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadBrands", () => loadScriptOnce("js/brands/brands_loader.js"));
     await Promise.all([
       safeRun("loadPeoplePortraits", () => loadScriptOnce("js/data/people-portraits.js?v=20261212-people-portraits17")),
-      safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js?v=20261229-lisboa-display-coordinate-v1"))
+      safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js?v=20261229-lisboa-display-coordinate-v1-lambertseter-display-v1"))
     ]);
     await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js?v=20261230-people-directory3"));
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
@@ -187,7 +187,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // Disse lastes fra app-entry for å slippe å gjøre index.html mer skjør.
     await safeRun("loadBootFast", () => loadScriptOnce("js/boot-fast.js"));
-    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261214-quiz-target1-centered-place-v987-lisboa-display-coordinate-v1"));
+    await safeRun("loadMapView", () => loadScriptOnce("js/views/MapView.js?v=20261214-quiz-target1-centered-place-v987-lisboa-display-coordinate-v1-lambertseter-display-v1"));
     await safeRun("loadAppRouter", () => loadScriptOnce("js/router/AppRouter.js"));
 
     // Critical boot gjør bare index brukbar: kart + places_index + markører.

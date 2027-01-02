@@ -1,0 +1,27 @@
+name: Oslo Magistratgarden and Slurpen Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_02/magistratgarden.json'
+      - 'data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_03/slurpen_lakkegata.json'
+      - 'data/runtime/place-open/magistratgarden.json'
+      - 'data/runtime/place-open/slurpen_lakkegata.json'
+      - 'bilder/places/historie/magistratgarden-*-original.jpg'
+      - 'bilder/places/historie/slurpen-*-original.jpg'
+      - 'tests/oslo-magistrat-slurpen-fagverk.test.mjs'
+      - '.github/workflows/oslo-magistrat-slurpen-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-magistrat-slurpen-fagverk.test.mjs

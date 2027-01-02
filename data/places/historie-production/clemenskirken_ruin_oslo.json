@@ -1,0 +1,372 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "clemenskirken_ruin_oslo",
+  "placeFile": "data/places/historie/oslo/places_historie/clemenskirken_ruin_oslo.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Clemenskirken kirkested 51949, en toskipet sognekirkeruin i søndre Gamle Oslo, med eldre gravnivåer.",
+    "placeRelationType": "material_trace",
+    "placeRelationStatement": "Den avgrensede ruinlokaliteten rommer eldre gravlag og delvis rekonstruerte murspor, ikke en påvist trekirke eller hele Middelalderparken.",
+    "temporalScope": {
+      "start": "omkring år 1000",
+      "end": "2027-01-01",
+      "precision": "period",
+      "rationale": "Eldre gravnivåer, trolig 1100-talls steinkirke og ruinformidling."
+    },
+    "sourceIds": [
+      "source_clemens_ra",
+      "source_clemens_eide_pdf",
+      "source_clemens_oppdag"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_tid_periodisering_epoker",
+      "siteSpecificRationale": "Den reviderte dateringen av steinkirken og gravnivåenes relative alder skiller perioder og funn.",
+      "caseIds": [
+        "case_clemens_graver_datering"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Eldre gravnivå, middelaldersk steinkirke, utgraving og rekonstruert kor representerer forskjellige lag.",
+      "caseIds": [
+        "case_clemens_graver_datering",
+        "case_clemens_sogn_og_ruin"
+      ]
+    },
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Tre midtre pilarfundamenter, murspor og gravlag er konkrete kilder med ulike fortolkningsgrenser.",
+      "caseIds": [
+        "case_clemens_sogn_og_ruin",
+        "case_clemens_graver_datering"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_clemens_ra",
+      "url": "https://api.ra.no/LokaliteterEnkeltminnerOgSikringssoner/collections/lokaliteter/items/51949?f=json",
+      "sourceLocation": "Lokalitet 51949, informasjon om grunnplan, gravnivå og konservering",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "current",
+      "provenance": "Riksantikvarens register med NIKUs faglige gjennomgang og referanser til Eides utgraving.",
+      "limitations": "Bygningsspor etter eldre trekirker er ikke direkte påvist; kulturminneområdet er bredere enn steinruinen."
+    },
+    {
+      "id": "source_clemens_eide_pdf",
+      "url": "https://ojs.novus.no/index.php/CM/article/download/78/77",
+      "sourceLocation": "Eide 2007, s.137, 159–167",
+      "sourceType": "scholarly",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Den opprinnelige utgraverens fagfellepubliserte revisjon av datering etter nye undersøkelser og funn.",
+      "limitations": "Forskningsforslag, ikke fastsatt eksakt byggeår; forfatter påpeker begrenset areal av gravplassen undersøkt."
+    },
+    {
+      "id": "source_clemens_oppdag",
+      "url": "https://www.oppdagmiddelalderbyen.no/lokasjoner/clemenskirken",
+      "sourceLocation": "Clemenskirken, Skiltet og Kirkerommet",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "current",
+      "provenance": "Oslo kommunes formidling av det synlige ruinobjektet, allmenningen og pilarfundamentene.",
+      "limitations": "Populærformidlingen uttrykker tidligere trekirker mer sikkert enn Riksantikvarens faglige register."
+    },
+    {
+      "id": "source_clemens_snl",
+      "url": "https://snl.no/Clemenskirken_-_Oslo",
+      "sourceLocation": "Clemenskirken – Oslo",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Fagredigert leksikon om sognekirke, utgravninger, helgen og middelalderhistorie.",
+      "limitations": "Syntetiserer forskning, etablerer ikke eksakt datering av eldre trekirker."
+    },
+    {
+      "id": "source_clemens_jensenius",
+      "url": "https://www.stavkirke.info/stolpekirker/clemens/",
+      "sourceLocation": "Clemens (Oslo), gravorientering og tidligere konstruksjoner",
+      "sourceType": "scholarly",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Jensenius’ faglige gjennomgang av utgravingsresultater i eldre gravnivåer.",
+      "limitations": "Hypotese om kirkebygg er ikke det samme som dokumentert stolpegrunnplan."
+    },
+    {
+      "id": "source_clemens_byleks",
+      "url": "https://oslobyleksikon.no/side/Clemenskirken",
+      "sourceLocation": "Clemenskirken, utgravninger og nyere infrastruktur",
+      "sourceType": "reputable_secondary",
+      "verifiedAt": "2027-01-01",
+      "temporalCoverage": "retrospective",
+      "provenance": "Byhistorisk oppslagsverk om Loengbrua og ruinens synlighet.",
+      "limitations": "Omtaler tidligere inngrep og ikke dagens ferdsel."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_clemens_graver_datering",
+      "claim": "Eldre gravnivåer og senere steinmurverk gir et konkret eksempel på hvordan arkeologer skiller dokumentert funn fra hypoteser og reviderer kirkedateringer.",
+      "temporalSequence": {
+        "scope": {
+          "start": "omkring år 1000",
+          "end": "1130–1140-årene",
+          "precision": "period",
+          "rationale": "Gravdatering og forslag for bygging av steinkirken, ikke eksakt innvielsesår."
+        },
+        "startPoint": "Gravene i de eldre nivåene er arkeologisk påvist.",
+        "endPoint": "Den senere steinkirken dateres trolig til 1130- eller 1140-årene.",
+        "breaks": [
+          "Ulike eldre gravnivåer med sandlag mellom",
+          "Steinkirke som senere bygg på samme sted"
+        ],
+        "continuities": [
+          "Kristne gravlegginger i kirkestedets miljø",
+          "Steinkirkens plass i det historiske sognet"
+        ],
+        "sourceIds": [
+          "source_clemens_ra",
+          "source_clemens_eide_pdf"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Middelalderens sogn og gravlagte",
+          "roleOrInterest": "Kirkelig miljø og begravelsespraksis",
+          "powerPosition": "Historiske lokale brukere, enkeltaktører ikke identifisert",
+          "sourceIds": [
+            "source_clemens_ra",
+            "source_clemens_oppdag"
+          ]
+        },
+        {
+          "name": "Ole Egil Eide",
+          "roleOrInterest": "Utgraver og forsker som reviderte sin egen dateringshypotese",
+          "powerPosition": "Faglig argumentasjon og kildekritikk",
+          "sourceIds": [
+            "source_clemens_eide_pdf"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Ulik tolkning av eldre gravorientering og kirkedatering må skilles fra dokumentasjon av faktiske konstruksjonsspor. Kildene gir et faglig spenn, ikke et historisk personnivåkonfliktforløp.",
+        "sourceIds": [
+          "source_clemens_ra",
+          "source_clemens_eide_pdf",
+          "source_clemens_jensenius"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_clemens_ra",
+          "source_clemens_eide_pdf",
+          "source_clemens_oppdag"
+        ],
+        "comparison": "Riksantikvaren beskriver gravlagene og ingen påviste eldre bygningsspor; Eides artikkel reviderer dateringen gjennom stratigrafi, muremåter og radiokarbondateringer.",
+        "contradictionsOrSilences": [
+          "Kommunal formidling antyder eldre kirker mer bestemt enn registeret.",
+          "Kun mindre del av kirkegården ble undersøkt i Eides feltarbeid."
+        ],
+        "conclusionLimits": "Graver og orienteringer er funn; konkrete eldre kirkebygninger og presis datering er hypoteser."
+      },
+      "comparativeScale": {
+        "localFinding": "To gravnivåer og den stående steinruinen viser forskjellige historiske lag.",
+        "widerContext": "Eide sammenligner muremåter med Hallvardskirken og Hovedøyas kirke, en dokumentert regional arkitektonisk sammenheng.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_clemens_eide_pdf",
+          "source_clemens_ra"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Stratigrafiske og tekniske sammenligninger støtter en senere datering enn Eides opprinnelige forslag, og gravdateringer alene kan ikke gi steinkirkens byggeår.",
+        "alternativeExplanations": [
+          "Ulik gravretning kan understøtte tidligere trekirker, men disse er ikke direkte påvist."
+        ],
+        "uncertainty": "Eksakt bygging, trekirkers antall og kirkegårdens første bruk krever ytterligere dokumentasjon.",
+        "sourceIds": [
+          "source_clemens_eide_pdf",
+          "source_clemens_ra"
+        ]
+      }
+    },
+    {
+      "id": "case_clemens_sogn_og_ruin",
+      "claim": "Den toskipede sognekirken er et konkret fysisk spor etter det sørlige bymiljøet, og det synlige korpartiet viser moderne konserverings- og rekonstruksjonsarbeid.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1130–1140-årene",
+          "end": "2027-01-01",
+          "precision": "period",
+          "rationale": "Trolig steinkirkefase, senere ruin og moderne formidling."
+        },
+        "startPoint": "Steinkirken ble reist som toskipet sognekirke.",
+        "endPoint": "Konserverte og delvis rekonstruerte murspor er formidlet av kommunen og kontrollert i 2027.",
+        "breaks": [
+          "Riving etter reformasjonen",
+          "Fischers og Eides utgravinger",
+          "Rekonstruert kor og konservering rundt 2000"
+        ],
+        "continuities": [
+          "Kirkestedets fysiske beliggenhet",
+          "Toskipet grunnplan og tre søylefundamenter"
+        ],
+        "sourceIds": [
+          "source_clemens_ra",
+          "source_clemens_snl",
+          "source_clemens_oppdag"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Det sørlige bysognet",
+          "roleOrInterest": "Lokale middelalderske kirkebrukere",
+          "powerPosition": "Sosial og kirkelig tilhørighet",
+          "sourceIds": [
+            "source_clemens_ra",
+            "source_clemens_snl"
+          ]
+        },
+        {
+          "name": "Gerhard Fischer",
+          "roleOrInterest": "Utgraving og dokumentasjon av ruin",
+          "powerPosition": "Faglig registrering av kulturminnet",
+          "sourceIds": [
+            "source_clemens_snl",
+            "source_clemens_ra"
+          ]
+        },
+        {
+          "name": "Kulturminnemyndighetene og Oslo kommune",
+          "roleOrInterest": "Vern og formidling av ruinen",
+          "powerPosition": "Forvaltning og fysisk formidling av det synlige kulturminnet",
+          "sourceIds": [
+            "source_clemens_ra",
+            "source_clemens_oppdag"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Dokumentert tap av murpartier ved tidligere inngrep står i kontrast til senere konservering og rekonstruksjon av kor; konkrete forvaltningsvedtak er ikke lest.",
+        "sourceIds": [
+          "source_clemens_ra",
+          "source_clemens_byleks"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_clemens_ra",
+          "source_clemens_oppdag",
+          "source_clemens_byleks"
+        ],
+        "comparison": "Riksantikvarens registrering beskriver rekonstruksjonen av korpartiet og kommunens formidling viser de observerbare søylefundamentene. Byleksikonet dokumenterer hvordan Loengbrua tidligere skjulte ruinen.",
+        "contradictionsOrSilences": [
+          "Historisk murverk og rekonstruert kor er ulike materiallag.",
+          "Kildene viser ikke eksakt opprinnelig høyde for alle vegger eller dagens adgangsforhold."
+        ],
+        "conclusionLimits": "Ingen påstand om komplett gammel kirke, fritt besøksanker eller rekonstruerte trekirker."
+      },
+      "comparativeScale": {
+        "localFinding": "Ruinens to skip og murpartier gir et materielt spor etter et historisk sogn.",
+        "widerContext": "Eide beskriver sammenligninger med Hovedøya og Hallvardskirken, mens kommunens formidling knytter stedet til et sørlig havne- og bymiljø.",
+        "scale": "regional",
+        "sourceIds": [
+          "source_clemens_eide_pdf",
+          "source_clemens_oppdag",
+          "source_clemens_ra"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Kirkens plass ved en allmenning og sognefunksjonen er dokumentert, og senere konservering gjorde skadede murpartier lesbare.",
+        "alternativeExplanations": [
+          "Ulike byggeprosjekter og senere inngrep forklarer hvorfor enkelte fundamenter og vegger har ulike lag."
+        ],
+        "uncertainty": "Kildene sier ikke at alle steiner er originale eller at dagens ganglinjer er fra middelalderen.",
+        "sourceIds": [
+          "source_clemens_ra",
+          "source_clemens_oppdag"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Den synlige steinkirkeruinen omfatter eldre murrester og delvis rekonstruert korparti.",
+    "originalSiteRelationship": "Ruin på historisk kirkested; eldre gravnivåer er påvist, men tidligere kirkebygg er hypotetiske. Ingen endret fysisk tilgang eller GPS.",
+    "sourceIds": [
+      "source_clemens_ra",
+      "source_clemens_oppdag",
+      "source_clemens_eide_pdf"
+    ]
+  },
+  "quizOpening": {
+    "status": "N/A",
+    "rationale": "Eksisterende aktive quizsett er bevart uendret. Beskrivelsespakken inneholder bare kildebasert quiz-readiness, ikke nye aktive quizsett."
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "Eksisterende tre leksikon-milepæler 1920, 1970 og 2000 beholdes og produksjonsclaimene styrker kildene uten å slette tidligere historie. PlaceOpen Stories er tomme; ingen separat Story eller aktiv quiz endret."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.actors",
+        "caseRealizations.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.comparativeScale",
+        "caseRealizations.causationAndUncertainty",
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "N/A",
+      "rationale": "Eksisterende aktive quizsett er bevart uendret. Beskrivelsespakken inneholder bare kildebasert quiz-readiness, ikke nye aktive quizsett."
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go redaksjonell kildekontroll",
+    "reviewedAt": "2027-01-01",
+    "notes": "A–F kildebelagt og gjennomgått med identitet, spor, tidsforløp, aktører, kildetyper og inferensgrenser. H er kontrollert mot de nye stedlige epoch-claimene og eksisterende native PlaceOpen Stories; ingen ny aktiv quiz eller ubegrunnet besøks-/GPS-endring."
+  }
+}
