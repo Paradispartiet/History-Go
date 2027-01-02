@@ -13,6 +13,7 @@ export type NearbyPerson = {
   places?: string[];
   cardImage?: string;
   image?: string;
+  imageMeta?: { adjacentCredit?: boolean; preserveFullImage?: boolean; [key: string]: unknown };
   [key: string]: unknown;
 };
 
@@ -198,7 +199,8 @@ function render(): void {
   });
 
   for (const { person, isVisited, dist } of decorated) {
-    const image = person.cardImage || person.image || "";
+    const image = person.imageMeta?.adjacentCredit === true || person.imageMeta?.preserveFullImage === true
+      ? "" : person.cardImage || person.image || "";
     const distText = Number.isFinite(dist) ? `${Math.round(dist)} m` : "";
 
     const item = document.createElement("div");
