@@ -241,13 +241,12 @@ test("renders the Oslo rådhus core people as rich profiles", async () => {
   }
 });
 
-test("renders the Rådhus political batch and the corrected Kirsten Sand profile", async () => {
+test("renders the four active Rådhus political profiles", async () => {
   const targets = [
     ["data/people/by/oslo/people_by_oslo.json", "albert_nordengen", /Oslo rådhus|Rådhusplassen/],
     ["data/people/politikk/oslo/people_politikk_oslo_place_expansion_batch_03.json", "rolf_stranger", /Oslo rådhus/],
     ["data/people/politikk/oslo/people_politikk_oslo.json", "haakon_vii", /Oslo rådhus/],
-    ["data/people/politikk/oslo/people_politikk_oslo_place_expansion_batch_03.json", "halvdan_eyvind_stokke", /Oslo rådhus/],
-    ["data/people/by/oslo/people_by_oslo.json", "kirsten_sand", /Gjenreisingen av Nord-Troms/]
+    ["data/people/politikk/oslo/people_politikk_oslo_place_expansion_batch_03.json", "halvdan_eyvind_stokke", /Oslo rådhus/]
   ];
   for (const [relativePath, personId, expected] of targets) {
     const { window, captured } = createHarness({ hasQuiz: true });
@@ -275,8 +274,7 @@ test("renders the Rådhus political and municipal profiles with contributions an
     all.find(item => item.id === "albert_nordengen"),
     all.find(item => item.id === "rolf_stranger"),
     all.find(item => item.name === "Halvdan Eyvind Stokke"),
-    all.find(item => item.id === "haakon_vii"),
-    all.find(item => item.id === "kirsten_sand")
+    all.find(item => item.id === "haakon_vii")
   ];
   for (const person of people) {
     assert.ok(person, "missing profile");
@@ -290,6 +288,21 @@ test("renders the Rådhus political and municipal profiles with contributions an
   }
 });
 
+
+test("renders the historical Kirsten Sand profile without treating its retired place link as active", async () => {
+  // Exact historical record before #5508 removed the unsupported Universitetsplassen link.
+  // It remains a renderer fixture, never an active People record or a verified portrait.
+  const person = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/people/kirsten-sand-20260828.json"), "utf8"));
+  const { window, captured } = createHarness({ hasQuiz: true });
+  window.showPersonPopup(person);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(captured.html, /Kirsten Sand/);
+  assert.match(captured.html, /Verk og bidrag/);
+  assert.match(captured.html, /Gjenreisingen av Nord-Troms/);
+  assert.match(captured.html, /Mellomveien 130/);
+  assert.match(captured.html, /Kilder og videre lesning/);
+  assert.doesNotMatch(captured.html, /Ingen registrerte verk/);
+});
 
 test("deduplicates source URLs and keeps the named external-link label", async () => {
   const { window, captured } = createHarness({ hasQuiz: false });

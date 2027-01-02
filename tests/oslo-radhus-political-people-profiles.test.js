@@ -5,7 +5,8 @@ const test = require("node:test");
 
 const ROOT = path.join(__dirname, "..");
 const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, "data/people/manifest.json"), "utf8"));
-const targets = ["albert_nordengen", "rolf_stranger", "haakon_vii", "kirsten_sand"];
+const targets = ["albert_nordengen", "rolf_stranger", "haakon_vii"];
+const retiredKirsten = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/people/kirsten-sand-20260828.json"), "utf8"));
 
 function allPeople() {
   const result = [];
@@ -47,8 +48,8 @@ test("four documented Rådhus profiles expose rich popup data", () => {
   }
 });
 
-test("Kirsten Sand is corrected to documented work rather than a false Rådhus relation", () => {
-  const person = byId("kirsten_sand")[0].entry;
+test("historical Kirsten Sand fixture retains the corrected work and biographical contract", () => {
+  const person = retiredKirsten;
   assert.equal(person.places.includes("oslo_radhus"), false);
   assert.equal(person.placeId, "universitetsplassen");
   assert.equal(person.birth_date, "1895-11-27");
@@ -59,7 +60,19 @@ test("Kirsten Sand is corrected to documented work rather than a false Rådhus r
   assert.ok(person.externalLinks.length >= 4);
 });
 
-test("existing person-image identities are preserved", () => {
-  assert.equal(byId("kirsten_sand")[0].entry.image, "bilder/kort/people/kirsten_sand.PNG");
+test("historical image reference and active Haakon VII image identity are preserved", () => {
+  assert.equal(retiredKirsten.image, "bilder/kort/people/kirsten_sand.PNG");
   assert.equal(byId("haakon_vii")[0].entry.image, "bilder/kort/people/haakon_vii.PNG");
+});
+
+
+test("source-reviewed retirement of Kirsten Sand's unsupported place links stays intact", () => {
+  // #4121 removed the false Rådhus link; #5508 removed the sole remaining generic
+  // Universitetsplassen link. The former record must not silently become active again.
+  assert.equal(byId("kirsten_sand").length, 0);
+  for (const placeId of ["oslo_radhus", "universitetsplassen"]) {
+    const runtime = JSON.parse(fs.readFileSync(path.join(ROOT, "data/runtime/place-open", placeId + ".json"), "utf8"));
+    assert.ok(Array.isArray(runtime.people), placeId);
+    assert.equal(runtime.people.some(person => person.id === "kirsten_sand"), false, placeId);
+  }
 });
