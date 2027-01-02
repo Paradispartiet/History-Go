@@ -54,12 +54,53 @@
       kind
     };
   }
-  function setHome(raw) {
+  // Bind a simulated game home only on an explicit save in the Hjem form.
+  // The housing owner remains authoritative; ordinary rent/items do not revise the move.
+  function currentGameHomeBinding() {
+    try {
+      const home = W.CivicationHome?.getState?.();
+      const district = home?.currentDistrictId || home?.home?.district;
+      if (!district || home?.home?.status !== "settled" ||
+          !["stable", "strained", "at_risk"].includes(home?.housingStatus)) return null;
+      const moves = Array.isArray(home.moveHistory) ? home.moveHistory : [];
+      const latest = moves[moves.length - 1] || {};
+      return { district: String(district), moveCount: Number(home.home.moveCount || 0),
+        historyLength: moves.length, lastMoveAt: String(latest.at || ""),
+        lastMoveFrom: String(latest.from || ""), lastMoveTo: String(latest.to || "") };
+    } catch (_) { return null; }
+  }
+  function bindingMatches(binding, current) {
+    return !!binding && !!current && ["district", "moveCount", "historyLength", "lastMoveAt", "lastMoveFrom", "lastMoveTo"]
+      .every(key => binding[key] === current[key]);
+  }
+  function getGameHomeStatus() {
+    const home = read().home;
+    if (!home || home.kind !== "home" || !home.geocoded || home.source !== "player_entered") return "missing";
+    const current = currentGameHomeBinding();
+    if (!current) return "unoccupied";
+    return bindingMatches(home.gameHomeBinding, current) ? "ready" : "reconfirm";
+  }
+  function getGameHome() {
+    return getGameHomeStatus() === "ready" ? getHome() : null;
+  }
+  /** @param {any} raw @param {{bindGameHome?: boolean}} options */
+  function setHome(raw, options = {}) {
     const data = read();
-    const next = place(raw, "home");
-    const changed = JSON.stringify(next) !== JSON.stringify(data.home);
+    const next = /** @type {any} */ (place(raw, "home"));
+    const previous = data.home;
+    const priorLocation = previous ? { ...previous } : null;
+    if (priorLocation) delete priorLocation.gameHomeBinding;
+    const changed = JSON.stringify(next) !== JSON.stringify(priorLocation);
+    if (options.bindGameHome === true && next.geocoded && next.source === "player_entered") {
+      const binding = currentGameHomeBinding();
+      if (binding) next.gameHomeBinding = binding;
+    } else if (!changed && previous?.gameHomeBinding) {
+      // A no-op personal-route save does not silently revoke a confirmed game origin.
+      next.gameHomeBinding = previous.gameHomeBinding;
+    }
     data.home = next;
-    // Old routes embed precise former home coordinates. Remove them when edited.
+    // Preserve existing personal plans on binding-only updates. Existing behavior
+    // invalidates routes only if their actual home coordinates/address changed.
     if (changed) data.routes = {};
     write(data);
     return copy(data.home);
@@ -192,7 +233,7 @@
     return existed;
   }
   W.CivicationPersonalRoutes = Object.freeze({
-    jobKey, setHome, getHome, clearHome, setWorkplace, getWorkplace,
+    jobKey, setHome, getHome, getGameHome, getGameHomeStatus, clearHome, setWorkplace, getWorkplace,
     clearWorkplace, planCommute, saveResolvedRoute, listRoutes, deleteRoute
   });
 })();

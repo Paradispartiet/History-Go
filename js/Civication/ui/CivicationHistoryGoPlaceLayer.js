@@ -512,6 +512,7 @@
       : quote?.reason === "active_trip" ? "Reise pågår" : "Sett reisemål";
     const reasons = {
       clock_unavailable: "Spillklokka er ikke klar. Du kan sette et reisemål.",
+      home_reconfirm_required: "Bekreft spillhjemmets posisjon på nytt under Personlig → Hjem før du går hjemmefra.",
       origin_unverified: "Startsted er ikke registrert for denne dagen. Du kan sette et reisemål, men reisen er ikke gjennomført.",
       coordinates_unverified: "Sikre koordinater mangler. Du kan sette et reisemål, men reisetid kan ikke beregnes.",
       phase_boundary: "Reisen får ikke plass i dagens fase. Sett reisemål og fortsett når det er tid.",
