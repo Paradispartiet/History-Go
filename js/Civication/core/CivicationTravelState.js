@@ -17,6 +17,7 @@
   const WALK_METERS_PER_MINUTE = 75;
   const WALK_DETOUR_FACTOR = 1.25;
   let confirmingWalk = false;
+  const privateHomeQuotes = new WeakMap();
 
   const DEFAULT_STATE = Object.freeze({
     version: 1,
@@ -436,6 +437,26 @@
     return false;
   }
 
+  // Start the game at a home the player actually selected, only on day one.
+  // The private route planner's coordinates are never copied into a public place,
+  // quote payload or stored travel receipt. The explicit UI action is the assertion
+  // of a simulated departure, not an observation of real-world GPS.
+  function initialPrivateHome(clock, state) {
+    if (clock.dayIndex !== 1 || clock.phase !== "morning" || state.currentLocation ||
+        state.travelLog.length || state.activeTrip) return null;
+    let home, privateHome;
+    try {
+      home = root.CivicationHome?.getState?.();
+      privateHome = root.CivicationPersonalRoutes?.getHome?.();
+    } catch (_) { return null; }
+    const district = home?.currentDistrictId || home?.home?.district;
+    if (!district || home?.home?.status !== "settled" ||
+        !["stable", "strained", "at_risk"].includes(home?.housingStatus) || privateHome?.kind !== "home" ||
+        privateHome?.geocoded !== true || privateHome?.source !== "player_entered") return null;
+    const coordinates = mapCoordinates({lat: privateHome.latitude, lon: privateHome.longitude});
+    return coordinates ? { coordinates, district: String(district) } : null;
+  }
+
   function previewMapWalk(placeId) {
     const id = String(placeId || "").trim();
     const calendar = root.CivicationCalendar;
@@ -447,22 +468,27 @@
         !Number.isInteger(clock.currentMinutes) || clock.currentMinutes < 0 || clock.currentMinutes >= 1440 || typeof clock.phase !== "string")
       return { ok: false, reason: "clock_unavailable" };
     if (confirmingWalk || state.activeTrip) return { ok: false, reason: "active_trip" };
-    // Do not infer waking at home, a former stop, GPS, or a friend's address.
-    if (!from || from.status !== "arrived" || from.origin !== "history_go_place" ||
+    const initialHome = initialPrivateHome(clock, state);
+    // Outside explicit first-day departure, require a same-day public arrival.
+    if (!initialHome && (!from || from.status !== "arrived" || from.origin !== "history_go_place" ||
         from.dayIndex !== clock.dayIndex || !from.placeId || !Number.isFinite(Date.parse(from.arrivedAt || "")) ||
-        !Number.isInteger(from.calendarMinute) || from.calendarMinute < 0 || from.calendarMinute > clock.currentMinutes)
+        !Number.isInteger(from.calendarMinute) || from.calendarMinute < 0 || from.calendarMinute > clock.currentMinutes))
       return { ok: false, reason: "origin_unverified" };
-    if (from.placeId === id) return { ok: false, reason: "already_here" };
-    const origin = mapCoordinates(from.mapCoordinates) || canonicalCoordinates(catalogPlace(String(from.placeId)));
+    if (!initialHome && from.placeId === id) return { ok: false, reason: "already_here" };
+    const origin = initialHome ? initialHome.coordinates :
+      mapCoordinates(from.mapCoordinates) || canonicalCoordinates(catalogPlace(String(from.placeId)));
     const target = canonicalCoordinates(catalogPlace(id));
     if (!origin || !target) return { ok: false, reason: "coordinates_unverified" };
     const estimate = walkingEstimate(origin, target);
     const quote = {
-      ...estimate, placeId: id, fromId: String(from.placeId), fromName: from.placeName,
+      ...estimate, placeId: id, fromId: initialHome ? "private-home" : String(from.placeId),
+      fromName: initialHome ? "Hjem" : from.placeName,
+      initialHome: !!initialHome,
       dayIndex: clock.dayIndex, phase: clock.phase, phaseEndMinute,
       departureMinute: clock.currentMinutes,
       arrivalMinute: clock.currentMinutes + estimate.durationMinutes,
-      routeKey: [origin.lat, origin.lon, target.lat, target.lon, estimate.revision].join(","),
+      routeKey: initialHome ? "private-home:" + estimate.revision :
+        [origin.lat, origin.lon, target.lat, target.lon, estimate.revision].join(","),
       estimateMethod: estimate.estimateMethod
     };
     if (clock.isLoggedIn === true) return { ...quote, ok: false, reason: "work_shift" };
@@ -472,14 +498,18 @@
     try {
       if (wouldConflictWithAppointment(quote, target, clock)) return { ...quote, ok: false, reason: "appointment_conflict" };
     } catch (_) { return { ...quote, ok: false, reason: "appointment_unavailable" }; }
-    return { ...quote, ok: true, reason: null };
+    const approved = { ...quote, ok: true, reason: null };
+    if (initialHome) privateHomeQuotes.set(approved, initialHome);
+    return approved;
   }
 
   function confirmMapWalk(placeId, displayedQuote) {
     const quote = previewMapWalk(placeId);
     if (!quote.ok || !("placeId" in quote)) return quote;
     const same = displayedQuote && ["placeId", "fromId", "dayIndex", "phase", "phaseEndMinute", "departureMinute",
-      "arrivalMinute", "routeKey", "distanceMeters", "durationMinutes"].every(k => quote[k] === displayedQuote[k]);
+      "arrivalMinute", "routeKey", "distanceMeters", "durationMinutes", "initialHome"].every(k => quote[k] === displayedQuote[k]) &&
+      (!quote.initialHome || (privateHomeQuotes.has(displayedQuote) &&
+        JSON.stringify(privateHomeQuotes.get(displayedQuote)) === JSON.stringify(privateHomeQuotes.get(quote))));
     if (!same) return { ...quote, ok: false, reason: "stale_quote" };
 
     const calendar = root.CivicationCalendar;
@@ -492,7 +522,12 @@
       if (arrival.dayIndex !== quote.dayIndex || arrival.currentMinutes !== quote.arrivalMinute ||
           arrival.phase !== quote.phase) throw new Error("Travel crossed the existing clock window");
       const { destination } = normalizeTravelRequest({ placeId: quote.placeId, place, source: "CivicationHistoryGoPlaceLayer" });
-      const next = commitArrival(state, {...destination, calendarMinute: quote.arrivalMinute,
+      const sourceState = quote.initialHome ? { ...state, currentLocation: {
+        placeId: "private-home", placeName: "Hjem", origin: "private_simulated_home",
+        dayIndex: quote.dayIndex, calendarMinute: quote.departureMinute,
+        status: "departed", simulated: true
+      }} : state;
+      const next = commitArrival(sourceState, {...destination, calendarMinute: quote.arrivalMinute,
         departureMinute: quote.departureMinute, durationMinutes: quote.durationMinutes,
         distanceMeters: quote.distanceMeters, estimateMethod: quote.estimateMethod,
         mapCoordinates: canonicalCoordinates(place)}, `walk-${quote.dayIndex}-${quote.departureMinute}-${quote.fromId}-${quote.placeId}`);

@@ -507,7 +507,7 @@
     const quote = window.CivicationTravelState?.previewMapWalk?.(place.id) || null;
     _activeTravelQuote = quote;
     button.disabled = quote?.reason === "already_here" || quote?.reason === "active_trip";
-    button.textContent = quote?.ok ? `Gå dit · ca. ${quote.durationMinutes} min`
+    button.textContent = quote?.ok ? `${quote.initialHome ? "Gå hjemmefra" : "Gå dit"} · ca. ${quote.durationMinutes} min`
       : quote?.reason === "already_here" ? "Du er her"
       : quote?.reason === "active_trip" ? "Reise pågår" : "Sett reisemål";
     const reasons = {
@@ -521,7 +521,7 @@
       active_trip: "En annen reise er allerede påbegynt.",
       already_here: "Du er allerede framme."
     };
-    const detail = [prefix, walkDescription(quote), reasons[quote?.reason]].filter(Boolean).join(" ");
+    const detail = [prefix, quote?.initialHome ? "Bruk din private, registrerte hjemmeposisjon til en simulert avreise. Posisjonen deles ikke i reisekvitteringen." : "", walkDescription(quote), reasons[quote?.reason]].filter(Boolean).join(" ");
     menu.feedback.textContent = detail;
     menu.feedback.hidden = !detail;
   }
