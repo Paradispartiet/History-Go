@@ -1,15 +1,8 @@
 name: Exact five approved missing portraits (one batch)
 
 # The immutable owner-reviewed manifest is the only push trigger.
-# PR runs are read-only and exercise the full apply in an isolated checkout.
+# This controlled application writes only a reviewed draft branch, never main.
 on:
-  pull_request:
-    paths:
-      - data/people/missing_portraits_20270102.json
-      - tools/people-image-missing-five-guard.mts
-      - tests/people-missing-five-*.mjs
-      - tests/fixtures/people-missing-five-preimage.json
-      - .github/workflows/apply-exact-five-missing-portraits-20270102.yml
   push:
     branches: [main]
     paths:
@@ -17,6 +10,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: exact-five-portrait-apply-main
+  cancel-in-progress: false
 
 jobs:
   verify-exact-five:

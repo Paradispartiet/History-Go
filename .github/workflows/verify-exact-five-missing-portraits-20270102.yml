@@ -1,0 +1,98 @@
+name: Verify exact five approved missing portraits (read-only PR)
+
+# PR verification is read-only and exercises the full exact apply in an isolated checkout.
+# The separate push-only apply workflow prepares a draft on the reviewed main merge.
+on:
+  pull_request:
+    paths:
+      - data/people/missing_portraits_20270102.json
+      - tools/people-image-missing-five-guard.mts
+      - tests/people-missing-five-*.mjs
+      - tests/fixtures/people-missing-five-preimage.json
+      - .github/workflows/apply-exact-five-missing-portraits-20270102.yml
+      - .github/workflows/verify-exact-five-missing-portraits-20270102.yml
+permissions:
+  contents: read
+
+concurrency:
+  group: exact-five-portrait-pr-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-exact-five:
+    name: Verify exact five originals, credit, scope, generated runtime and browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      APPROVED_IDS: ""
+      REVIEW_PAYLOAD: ""
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Set temporary proof paths
+        run: |
+          echo "PEOPLE_APPLY_PLAN=$RUNNER_TEMP/exact-five-portrait-plan.json" >> "$GITHUB_ENV"
+          echo "PORTRAIT_BROWSER_REPORT_DIR=$RUNNER_TEMP/exact-five-browser" >> "$GITHUB_ENV"
+      - name: Install and run existing and exact repair regression tests
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run build:tools
+          node tests/people-images.test.mjs
+          node --test tests/people-missing-five-repair.test.mjs tests/people-missing-five-scope.test.mjs
+      - name: Verify pinned approval, exact preimages, absent Git and disk paths, and complete runtime scope
+        run: node scripts/people-image-apply-scope.mjs prepare-exact-five
+      - name: Dry-run exact repair without writing
+        run: |
+          set -euo pipefail
+          before="$(git status --porcelain)"
+          npm run people:images:apply -- --repair-missing-five --review-payload="$REVIEW_PAYLOAD"
+          test "$before" = "$(git status --porcelain)"
+      - name: Apply only the five reviewed original bytes
+        run: |
+          set -euo pipefail
+          before="$(sha256sum data/people/people_image_candidates.json)"
+          npm run people:images:apply:write -- --repair-missing-five --review-payload="$REVIEW_PAYLOAD"
+          test "$before" = "$(sha256sum data/people/people_image_candidates.json)"
+          npm run place-open:build
+          npm run civication:history-people:build
+          node dist/scripts/build-civication-history-people-index.mjs --check
+          node scripts/people-image-apply-scope.mjs audit-exact-five
+          npm run place-open:check
+      - name: Real application portrait and rights verification
+        run: |
+          set -euo pipefail
+          npx playwright install --with-deps chromium
+          node tests/people-missing-five-real-browser.mjs
+      - name: Prepare only audited output paths
+        run: |
+          set -euo pipefail
+          node scripts/people-image-apply-scope.mjs stage-list-exact-five > "$RUNNER_TEMP/exact-five-paths.txt"
+          while IFS= read -r file; do git add -- "$file"; done < "$RUNNER_TEMP/exact-five-paths.txt"
+          git diff --cached --check
+          git diff --cached --binary --full-index > "$RUNNER_TEMP/exact-five-portrait.patch"
+          test -s "$RUNNER_TEMP/exact-five-portrait.patch"
+          cd "$RUNNER_TEMP"
+          sha256sum exact-five-portrait.patch exact-five-portrait-plan.json exact-five-paths.txt > exact-five-sha256.txt
+      - name: Retain exact reviewed proof
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-five-portrait-output
+          path: |
+            ${{ runner.temp }}/exact-five-portrait.patch
+            ${{ runner.temp }}/exact-five-portrait-plan.json
+            ${{ runner.temp }}/exact-five-paths.txt
+            ${{ runner.temp }}/exact-five-sha256.txt
+          if-no-files-found: error
+      - name: Retain real browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: exact-five-portrait-browser
+          path: ${{ runner.temp }}/exact-five-browser
+          if-no-files-found: warn
