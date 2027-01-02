@@ -45,6 +45,17 @@ personprofilen, også et synlig vannmerke; et separat, tapsfritt polstret
 kortbilde kan brukes for sirkelen. Ingen nye kildeleverandører eller
 endringer av lisensporten introduseres av disse presentasjonsfeltene.
 
+Flater uten dokumentert plass til kreditering eller ukuttet visning (Civication
+rolle-/kartkort, Nylig samlet/profilkort, Nearby, epokekoblinger og eldre popup/
+reward) viser fortsatt personen med navn og opprinnelig handling, men uten
+portrett-URL når enten `adjacentCredit` eller `preserveFullImage` er eksplisitt
+`true`. Ved belønning åpner Fortsett samme personprofil. Quiz-logg og
+unlock-event beholder identitet og resultat, ikke en URL til et slikt bilde.
+Den lette Civication-indeksen utelater kun de to bildefeltene for opt-in-rader;
+canonical objekt, ID, alias, beskrivelse, sted og år forblir intakte. Vanlige
+portretter, steds-/merkebilder, progresjon og alle eksisterende mål forblir
+uendret. Dette er ikke en ny kilde- eller lisensgodkjenning.
+
 ## Støttede datafelt
 
 ```json

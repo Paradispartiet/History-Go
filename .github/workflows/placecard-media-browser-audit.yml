@@ -23,6 +23,13 @@ on:
       - 'js/ui/place-rounds-fill-layout.js'
       - 'js/ui/person-popup-v2.js'
       - 'js/ui/popup-utils.js'
+      - 'js/ui/place-popup-v2.js'
+      - 'js/ui/nearbyPeopleList.ts'
+      - 'dist/web/nearbyPeopleList.js'
+      - 'js/quizzes.js'
+      - 'tests/people-captionless-popup-rights.test.mjs'
+      - 'tests/place-popup-v2.test.js'
+      - 'tests/quiz-test-complete-runtime.test.mjs'
       - 'js/app.js'
       - 'tests/person-popup-v2.test.js'
       - 'tests/oslo-radhus-political-people-profiles.test.js'
@@ -79,6 +86,8 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Verify restricted portraits in legacy, Nearby and quiz surfaces
+        run: node --test tests/people-captionless-popup-rights.test.mjs tests/place-popup-v2.test.js tests/quiz-test-complete-runtime.test.mjs
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Verify actual Bjørvika icon-only compact PlaceCard dock

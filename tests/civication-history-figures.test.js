@@ -54,6 +54,23 @@ async function run() {
     });
   }
 
+  // Compact figure rows must not expose a photo whose credit or uncropped
+  // framing cannot be shown there. Ordinary portraits still work.
+  {
+    const figures = freshEnv();
+    const entries = [
+      { id: "credit", name: "Kreditering", image: "protected.jpg", cardImage: "protected-card.jpg", imageMeta: { adjacentCredit: true } },
+      { id: "watermark", name: "Vannmerket", image: "original.jpg", cardImage: "padded.png", imageMeta: { preserveFullImage: true } },
+      { id: "ordinary", name: "Vanlig", image: "ordinary.jpg", cardImage: "ordinary-card.jpg" }
+    ];
+    for (const person of entries) {
+      const [row] = figures.pickFiguresForPhase([person], "evening", 3, LOCATIONS);
+      assert.equal(row.figure.id, person.id);
+      assert.equal(row.figure.name, person.name);
+      assert.equal(row.figure.image, person.id === "ordinary" ? "ordinary-card.jpg" : "");
+    }
+  }
+
   // 2) Ulike dager kan gi ulikt utvalg, men alltid deterministisk per dag.
   {
     const figures = freshEnv();

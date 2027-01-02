@@ -9,6 +9,9 @@ on:
       - 'css/personal-collection-v1.css'
       - 'css/themed-collections.css'
       - 'js/ui/personal-collection-v1.js'
+      - 'js/profile.js'
+      - 'js/profile-place-collection.js'
+      - 'tests/profile-portrait-rights.test.mjs'
       - 'js/ui/personal-collection-map-bridge.js'
       - 'js/knowledgePage.js'
       - 'js/config.js'
@@ -68,6 +71,9 @@ jobs:
 
       - name: Install test dependencies
         run: npm ci
+
+      - name: Preserve portrait rights in profile collection displays
+        run: node --test tests/profile-portrait-rights.test.mjs
 
       - name: Preserve Social Meet profile contract
         run: |
