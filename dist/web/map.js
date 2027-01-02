@@ -220,7 +220,9 @@
     function getDisplayCoordinate(place) {
       const fallback = { lat: num(place == null ? void 0 : place.lat), lon: num(place == null ? void 0 : place.lon), trust: getCoordinateTrust(place), displayOnly: false };
       const point = place == null ? void 0 : place.mapDisplayCoordinate;
-      if (!String((place == null ? void 0 : place.id) || "").startsWith("lisbon_") || !point || point.displayOnly !== true) return fallback;
+      const placeId = String((place == null ? void 0 : place.id) || "");
+      const permittedDisplayPlace = placeId.startsWith("lisbon_") || placeId === "lambertseter_gard" && (point == null ? void 0 : point.sourceProvider) === "osm" && (point == null ? void 0 : point.sourceObjectId) === "osm:way:159296981";
+      if (!permittedDisplayPlace || !point || point.displayOnly !== true) return fallback;
       if (typeof point.lat !== "number" || typeof point.lon !== "number" || ["r", "anchors", "physicalVisitDisabled"].some((key) => Object.prototype.hasOwnProperty.call(point, key)) || !["current_place", "poi", "building", "street", "square", "park", "linear_area", "institutional_area"].includes(point.locatorType) || !["rooftop", "building", "parcel", "geometric_center", "semantic_anchor"].includes(point.geocodeAccuracy) || typeof point.sourceUrl !== "string" || !/^https:\/\/[^\s]+$/.test(point.sourceUrl) || !["display_marker", "label_anchor", "building_center", "line_anchor", "area_anchor"].includes(point.coordRole) || !["verified", "verified_geometry"].includes(point.coordStatus)) return fallback;
       const sourceIdentity = typeof point.sourceObjectId === "string" && (point.sourceProvider === "osm" && /^osm:(node|way|relation):[1-9]\d*$/.test(point.sourceObjectId) || point.sourceProvider === "municipality" && /^CML:[A-Za-z0-9_]+:[1-9]\d*$/.test(point.sourceObjectId));
       if (!sourceIdentity) return fallback;
