@@ -438,5 +438,5 @@ None.
 
 ## Freeze policy
 
-Manifest: `data/fag/historie/historie_v5_8_freeze_manifest.json`, frozen 2027-01-02T03:13:04.503Z.
+Manifest: `data/fag/historie/historie_v5_8_freeze_manifest.json`, frozen 2027-01-02T03:44:58.396Z.
 Authoritative V5.8 files may only change through an explicit manifest refresh after a green depth audit.
