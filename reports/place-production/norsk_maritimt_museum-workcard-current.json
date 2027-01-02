@@ -5,7 +5,7 @@
   "status": "in_progress",
   "source_file": "data/places/historie/oslo/places_historie/norsk_maritimt_museum.json",
   "base_commit": "e1c010b533fd0aac6dccc021999d75263fbee301",
-  "scope": "Major-kandidat for full historisk stedspakke. Ikke vFerdig; manglende portretter, Før/etter, slutt-QA og produksjonskontroll gjenstår.",
+  "scope": "Major-kandidat: Stedskontekst og fortellingsnavigasjon verifisert lokalt; Før/etter og tre portretter gjenstår.",
   "badge_basis": {
     "primary": "historie",
     "underbadge_ids_current": [
@@ -110,7 +110,7 @@
   "open_gates": [
     "Før/etter: DEX_T_4356_007 har nå CC BY-NC-SA 4.0 i primærarkiv; annen publisert lisens og annen vinkel. Ingen bruk. Søk et rettighetsklart, identisk motiv.",
     "Kildesikre portretter: Bernhard Færøyvik, Trond Eliassen, Birger Lambertz-Nilssen",
-    "Alle fire samlinger verifisert lokalt ved 390/1440; relaterte steders brukerreise, konteksttilknytning og fysisk iPad ikke bekreftet",
+    "Fysisk iPad og full native sluttkontroll etter samordning med fersk main ikke bekreftet.",
     "Obligatoriske CI-porter på endelig head, publisering og eksakt produksjonssamsvar"
   ],
   "branch_status": "candidate_branch_dot/oslo-bygdoy-two-museum-major-20270102-native",
@@ -199,11 +199,14 @@
       "Objects samling med foto, kreditering og kilder",
       "Brands samling og faktisk profilklikk",
       "historisk hendelsessamling",
-      "QuizCard flip og Fagverk"
+      "QuizCard flip og Fagverk",
+      "Eksakt kildebelagt stedskontekst ved People-portrett og én kildebelagt relasjonsrad",
+      "Faktisk Fortellinger-lenke åpner Norsk Folkemuseum"
     ],
     "shared_ui_pr": 9171,
-    "ui_head": "843c43e6d97f56013f1006aaf1f3f301f08bbfa7",
+    "ui_head": "c4de80d80064f96829adcd7a561bb88b7a8bde3b",
     "production_verified": false,
-    "physical_ipad_verified": false
+    "physical_ipad_verified": false,
+    "ui_release": "PR #9171 merget b906b73974ad3fbca883ac38fa525a4462601cc7, produksjonskontroll pågår"
   }
 }

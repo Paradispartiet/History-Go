@@ -1,0 +1,41 @@
+name: Bygdøy museum one-shot licensed original
+on:
+  push:
+    branches:
+      - dot/oslo-bygdoy-two-museum-major-20270102-native
+    paths:
+      - '.github/workflows/bygdoy-museum-native-asset.yml'
+permissions:
+  contents: write
+concurrency:
+  group: bygdoy-museum-native-asset-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  original:
+    if: github.ref == 'refs/heads/dot/oslo-bygdoy-two-museum-major-20270102-native'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+          fetch-depth: 1
+      - name: Obtain only the documented CC BY-SA original and verify reviewed bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          path='bilder/historisk/norsk_folkemuseum/raulandstua-2024-original.jpg'
+          test ! -e "$path"
+          mkdir -p "$(dirname "$path")"
+          curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' --max-time 120 'https://upload.wikimedia.org/wikipedia/commons/7/75/Fattoria_%2821%29_da_S%C3%B8re_Rauland_%28nore_e_uvdal%29%2C_numedal%2C_1240_ca._01.jpg' -o "$path"
+          test "$(wc -c < "$path")" = 16350093
+          printf '%s  %s\n' '002994960a80cbbc133992f968ff9aaa844e96f3ec7bfdea841b66a40c44a5b6' "$path" | sha256sum -c -
+          test "$(git hash-object "$path")" = 'b6bc445eae39aeaade2083f5af388997e0694795'
+          git add -- "$path"
+          test "$(git diff --cached --name-only)" = "$path"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Preserve reviewed Francesco Bini 2024 CC BY-SA 4.0 original byte-identically'
+          git push origin HEAD:refs/heads/dot/oslo-bygdoy-two-museum-major-20270102-native

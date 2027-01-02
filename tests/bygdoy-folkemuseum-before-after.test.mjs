@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const place=read('data/places/historie/oslo/places_historie/norsk_folkemuseum.json');
+const payload=read('data/runtime/place-open/norsk_folkemuseum.json').place;
+const index=read('data/places/places_index.json');
+const digest=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+
+test('Før/etter documents the same museum façade, 121 years apart, with the exact source images',()=>{
+ const p=place.for_na;
+ assert.ok(p,'Før/etter missing');
+ assert.deepEqual(payload.for_na,p);
+ assert.equal(p.beforeImageMeta.date,'1903');
+ assert.equal(p.nowImageMeta.date,'2024-06-18');
+ assert.equal(p.beforeImageMeta.creator,'Narve Skarpmoen');
+ assert.equal(p.beforeImageMeta.license,'Public domain');
+ assert.equal(p.nowImageMeta.license,'CC BY-SA 4.0');
+ assert.equal(p.nowImageMeta.creator,'Francesco Bini');
+ assert.equal(p.beforeImageMeta.archiveRecord,'https://digitaltmuseum.org/011013368384');
+ assert.equal(p.beforeImageMeta.motifId,'NF.021');
+ assert.equal(p.nowImageMeta.motifId,'NF.021');
+ assert.ok(!index.some(x=>/raulands?stu[aeo]|numedalstunet/i.test(x.id+' '+x.name)),'must not substitute a separately indexed place');
+ assert.equal(digest(p.beforeImageMeta.originalPath),p.beforeImageMeta.originalSha256);
+ assert.equal(digest(p.beforeImage),p.beforeImageMeta.assetSha256);
+ assert.equal(digest(p.nowImage),p.nowImageMeta.assetSha256);
+ assert.equal(p.nowImageMeta.assetSha256,'002994960a80cbbc133992f968ff9aaa844e96f3ec7bfdea841b66a40c44a5b6');
+ assert.ok(p.change.includes('kamerahøyde') && p.change.includes('2024'));
+ assert.ok(p.sources.includes('https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet'));
+});

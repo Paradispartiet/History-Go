@@ -5,7 +5,7 @@
   "status": "in_progress",
   "source_file": "data/places/historie/oslo/places_historie/norsk_folkemuseum.json",
   "base_commit": "e1c010b533fd0aac6dccc021999d75263fbee301",
-  "scope": "Major-kandidat for full historisk stedspakke. Ikke vFerdig; manglende portretter, Før/etter, slutt-QA og produksjonskontroll gjenstår.",
+  "scope": "Major-kandidat: Før/etter-fotopar og stedskontekst ferdig lokalt; tre portretter og full sluttkontroll gjenstår.",
   "badge_basis": {
     "primary": "historie",
     "underbadge_ids_current": [
@@ -111,9 +111,8 @@
   ],
   "knowledge_and_quiz_status": "70 fullquizspørsmål per sted; 10 QuizCard-spørsmål per sted; 11 kildebaserte Lesespor. Lokal faktisk nettleser-QA: 280 fullquizsvar samlet over begge steder og flere enhetsbredder, samt QuizCard-flip, Fagverk og Brands. Ikke fysisk iPad eller publisering.",
   "open_gates": [
-    "Før/etter: Torget-foto 1934 har sterk motivmatch mot 2016, men dagens arkivlisens ikke dokumentert. Ingen bruk.",
     "Kildesikre portretter: Reidar Kjellberg, Aagot Noss, Edvard Bull den yngre",
-    "Alle fire samlinger verifisert lokalt ved 390/1440; relaterte steders brukerreise, konteksttilknytning og fysisk iPad ikke bekreftet",
+    "Fysisk iPad og full native sluttkontroll etter samordning med fersk main ikke bekreftet.",
     "Obligatoriske CI-porter på endelig head, publisering og eksakt produksjonssamsvar"
   ],
   "branch_status": "candidate_branch_dot/oslo-bygdoy-two-museum-major-20270102-native",
@@ -202,11 +201,22 @@
       "Objects samling med foto, kreditering og kilder",
       "Brands samling og faktisk profilklikk",
       "historisk hendelsessamling",
-      "QuizCard flip og Fagverk"
+      "QuizCard flip og Fagverk",
+      "Eksakt kildebelagt stedskontekst ved People-portrett og én kildebelagt relasjonsrad",
+      "Faktisk Fortellinger-lenke åpner Gol stavkirke – Bygdøy",
+      "Før/etter: 1903 tapsfritt utsnitt og 2024 original dekoder, begge krediteringer og kildevisning"
     ],
     "shared_ui_pr": 9171,
-    "ui_head": "843c43e6d97f56013f1006aaf1f3f301f08bbfa7",
+    "ui_head": "c4de80d80064f96829adcd7a561bb88b7a8bde3b",
     "production_verified": false,
-    "physical_ipad_verified": false
+    "physical_ipad_verified": false,
+    "ui_release": "PR #9171 merget b906b73974ad3fbca883ac38fa525a4462601cc7, produksjonskontroll pågår"
+  },
+  "before_after_review": {
+    "status": "local_candidate_pass",
+    "motif": "Raulandstua NF.021 i Numedalstunet, 1903 og 18. juni 2024",
+    "source": "Norsk Folkemuseums egen historiske artikkel (Falt i det fri), NIKU navngir fotograf, Wikimedia Commons CC BY-SA 4.0 for 2024",
+    "comparison": "Samme langside, sammenlignbar retning og målestokk; ulik kamerahøyde. Ingen separat Place-ID for Raulandstua/Numedalstunet i canonical index. Eksakt historisk utsnitt fra 3000×2057 publisert kildefil, moderne 6720×4480 byteidentisk original.",
+    "excluded": "Torget 1934 har uklar lisens; ikke brukt. 1901 Stadsporten og 2008/2016 gatebilder har ulike standpunkter; ikke brukt. Norge i bilder er ikke en åpen API-ressurs for republisering."
   }
 }
