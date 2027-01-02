@@ -158,7 +158,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadEpokerRuntime", () => loadScriptOnce("js/epoker-runtime.js"));
     await safeRun("loadTimeResolver", () => loadScriptOnce("js/time-resolver.js"));
     await safeRun("loadPlaceCardEpoke", () => loadScriptOnce("js/ui/place-card-epoke.js?v=20261226-place-label-v922-criciuma-header-pt-v1044"));
-    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6-details-pt3-remount1-place-label-v922-source-figure-v984-map-credit1-muzoo-v1077-fossveien-river-v11-20270102-people-credit1"));
+    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6-20270102-people-credit1-details-pt3-remount1-place-label-v922-source-figure-v984-map-credit1-muzoo-v1077-fossveien-river-v11"));
 
     await safeRun("LayerManager.init", () => window.LayerManager?.init?.());
     await safeRun("bottomSheetController.init", () => window.bottomSheetController?.init?.());
