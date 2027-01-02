@@ -215,6 +215,49 @@ try {
             shell.scrollWidth-shell.clientWidth];
         });
         assert.deepEqual(layout,[size,size,true,0]);
+        if (size>=3) {
+          const brands=page.locator('[data-pc-editorial-round="pcBrandsIcon"]');
+          assert.ok(await brands.isVisible(),"Brands preview must be visible");
+          await brands.locator("img").evaluate(async image => { if (!image.complete) await image.decode(); });
+          await settle();
+          assert.equal(await brands.locator(".pc-photo-expand").count(),0,
+            "A Brands logo is a collection entry point, not a full-size photo");
+          await page.evaluate(()=>document.getElementById("pcBrandsIcon").addEventListener("click",()=>window.calls.push("Brands tapped"),{once:true}));
+          await brands.locator("img").tap();
+          assert.equal((await page.evaluate(()=>window.calls)).at(-1),"Brands tapped",
+            "Touching the actual logo opens its canonical collection");
+          assert.equal(await viewer.isVisible(),false);
+          await page.evaluate(()=>document.querySelectorAll(".placecard-round-popup").forEach(el=>el.remove()));
+          await page.evaluate(()=>document.getElementById("pcBrandsIcon").addEventListener("click",()=>window.calls.push("Brands keyboard"),{once:true}));
+          await brands.locator("button").press("Enter");
+          assert.equal((await page.evaluate(()=>window.calls)).at(-1),"Brands keyboard",
+            "Keyboard access to the same Brands collection is preserved");
+          await page.evaluate(()=>document.querySelectorAll(".placecard-round-popup").forEach(el=>el.remove()));
+          // Our fixture stubs only the final popup destination. Use the
+          // canonical clickable brand member shape, then exercise the real
+          // image viewer against it without calling the member action in JS.
+          await page.evaluate(picture=>{
+            window.showPlaceCardRoundPopup({title:"Brands",html:""});
+            const popup=document.querySelector(".placecard-round-popup");
+            const entry=document.createElement("button");
+            entry.dataset.brand="brand";
+            entry.className="pc-brand-entry";
+            const img=document.createElement("img");
+            img.src=picture; img.style.width="80px"; img.style.height="80px";
+            entry.append(img);
+            entry.addEventListener("click",()=>window.calls.push("Brand detail"));
+            popup.append(entry);
+          },picture);
+          const brandPopup=page.locator(".placecard-round-popup");
+          await brandPopup.locator("img").evaluate(image=>image.decode());
+          await settle();
+          assert.equal(await brandPopup.locator(".pc-photo-expand").count(),0,
+            "A linked brand logo must not mask the brand details action");
+          await brandPopup.locator("[data-brand] img").tap();
+          assert.equal((await page.evaluate(()=>window.calls)).at(-1),"Brand detail");
+          assert.equal(await viewer.isVisible(),false);
+          await page.evaluate(()=>document.querySelectorAll(".placecard-round-popup").forEach(el=>el.remove()));
+        }
         if (size===4) {
           const people=page.locator('[data-pc-editorial-round="pcPeopleIcon"]');
           assert.ok(await people.isVisible());
@@ -233,6 +276,27 @@ try {
           await page.evaluate(()=>document.getElementById("pcPeopleIcon").addEventListener("click",()=>window.calls.push("People"),{once:true}));
           await people.locator("button").tap();
           assert.equal((await page.evaluate(()=>window.calls)).at(-1),"People");
+          await page.evaluate(()=>document.querySelectorAll(".placecard-round-popup").forEach(el=>el.remove()));
+          await page.evaluate(picture=>{
+            window.showPlaceCardRoundPopup({title:"Personer",html:""});
+            const popup=document.querySelector(".placecard-round-popup");
+            const entry=document.createElement("button");
+            entry.dataset.person="person";
+            entry.className="pc-person";
+            const img=document.createElement("img");
+            img.src=picture; img.className="pc-person-img"; img.style.width="80px"; img.style.height="80px";
+            entry.append(img);
+            entry.addEventListener("click",()=>window.calls.push("Person detail"));
+            popup.append(entry);
+          },picture);
+          const peoplePopup=page.locator(".placecard-round-popup");
+          await peoplePopup.locator("img").evaluate(image=>image.decode());
+          await settle();
+          assert.equal(await peoplePopup.locator(".pc-photo-expand").count(),0,
+            "A linked person portrait must not mask the profile action");
+          await peoplePopup.locator("[data-person] img").tap();
+          assert.equal((await page.evaluate(()=>window.calls)).at(-1),"Person detail");
+          assert.equal(await viewer.isVisible(),false);
           await page.evaluate(()=>document.querySelectorAll(".placecard-round-popup").forEach(el=>el.remove()));
         }
       }

@@ -254,9 +254,14 @@
       // Badge and map artwork are identity marks, not expandable photographs.
       if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb")) continue;
       if (image.closest(".pc-map-logo")) continue;
-      // Compact People controls are navigational thumbnails, not photographs
-      // in the reading surface. The actual person popup keeps photo viewing.
-      if (image.closest('#pcPeopleIcon, [data-pc-editorial-round="pcPeopleIcon"], .pc-people-context-cover, .pc-people-context-portrait')) continue;
+      // Brand logos in the collection preview are identity/navigation marks.
+      // Keep their pointer target on the canonical Brands action, including
+      // the compact legacy gallery and linked brand rows in the popup.
+      // Documentary Object artwork still expands.
+      if (image.closest('#pcBrandsIcon, [data-pc-editorial-round="pcBrandsIcon"], [data-pc-round-gallery-brand="1"], button[data-brand]')) continue;
+      // Compact People controls and linked member portraits are navigational
+      // thumbnails. Keep the actual person popup photograph expandable.
+      if (image.closest('#pcPeopleIcon, [data-pc-editorial-round="pcPeopleIcon"], .pc-people-context-cover, .pc-people-context-portrait, button[data-person]')) continue;
       // The QuizCard back already has its own expansion and reading controls.
       if (!image.naturalWidth || image.closest("[hidden], .pc-side-stack, .pc-card-face-back, .is-flipped .pc-card-face-front, [data-pc-editorial-source]")) continue;
       const box = image.getBoundingClientRect();
