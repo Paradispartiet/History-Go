@@ -371,6 +371,44 @@
     return {areas, areasById, topicToArea, loadArticle, loadArea: async areaId => { const area = areasById.get(areaId); relRequire(area, 'ukjent fordypningsområde'); return Promise.all(area.topicIds.map(id => loadArticle(areaId, id))); }};
   }
 
+  const PHILOSOPHY_DIR = 'data/fagverk/filosofi';
+  const philosophyRequire=(ok,msg)=>{if(!ok)throw new Error(`Filosofi: ${msg}`);};
+  const philosophySame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  async function loadPhilosophyArticles(model) {
+    const [registry,completion,sourceRegistry]=await Promise.all(['filosofi_article_registry_v1.json','filosofi_completion_v1.json','filosofi_sources_v1.json'].map(name=>fetchJson(`${PHILOSOPHY_DIR}/${name}`)));
+    philosophyRequire(registry.schema==='history_go_fagverk_filosofi_article_registry_v1'&&registry.subject_id==='filosofi'&&registry.status==='complete'&&registry.editorial_quality==='university_depth_reviewed'&&registry.sources_file===`${PHILOSOPHY_DIR}/filosofi_sources_v1.json`, 'ugyldig artikkelregister');
+    philosophyRequire(completion.schema==='history_go_fagverk_filosofi_completion_v1'&&completion.subject_id==='filosofi'&&completion.status==='complete'&&completion.complete_ready===true&&completion.editorial_quality==='university_depth_reviewed'&&completion.reviewed_article_count===68&&completion.remaining_university_review_count===0&&completion.standalone_article_count===68&&completion.chapter_count===20&&completion.canonical_domain_count===20&&completion.canonical_emne_count===68&&completion.canonical_method_count===34&&completion.canonical_concept_count===204&&completion.total_claim_count===428&&completion.source_registration_count===110,'sluttporten er ikke bestått');
+    philosophyRequire(sourceRegistry.schema==='history_go_fagverk_filosofi_sources_v1'&&sourceRegistry.subject_id==='filosofi','ugyldig kilderegister');
+    const sourceById=new Map();for(const s of CORE.list(sourceRegistry.sources)){philosophyRequire(typeof s.id==='string'&&/^[a-z0-9_-]+$/.test(s.id)&&s.title&&s.publisher&&s.use&&/^https:\/\//i.test(s.url)&&!sourceById.has(s.id),'ugyldig kilde-ID');sourceById.set(s.id,s);}
+    philosophyRequire(sourceById.size===completion.source_registration_count&&model.emners.length===68&&model.domains.length===20&&model.chapters.length===20&&model.methods.length===34,'canonical dekning avviker');
+    const byId=new Map();const conceptIds=new Set();
+    for(const row of CORE.list(registry.articles)){
+      const emne=model.emnersById.get(row.id);
+      philosophyRequire(emne&&/^em_filosofi_[a-z0-9_]+$/.test(row.id)&&!byId.has(row.id)&&row.file===`${PHILOSOPHY_DIR}/articles/${row.id}.json`&&row.title===emne.title&&row.domain_id===emne.domainId&&row.editorial_quality==='university_depth_reviewed'&&philosophySame(row.concept_ids,emne.source.core_concepts)&&row.word_count>=completion.minimum_words_per_article&&row.claim_count>=5&&CORE.list(row.source_ids).length>=3&&row.source_ids.every(id=>sourceById.has(id)),'ugyldig artikkelpeker');
+      byId.set(row.id,row);row.concept_ids.forEach(id=>conceptIds.add(id));
+    }
+    philosophyRequire(byId.size===68&&conceptIds.size===204&&[...byId.values()].reduce((n,r)=>n+r.word_count,0)===completion.total_word_count&&[...byId.values()].reduce((n,r)=>n+r.claim_count,0)===428,'ufullstendig artikkeldekning');
+    const chapterArticleIds=new Map(),covered=new Set();
+    for(const c of CORE.list(registry.chapters)){const ch=model.chaptersById.get(c.id);philosophyRequire(ch&&c.title===ch.title&&c.file===ch.file&&c.primary_domain_id===ch.primaryDomainId&&philosophySame(c.article_ids,ch.source.article_ids)&&philosophySame(c.emne_ids,ch.emneIds)&&philosophySame(c.article_ids,c.emne_ids)&&!chapterArticleIds.has(c.id),'ugyldig kapittelkobling');for(const id of c.article_ids){philosophyRequire(byId.get(id)?.domain_id===ch.primaryDomainId&&!covered.has(id),'ugyldig eller duplisert kapittelemne');covered.add(id);}chapterArticleIds.set(c.id,c.article_ids);}
+    philosophyRequire(chapterArticleIds.size===20&&covered.size===68,'ufullstendig kapitteldekning');
+    const cache=new Map();
+    async function loadArticle(id){
+      const meta=byId.get(id),emne=model.emnersById.get(id);philosophyRequire(meta&&emne,'ukjent emneartikkel');
+      if(!cache.has(id))cache.set(id,(async()=>{
+        const a=await fetchJson(meta.file);
+        philosophyRequire(a.schema==='history_go_fagverk_filosofi_article_v1'&&a.subject_id==='filosofi'&&a.id===id&&a.domain_id===emne.domainId&&a.title===emne.title&&a.canonical_definition===emne.definition&&a.status==='complete'&&a.editorial_quality==='university_depth_reviewed'&&a.quality?.review_state==='university_depth_reviewed'&&a.quality?.reviewed_against_university_gate===true&&a.quality?.source_integrity?.state==='reviewed'&&a.university_quality?.review_status==='reviewed','artikkelidentitet eller faglig review avviker');
+        philosophyRequire(philosophySame(a.concept_ids,meta.concept_ids)&&philosophySame(a.method_ids,emne.source.method_ids)&&a.method_ids.every(mid=>model.methodsById.has(mid))&&philosophySame(a.theory_hook_ids,emne.source.theory_hook_ids)&&philosophySame(a.source_ids,meta.source_ids),'artikkelens canonicale koblinger avviker');
+        const sectionIds=['problem','begreper','argument','uenighet','teorihistorie','metode','case','kilder','avgrensning'];
+        philosophyRequire(philosophySame(CORE.list(a.sections).map(s=>s.id),sectionIds)&&a.sections.every(s=>typeof s.title==='string'&&s.title&&Array.isArray(s.paragraphs)&&s.paragraphs.length&&s.paragraphs.every(p=>typeof p==='string'&&p.trim())),'ufullstendig artikkelprosa');
+        const paragraphs=a.sections.flatMap(s=>s.paragraphs);philosophyRequire(paragraphs.join(' ').trim().split(/\s+/).length===meta.word_count,'artikkelens faktiske ordmengde avviker');
+        const claimIds=new Set(),articleSources=new Set(a.source_ids);philosophyRequire(CORE.list(a.claims).length===meta.claim_count,'artikkelens claimantall avviker');
+        for(const c of a.claims){philosophyRequire(typeof c.id==='string'&&c.id.startsWith(`${id}_claim_`)&&!claimIds.has(c.id)&&c.text&&c.type&&CORE.list(c.source_ids).length>=2&&c.source_ids.every(s=>articleSources.has(s)&&sourceById.has(s)),'ugyldig påstands- eller kildekobling');claimIds.add(c.id);}
+        return {article:a,sources:a.source_ids.map(s=>sourceById.get(s))};
+      })().catch(err=>{cache.delete(id);throw err;}));return cache.get(id);
+    }
+    return {byId,chapterArticleIds,loadArticle};
+  }
+
   function load(subjectId, { allowPlanned = false } = {}) {
     const cacheKey = `${CORE.text(subjectId)}:${allowPlanned ? 'planned-ok' : 'materialized'}`;
     if (!subjectPromises.has(cacheKey)) {
@@ -414,6 +452,7 @@
           source: { pensum: composed.pensum, emners: composed.emners, fagkart: composed.fagkart, methods: composed.methods, curriculum: composed.curriculum, concepts: composed.concepts, periodGuides: composed.periodGuides, periodModules: composed.periodModules, runtimeManifest: composed.runtimeManifest }
         });
         if (id === 'religion') { try { model.university = await loadReligionUniversity(model); } catch (error) { model.universityError = error.message; } }
+        if(id==='filosofi'){try{model.philosophyArticles=await loadPhilosophyArticles(model);}catch(error){model.philosophyArticleError=error.message;}}
         return model;
       })().catch((error) => {
         subjectPromises.delete(cacheKey);
