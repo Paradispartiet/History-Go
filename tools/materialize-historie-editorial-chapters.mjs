@@ -177,6 +177,16 @@ function sectionFor(category, emne, index, editorialProfile) {
     ...evidenceParagraphs,
     synthesisParts.join(' ')
   ];
+  // Hand-edited expansions retain the canonical definitions, lenses, evidence and trace.
+  const expansion = editorialProfile.section_prose_expansions?.[emne.emne_id];
+  if (expansion !== undefined) {
+    if (!Array.isArray(expansion) || expansion.length !== 4 || expansion.some(text => typeof text !== 'string' || !text.trim())) {
+      throw new Error(`${category.id}/${emne.emne_id}: ugyldig redaksjonell prosautvidelse`);
+    }
+    for (const [index, paragraphIndex] of [0, 1, 2, paragraphs.length - 1].entries()) {
+      paragraphs[paragraphIndex] += ' ' + normalize(expansion[index]);
+    }
+  }
   const paragraphTraceTypes = [
     'analytical',
     'analytical',
@@ -452,3 +462,4 @@ if (CHECK && mismatches.length) {
   throw new Error(`Historie-kapitlene avviker fra deterministisk materialisering:\n- ${mismatches.join('\n- ')}`);
 }
 console.log(`${CHECK ? 'Kontrollerte' : 'Materialiserte'} ${generatedRows.length} generator-eide Historie-kapitler. Totalt: ${registry.subjects.historie.chapters.length}.`);
+

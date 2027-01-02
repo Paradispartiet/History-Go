@@ -108,6 +108,8 @@
 
   function imageFor(name, id) {
     const row = byId(name, id);
+    // Recent cards cannot guarantee adjacent credit or uncropped framing.
+    if (name === "PEOPLE" && (row?.imageMeta?.adjacentCredit === true || row?.imageMeta?.preserveFullImage === true)) return "";
     return s(row?.cardImage || row?.imageCard || row?.image || row?.frontImage || row?.icon);
   }
 
@@ -2089,9 +2091,46 @@
     "id": "utsiktspunkter",
     "label": "Utsiktspunktsamler",
     "icon": "🔭",
+    "target": 15,
+    "pendingEntries": [
+    {
+        "id": "grefsenkollen",
+        "name": "Grefsenkollen",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.visitnorway.no/listings/outtt/182186/"
+    },
+    {
+        "id": "havnabakken",
+        "name": "Havnabakken",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/havnabakken"
+    },
+    {
+        "id": "roverkollen",
+        "name": "Røverkollen",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.dnt.no/en/DNT-where-you-are/dnt-oslo-og-omegn/turforslag/lette-toppturer-i-oslomarka/"
+    },
+    {
+        "id": "mellomkollen",
+        "name": "Mellomkollen",
+        "municipality": "Oslo",
+        "county": "Oslo",
+        "source": "https://www.oslo.kommune.no/natur-kultur-og-fritid/tur-og-friluftsliv/parker-og-lekeplasser/mellomkollen/"
+    }
+],
     "group": "by_natur",
     "description": "Kuraterte utsiktspunkter og utsiktstårn. Bruk trygge og lovlige adkomstveier.",
     "ids": [
+      "kampen_park",
+      "frognerseteren",
+      "st_hanshaugen_park",
+      "ekebergparken",
+      "holmenkollen_nasjonalanlegg",
+      "operahuset",
       "vettakollen",
       "stovnertarnet",
       "lisbon_miradouro_sao_pedro_de_alcantara",

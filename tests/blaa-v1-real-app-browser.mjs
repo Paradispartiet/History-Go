@@ -12,7 +12,7 @@ const data = JSON.parse(fs.readFileSync('data/runtime/place-open/blaa.json','utf
 const collection = JSON.parse(fs.readFileSync('data/quizcards/musikk/topp10_musikk_oslo_v1_batch01.json','utf8'));
 const card = collection.cards.find(c => c.targetId === id);
 assert.ok(card && card.questions.length === 10);
-assert.equal(data.people.length,3);
+assert.deepEqual(data.people.map(person=>person.id).sort(),["bugge_wesseltoft", "kjell_einar_karlsen", "martin_revheim"]);
 assert.equal(data.place.fagverk?.status,'curated');
 const out = 'artifacts/blaa-v1-app-qa';
 fs.mkdirSync(out,{recursive:true});
@@ -55,20 +55,10 @@ try {
    await page.waitForFunction(title=>{const el=document.getElementById('pcQuizCardContent');return !el?.hidden && el?.querySelector('h3')?.textContent===title && el.querySelectorAll('.pc-rendered-quiz-list > li').length===10},card.title,{timeout:20000});
    const flip=page.locator('#pcFrontCardFlip');
    await page.evaluate(()=>document.querySelector('#hgOnboardingModal .hg-onb-close')?.click());
-   await flip.scrollIntoViewIfNeeded();
-   // The card may extend beyond a mobile viewport; click the first unobstructed point.
-   const point=await flip.evaluate(el=>{
-     const r=el.getBoundingClientRect(),minY=Math.max(r.top,0),maxY=Math.min(r.bottom,innerHeight);
-     for(const fraction of [0.5,0.75,0.25,0.9,0.1]){
-       const y=minY+(maxY-minY)*fraction;
-       for(const x of [r.left+20,r.left+r.width/2]){
-         if(el.contains(document.elementFromPoint(x,y)))return {x:x-r.left,y:y-r.top};
-       }
-     }
-     return null;
-   });
-   assert.ok(point,'PlaceCard flip not clickable');
-   await flip.click({position:point,timeout:20000});
+   // The photo opens full-size; the separate public QuizCard control flips the card.
+   const publicFlip=page.locator('#placeCard .pc-photo-quiz-flip');
+   await publicFlip.waitFor({state:'visible',timeout:20000});
+   await publicFlip.click({timeout:20000});
    assert.equal(await flip.evaluate(el=>el.classList.contains('is-flipped')),true);
    await page.locator('#pcQuizExpandBtn').click({timeout:20000});
    const expanded=page.locator('#pcQuizExpanded');
@@ -83,9 +73,41 @@ try {
 
    await page.keyboard.press('Escape');
    assert.equal(await expanded.evaluate(el=>el.hidden),true);
-   const people=page.locator('#pcPeopleIcon');
+   const peopleSource=page.locator('#pcPeopleIcon');
+   // The public inline control mirrors its canonical backing preview. A
+   // decoded portrait is required when one exists; the intentional emoji
+   // fallback is valid only when no canonical portrait asset is available.
+   const portraitCandidates=data.people.flatMap(p=>[p.cardImage,p.imageCard,p.image]).filter(Boolean);
+   const availablePortraits=portraitCandidates.filter(src=>/^https?:\/\//i.test(src)||fs.existsSync(path.resolve(root,src.replace(/^\/+/,''))));
+   // Compact preview has no adjacent attribution or full-image framing.
+   const eligiblePreviewCandidates=data.people.filter(p=>p.imageMeta?.adjacentCredit!==true&&p.imageMeta?.preserveFullImage!==true).flatMap(p=>[p.cardImage,p.imageCard,p.image]).filter(Boolean);
+   const availablePreviewPortraits=eligiblePreviewCandidates.filter(src=>availablePortraits.includes(src));
+   await page.waitForFunction(({expected,hasPortrait})=>{
+     const card=document.getElementById('placeCard');
+     const source=document.getElementById('pcPeopleIcon');
+     if(!source||source.hidden||source.getAttribute('aria-hidden')==='true'||source.dataset.collectionItemCount!==String(expected))return false;
+     if(card?.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place')){
+       const inline=card.querySelector('[data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button');
+       const rect=inline?.getBoundingClientRect();
+       if(!(inline instanceof HTMLButtonElement)||!(rect?.width>0&&rect?.height>0))return false;
+       const heading=inline.querySelector('.pc-editorial-people-title');
+       const description=inline.querySelector('.pc-editorial-person-context');
+       if(!heading?.textContent?.endsWith(' · '+expected)||inline.getAttribute('aria-label')!=='Åpne '+heading.textContent||!description?.textContent?.trim()||inline.getAttribute('aria-describedby')!==description.id)return false;
+       const original=source.querySelector(':scope > img');
+       const photo=inline.querySelector(':scope > img');
+       if(original)return original.complete&&original.naturalWidth>0&&photo instanceof HTMLImageElement&&photo.complete&&photo.naturalWidth>0&&photo.src===original.src;
+       const symbol=source.querySelector('.pc-round-emoji')?.textContent;
+       return !hasPortrait&&Boolean(symbol)&&!photo&&inline.querySelector(':scope > span[aria-hidden="true"]')?.textContent===symbol;
+     }
+     const rect=source.getBoundingClientRect();return rect.width>0&&rect.height>0;
+   },{expected:data.people.length,hasPortrait:availablePreviewPortraits.length>0},{timeout:25000});
+   const actualPreview=await peopleSource.evaluate(el=>el.querySelector(':scope > img')?'portrait':'symbol');
+   if(actualPreview==='symbol')assert.equal(availablePreviewPortraits.length,0,'An available unprotected portrait must not silently become a fallback');
+   entry.checks.push('Contextual People control: '+actualPreview+'; count '+data.people.length+'; missing canonical portrait paths '+portraitCandidates.filter(p=>!availablePortraits.includes(p)).join(', '));
+   assert.equal(await peopleSource.getAttribute('aria-hidden'),'false');
+   const editorial=await page.locator('#placeCard').evaluate(card=>card.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place'));
+   const people=editorial?page.locator('[data-pc-editorial-round="pcPeopleIcon"] button.pc-editorial-round-button'):peopleSource;
    await people.waitFor({state:'visible',timeout:15000});
-   assert.equal(await people.getAttribute('aria-hidden'),'false');
    await people.click({timeout:15000});
    const popup=page.locator('.hg-popup.placecard-round-popup.visible');
    await popup.waitFor({state:'visible',timeout:15000});

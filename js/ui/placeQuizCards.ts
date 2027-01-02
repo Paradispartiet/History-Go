@@ -45,7 +45,7 @@ export type PlaceQuizCardsRuntimeWindow = Window & typeof globalThis & {
 
 export type PlaceQuizCardsController = {
   prewarm: () => void;
-  applyForPlace: (place: PlaceLike) => Promise<boolean>;
+  applyForPlace: (place: PlaceLike, linkedPeople?: unknown) => Promise<boolean>;
 };
 
 const QUIZ_CARD_MANIFESTS = Object.freeze([
@@ -114,6 +114,15 @@ function collectTargetIds(place: PlaceLike): string[] {
   pushId(ids, quizProfile?.targetId);
   pushId(ids, quizProfile?.personId);
 
+  const normalized = new Set(ids.map(normalizeKey).filter(Boolean));
+  if (normalized.has("bjorvika") || normalized.has("deichman_bjorvika") || normalized.has("deichmanske_bjorvika")) ids.push("deichman_bjorvika");
+  return [...new Set(ids.filter(Boolean))];
+}
+
+function collectLinkedPeopleIds(place: PlaceLike, linkedPeople: unknown): string[] {
+  const ids: string[] = [];
+  // Legacy inline links still work; canonical payload links are separate and
+  // are matched only by their stable person IDs, never a guessed name.
   if (Array.isArray(place.people)) {
     for (const person of place.people) {
       if (isRecord(person)) {
@@ -128,15 +137,11 @@ function collectTargetIds(place: PlaceLike): string[] {
     }
   }
 
-  const normalized = new Set(ids.map(normalizeKey).filter(Boolean));
-  if (
-    normalized.has("bjorvika") ||
-    normalized.has("deichman_bjorvika") ||
-    normalized.has("deichmanske_bjorvika")
-  ) {
-    ids.push("deichman_bjorvika");
+  if (Array.isArray(linkedPeople)) {
+    for (const person of linkedPeople) {
+      if (isRecord(person)) pushId(ids, person.id);
+    }
   }
-
   return [...new Set(ids.filter(Boolean))];
 }
 
@@ -265,24 +270,26 @@ export function createPlaceQuizCardsController(options: {
   };
 
   const resolveQuizCard = async (
-    place: PlaceLike
+    place: PlaceLike,
+    linkedPeople?: unknown
   ): Promise<QuizCardData | null> => {
-    const targetIds = new Set(collectTargetIds(place));
-    if (!targetIds.size) return null;
+    const directIds = new Set(collectTargetIds(place));
+    const originalImage = document.getElementById("pcQuizCardImage")?.getAttribute("src");
+    const personIds = new Set(collectLinkedPeopleIds(place, originalImage ? undefined : linkedPeople));
+    if (!directIds.size && !personIds.size) return null;
 
     const collections = await loadCollections();
-    for (const collection of collections) {
-      const cards = Array.isArray(collection.cards)
-        ? (collection.cards as QuizCardData[])
-        : [];
-      for (const card of cards) {
-        const rawTarget = String(card?.targetId ?? "").trim();
-        const normalizedTarget = normalizeKey(rawTarget);
-        if (
-          rawTarget &&
-          (targetIds.has(rawTarget) || targetIds.has(normalizedTarget))
-        ) {
-          return card;
+    // Keep a true place card ahead of an incidental linked person, regardless
+    // of collection order; only fall back when there is no direct card.
+    for (const targetIds of [directIds, personIds]) {
+      for (const collection of collections) {
+        const cards = Array.isArray(collection.cards)
+          ? (collection.cards as QuizCardData[])
+          : [];
+        for (const card of cards) {
+          const rawTarget = String(card?.targetId ?? "").trim();
+          const normalizedTarget = normalizeKey(rawTarget);
+          if (rawTarget && (targetIds.has(rawTarget) || targetIds.has(normalizedTarget))) return card;
         }
       }
     }
@@ -327,8 +334,8 @@ export function createPlaceQuizCardsController(options: {
     runtime.HGQuizLoadAccelerator?.prewarm?.();
   };
 
-  const applyForPlace = async (place: PlaceLike): Promise<boolean> => {
-    const cardData = await resolveQuizCard(place);
+  const applyForPlace = async (place: PlaceLike, linkedPeople?: unknown): Promise<boolean> => {
+    const cardData = await resolveQuizCard(place, linkedPeople);
     const showingId = String(document.getElementById("placeCard")?.dataset?.currentPlaceId || "").trim();
     if (showingId && showingId !== String(place?.id || "").trim()) return false;
     return cardData ? applyQuizCard(cardData) : false;

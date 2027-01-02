@@ -27,7 +27,10 @@ type HistoryGoQuizVisitRuntime = PhysicalVisitRuntimeWindow &
   PlaceVisitButtonRuntimeWindow & {
     __HG_PLACE_CARD_QUIZCARDS_PATCHED__?: boolean;
     openPlaceCard?: (place: PlaceLike, ...args: unknown[]) => unknown;
-    HGPlaceOpen?: { getPlace?: (placeId: string) => PlaceLike | null | undefined };
+    HGPlaceOpen?: {
+      getPlace?: (placeId: string) => PlaceLike | null | undefined;
+      get?: (placeId: string) => { place?: PlaceLike; people?: unknown } | null | undefined;
+    };
     __HG_LAST_FOOTER_PLACE?: PlaceLike | null;
     HG_I18N?: {
       t?: (key: string, fallback?: string) => string;
@@ -104,7 +107,9 @@ function installPlaceCardQuizVisitRuntime(): void {
     visitButton.patch(activePlace);
 
     try {
-      await quizCards.applyForPlace(activePlace);
+      const payload = runtime.HGPlaceOpen?.get?.(resolvedId);
+      const linkedPeople = String(payload?.place?.id || "").trim() === resolvedId ? payload?.people : undefined;
+      await quizCards.applyForPlace(activePlace, linkedPeople);
     } catch (error) {
       console.warn(
         "[place-card-quizcards-patch] kunne ikke aktivere quizkort",

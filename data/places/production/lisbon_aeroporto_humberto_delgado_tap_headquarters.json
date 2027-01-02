@@ -20,8 +20,8 @@
   },
   "textHashes": {
     "algorithm": "sha256",
-    "desc": "6496f69b75b38d297a814f4149084aefe86af996f22e1bcc83a5e6e8677ed093",
-    "popupDesc": "f18d59662e68544418991986802c7b47c50e40b27a2276386105f82acc9c0ef4"
+    "desc": "9b8bc6b502a4cca4d04aab77b9178d97e2094a4b968413e3eda66da4f6d08a8f",
+    "popupDesc": "991462b6f1a24b1e693f06294ee20d0c70b4d624785155d91d25bb149ce430aa"
   },
   "claims": [
     {
@@ -230,6 +230,42 @@
       "verifiedAt": "2026-12-31",
       "status": "verified",
       "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_maintenance_staff",
+      "claim": "TAPs 2013 årsrapport oppga 1886 ansatte i Maintenance and Engineering per 31.12.2013; ikke hele flyplassens sysselsetting.",
+      "sourceUrl": "https://help.flytap.com/safety/pdfs/2014/TAP_Annual_Report_2013_EN.pdf",
+      "sourceLocation": "TAP Group Annual Report 2013, p. 75",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_maintenance_revenue",
+      "claim": "TAP rapporterte 75,6 millioner euro i vedlikeholdsinntekter fra eksterne kunder i 2013.",
+      "sourceUrl": "https://help.flytap.com/safety/pdfs/2014/TAP_Annual_Report_2013_EN.pdf",
+      "sourceLocation": "TAP Group Annual Report 2013, p. 75",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
+    },
+    {
+      "id": "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_committee2013",
+      "claim": "I 2013 var TAP Maintenance and Engineering vertskap for årsmøtet for Commercial Composite Repair Committee, fagkomité for komposittmaterialer og standardisering.",
+      "sourceUrl": "https://help.flytap.com/safety/pdfs/2014/TAP_Annual_Report_2013_EN.pdf",
+      "sourceLocation": "TAP Group Annual Report 2013, p. 77",
+      "sourceType": "primary",
+      "temporalStatus": "historical",
+      "claimKind": "fact",
+      "verifiedAt": "2027-01-01",
+      "status": "verified",
+      "evidenceMode": "explicit"
     }
   ],
   "sentenceCoverage": {
@@ -244,6 +280,13 @@
         "sentence": 2,
         "claimIds": [
           "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_c02"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claimIds": [
+          "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_c06",
+          "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_c04"
         ]
       }
     ],
@@ -348,6 +391,19 @@
         "sentence": 17,
         "claimIds": [
           "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_c17"
+        ]
+      },
+      {
+        "sentence": 18,
+        "claimIds": [
+          "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_maintenance_staff",
+          "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_maintenance_revenue"
+        ]
+      },
+      {
+        "sentence": 19,
+        "claimIds": [
+          "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_committee2013"
         ]
       }
     ]
@@ -506,31 +562,40 @@
           "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_c17"
         ],
         "normalKnowledgeQuestion": true
+      },
+      {
+        "question": "Hva slags faglig samarbeid representerte Commercial Composite Repair Committee?",
+        "answer": "Erfaringsutveksling om komposittmaterialer og fagstandarder i sivil luftfart.",
+        "type": "hva",
+        "claimIds": [
+          "claim_lisbon_aeroporto_humberto_delgado_tap_headquarters_committee2013"
+        ],
+        "normalKnowledgeQuestion": true
       }
     ]
   },
   "reviews": {
     "factual": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Direkte ANA historikk/støy FAQ og 2012 årsrapport, TAP 2013 årsrapport s108–109, ANA 2016 navneendring. TAP M&E 2026-12-31 direkte HTTP200, kildeoppgitt areal og tjenester; ANA 2025 trafikktall full indeksert offisiell operatørside linje56, direkte503 ikke omgått. Tall gjelder flyplassen, ikke TAP alene; kapasitetsopplysninger ikke faktisk produksjonsvolum. Historisk foto er byte-identisk publisert Commons-original, EXIF viser tidligere GIMP-utgave, ingen komprimering/beskjæring fra History Go. Ingen identifikasjon av hovedkontorets bygning/tilgang."
+      "notes": "Eksisterende claims bevart. Nye historiske claims dokumentert med direkte HTTP200 primær-/institusjonskilder 01.01.2027. Usikre opphav skilt fra dokumenterte fakta. Ingen adgangs- eller GPS-påstander."
     },
     "editorial": {
       "status": "passed",
-      "reviewedAt": "2026-12-31",
+      "reviewedAt": "2027-01-01",
       "reviewer": "Dot",
-      "notes": "Fire språk; kildebelagt stedshistorie. Gamle emne-/badge-ID-er, Stories, quiz, GPS og kart beholdes.",
+      "notes": "Stedlig fortelling med dokumentert konkret historie og nye kildebelagte detaljer; fire språk; ingen generisk fylltekst. Eksisterende bilder og kartmotor uendret.",
       "introducedNewFacts": false
     }
   },
   "completion": {
     "completedUnder": "4.2",
     "currentStatus": "current",
-    "sourceVerifiedAt": "2026-12-31",
+    "sourceVerifiedAt": "2027-01-01",
     "claimsVerified": {
-      "verified": 17,
-      "total": 17
+      "verified": 20,
+      "total": 20
     },
     "factualReview": "passed",
     "editorialReview": "passed",

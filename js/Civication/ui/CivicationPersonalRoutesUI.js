@@ -52,8 +52,31 @@
   }
   function render() {
     const host = document.getElementById("civiPersonalRoutePanel");
+    const privateHomeHost = document.getElementById("civiPrivateHomeRoutePanel");
     const api = W.CivicationPersonalRoutes;
-    if (!host || !api) return;
+    if (!api) return;
+    // The home owner is independent of career. Reuse the private route form
+    // in Hjem, including for students and unemployed players.
+    if (privateHomeHost && !privateHomeHost.contains(document.activeElement)) {
+      privateHomeHost.replaceChildren();
+      make("p", "Hvis du vil bruke hjemmet som startsted, kan du oppgi spillhjemmets koordinater her. Du trenger ikke skrive din virkelige privatadresse. Posisjonen lagres i din personlige ruteprofil og kan følge kontoskylagringen; ingen GPS-sporing.", privateHomeHost).className = "muted";
+      const notice = make("p", "", privateHomeHost);
+      notice.className = "muted";
+      function updateHomeNotice() {
+        const state = api.getGameHomeStatus?.();
+        notice.textContent = state === "reconfirm"
+          ? "Hjemmeposisjonen er ikke bekreftet for boligen du bor i nå. Se over koordinatene og lagre hjemmet på nytt før du går hjemmefra."
+          : state === "unoccupied" ? "Velg nabolag og lagre hjemmeposisjonen på nytt før du går hjemmefra." : "";
+        notice.hidden = !notice.textContent;
+      }
+      updateHomeNotice();
+      locationForm(privateHomeHost, "Hjem", api.getHome(), raw => {
+        const saved = api.setHome(raw, { bindGameHome: true });
+        updateHomeNotice();
+        return saved;
+      }, false);
+    }
+    if (!host) return;
     if (host.contains(document.activeElement)) return;
     host.replaceChildren();
     const heading = make("h3", "Arbeidssted og personlig rute", host);
@@ -66,7 +89,7 @@
     }
     const forms = make("div", null, host);
     forms.style.cssText = "display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px;margin:10px 0";
-    locationForm(forms, "Hjem", api.getHome(), raw => api.setHome(raw), false);
+    if (!privateHomeHost) locationForm(forms, "Hjem", api.getHome(), raw => api.setHome(raw), false);
     locationForm(forms, "Arbeidssted", api.getWorkplace(active), raw => api.setWorkplace(raw, active), true);
     const trip = make("div", null, host);
     trip.style.cssText = "display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0";

@@ -10,7 +10,7 @@ function createHarness({ hasQuiz = true } = {}) {
     "utf8"
   );
 
-  const captured = { html: "", extraClass: "", quizTarget: "" };
+  const captured = { html: "", extraClass: "", quizTarget: "", routedQuiz: [], engineQuiz: [] };
   const mediaClasses = new Set(["is-missing"]);
   const imageListeners = {};
   const image = {
@@ -71,8 +71,10 @@ function createHarness({ hasQuiz = true } = {}) {
     hasCompletedQuiz() { return false; },
     HGStories: { getByPerson() { return []; } },
     HGReads: { recordPerson() {}, recordStory() {} },
+    HGAppRouter: { toQuiz(id) { captured.routedQuiz.push(id); } },
     QuizEngine: {
-      async getTargetSummary() { return { hasAny: hasQuiz }; }
+      async getTargetSummary() { return { hasAny: hasQuiz }; },
+      async start(id) { captured.engineQuiz.push(id); }
     },
     setInterval(fn) { fn(); return 1; },
     clearInterval() {}
@@ -239,13 +241,12 @@ test("renders the Oslo rådhus core people as rich profiles", async () => {
   }
 });
 
-test("renders the Rådhus political batch and the corrected Kirsten Sand profile", async () => {
+test("renders the four active Rådhus political profiles", async () => {
   const targets = [
     ["data/people/by/oslo/people_by_oslo.json", "albert_nordengen", /Oslo rådhus|Rådhusplassen/],
     ["data/people/politikk/oslo/people_politikk_oslo_place_expansion_batch_03.json", "rolf_stranger", /Oslo rådhus/],
     ["data/people/politikk/oslo/people_politikk_oslo.json", "haakon_vii", /Oslo rådhus/],
-    ["data/people/politikk/oslo/people_politikk_oslo_place_expansion_batch_03.json", "halvdan_eyvind_stokke", /Oslo rådhus/],
-    ["data/people/by/oslo/people_by_oslo.json", "kirsten_sand", /Gjenreisingen av Nord-Troms/]
+    ["data/people/politikk/oslo/people_politikk_oslo_place_expansion_batch_03.json", "halvdan_eyvind_stokke", /Oslo rådhus/]
   ];
   for (const [relativePath, personId, expected] of targets) {
     const { window, captured } = createHarness({ hasQuiz: true });
@@ -273,8 +274,7 @@ test("renders the Rådhus political and municipal profiles with contributions an
     all.find(item => item.id === "albert_nordengen"),
     all.find(item => item.id === "rolf_stranger"),
     all.find(item => item.name === "Halvdan Eyvind Stokke"),
-    all.find(item => item.id === "haakon_vii"),
-    all.find(item => item.id === "kirsten_sand")
+    all.find(item => item.id === "haakon_vii")
   ];
   for (const person of people) {
     assert.ok(person, "missing profile");
@@ -288,6 +288,21 @@ test("renders the Rådhus political and municipal profiles with contributions an
   }
 });
 
+
+test("renders the historical Kirsten Sand profile without treating its retired place link as active", async () => {
+  // Exact historical record before #5508 removed the unsupported Universitetsplassen link.
+  // It remains a renderer fixture, never an active People record or a verified portrait.
+  const person = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/people/kirsten-sand-20260828.json"), "utf8"));
+  const { window, captured } = createHarness({ hasQuiz: true });
+  window.showPersonPopup(person);
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(captured.html, /Kirsten Sand/);
+  assert.match(captured.html, /Verk og bidrag/);
+  assert.match(captured.html, /Gjenreisingen av Nord-Troms/);
+  assert.match(captured.html, /Mellomveien 130/);
+  assert.match(captured.html, /Kilder og videre lesning/);
+  assert.doesNotMatch(captured.html, /Ingen registrerte verk/);
+});
 
 test("deduplicates source URLs and keeps the named external-link label", async () => {
   const { window, captured } = createHarness({ hasQuiz: false });
@@ -348,4 +363,36 @@ test("person surface follows PlaceCard framing while quiz stays compact", () => 
   assert.match(css, /\.hg-popup-inner\{[\s\S]*?border-radius:\s*var\(--pc-radius, 22px\)/);
   assert.match(css, /hg-person-quiz-btn\.hg-quiz-btn\{[\s\S]*?width:\s*auto/);
   assert.doesNotMatch(css, /hg-person-quiz-btn\.hg-quiz-btn\{[\s\S]*?background:\s*#FFD600/);
+});
+
+ test("person quiz button uses existing route exactly once and never duplicates engine call", async () => {
+  const { window, captured, quizButton } = createHarness();
+  window.showPersonPopup({ id: "route_person", name: "Testperson", category: "historie" });
+  await new Promise(resolve => setImmediate(resolve));
+  let prevented = 0, stopped = 0;
+  quizButton.onclick({ preventDefault(){prevented++;}, stopPropagation(){stopped++;} });
+  assert.deepEqual(captured.routedQuiz, ["route_person"]);
+  assert.deepEqual(captured.engineQuiz, []);
+  assert.equal(prevented,1);
+  assert.equal(stopped,1);
+});
+
+test("person quiz retains existing direct engine fallback without router", async () => {
+  const { window, captured, quizButton } = createHarness();
+  delete window.HGAppRouter;
+  window.showPersonPopup({ id: "fallback_person", name: "Testperson", category: "historie" });
+  await new Promise(resolve => setImmediate(resolve));
+  quizButton.onclick({});
+  assert.deepEqual(captured.routedQuiz, []);
+  assert.deepEqual(captured.engineQuiz, ["fallback_person"]);
+});
+
+test("rights-sensitive portrait puts exact credit beside its uncropped image", () => {
+  const { window, captured } = createHarness();
+  window.showPersonPopup({id:"credit_test", name:"Kildeperson", image:"bilder/kort/people/test-original.jpg", imageMeta:{
+    adjacentCredit:true, preserveFullImage:true, credit:"Photo: Test & Wikimedia", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", sourcePage:"https://commons.wikimedia.org/wiki/File:Test.jpg", caption:"Fotografert et annet sted, 2018"
+  }});
+  assert.match(captured.html, /<figure class="hg-person-credited-portrait">[\s\S]*?data-person-preserve-full="true"[\s\S]*?<figcaption[^>]*>[\s\S]*?Photo: Test &amp; Wikimedia[\s\S]*?CC BY-SA 4\.0[\s\S]*?<\/figcaption>/);
+  assert.match(captured.html, /Fotografert et annet sted, 2018/);
+  assert.match(captured.html, /href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Test\.jpg"/);
 });

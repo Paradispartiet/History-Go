@@ -36,6 +36,8 @@ jobs:
         run: node --test tests/historygo-map-label-layout.test.mjs tests/place-map-logos.test.mjs
       - name: Install Chromium and WebKit
         run: npx playwright install --with-deps chromium webkit
+      - name: Etterstadgata 6 and nearby approved places actual map and PlaceCard taps
+        run: node --test tests/historygo-map-label-etterstadgata6-browser.test.mjs
       - name: Domus Chemica and Historisk museum real map click tests
         run: node --test tests/historygo-map-label-domus-chemica-browser.test.mjs
       - name: Phone and tablet geometry tests

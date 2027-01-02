@@ -24,7 +24,16 @@ test('Gråbein owns a source-backed historical event, not a legacy production', 
 
 test('Gråbein Lesespor references open read-only sources and does not claim fiction occurred at the apartment', () => {
   const items = lesespor.items.filter(item => item.place_ids.includes('museumsleiligheten_grabein'));
-  assert.equal(items.length, 2);
+  assert.equal(items.length, 7);
+  assert.deepEqual(items.map(item => item.id), [
+    'lesespor_museumsleiligheten_grabein_ulvehiet_1919',
+    'lesespor_museumsleiligheten_grabein_lokalhistoriewiki',
+    'lesespor_museumsleiligheten_grabein_museum',
+    'lesespor_museumsleiligheten_grabein_historielag',
+    'lesespor_museumsleiligheten_grabein_kvartaler',
+    'lesespor_museumsleiligheten_grabein_herslebs',
+    'lesespor_museumsleiligheten_grabein_kulturverndag2025',
+  ]);
   assert.deepEqual(items.map(item => item.id), runtime.lesespor.map(item => item.id));
   assert.ok(items.every(item => item.access === 'open' && item.rights === 'link_only' && item.url.startsWith('https://')));
   const roman = items.find(item => item.id.includes('ulvehiet'));

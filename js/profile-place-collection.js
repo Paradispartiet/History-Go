@@ -17,6 +17,11 @@
     if (raw && typeof raw === "object") Object.entries(raw).forEach(([id, value]) => { if (value) add(id); });
     return ids;
   }
+  // Compact profile cards cannot guarantee readable adjacent credit or show
+  // an uncropped original. Keep the collected person/name, not the photo.
+  function portraitRequiresFullContext(person) {
+    return person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true;
+  }
   function getVisitedPlaceIds() { return readIdSet(VISITED_KEY); }
   function getQuizCollectedPlaceIds() { return readIdSet(COLLECTED_KEY); }
   function getCollectedPlaceIds() { return new Set([...getVisitedPlaceIds(), ...getQuizCollectedPlaceIds()]); }
@@ -51,10 +56,10 @@
     const collectedPeopleIds = readIdSet(PEOPLE_KEY);
     const items = [
       ...places.filter((place) => collectedPlaceIds.has(String(place?.id || "").trim())).map((place) => ({type:"place",id:place.id,name:place.name,year:Number(place.year)||0,image:place.image||place.cardImage||place.popupImage||`bilder/places/${place.id}.PNG`})),
-      ...people.filter((person) => collectedPeopleIds.has(String(person?.id || "").trim())).map((person) => ({type:"person",id:person.id,name:person.name,year:Number(person.year)||0,image:person.image||`bilder/people/${person.id}.PNG`}))
+      ...people.filter((person) => collectedPeopleIds.has(String(person?.id || "").trim())).map((person) => ({type:"person",id:person.id,name:person.name,year:Number(person.year)||0,image:portraitRequiresFullContext(person)?"":person.image||`bilder/people/${person.id}.PNG`}))
     ].sort((a,b) => a.year - b.year);
     if (!items.length) { body.innerHTML = '<div class="muted">Du har ingen historiekort ennå.</div>'; if (bar) bar.style.width = "0%"; if (text) text.textContent = "Du har låst opp 0 kort"; return; }
-    body.innerHTML = items.map((item) => `<div class="timeline-card ${esc(item.type)}" data-id="${esc(item.id)}"><img src="${esc(item.image)}" alt=""><div class="timeline-name">${esc(item.name)}</div><div class="timeline-year">${item.year || "–"}</div></div>`).join("");
+    body.innerHTML = items.map((item) => `<div class="timeline-card ${esc(item.type)}" data-id="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" alt="">` : ""}<div class="timeline-name">${esc(item.name)}</div><div class="timeline-year">${item.year || "–"}</div></div>`).join("");
     const max = Math.max(people.length + places.length, 1);
     if (bar) bar.style.width = `${Math.min(100, (items.length / max) * 100)}%`;
     if (text) text.textContent = `Du har låst opp ${items.length} kort`;
@@ -68,7 +73,7 @@
     const collectedPeopleIds = readIdSet(PEOPLE_KEY);
     const items = [
       ...places.filter((place) => collectedPlaceIds.has(String(place?.id || "").trim())).map((place) => ({type:"place",id:place.id,name:place.name,year:Number(place.year)||0,image:place.cardImage||place.image||place.popupImage||""})),
-      ...people.filter((person) => collectedPeopleIds.has(String(person?.id || "").trim())).map((person) => ({type:"person",id:person.id,name:person.name,year:Number(person.year)||0,image:person.imageCard||person.cardImage||person.image||""}))
+      ...people.filter((person) => collectedPeopleIds.has(String(person?.id || "").trim())).map((person) => ({type:"person",id:person.id,name:person.name,year:Number(person.year)||0,image:portraitRequiresFullContext(person)?"":person.imageCard||person.cardImage||person.image||""}))
     ].sort((a,b) => a.year - b.year);
     if (!items.length) { body.innerHTML = '<div class="muted">Ingen kort låst opp ennå.</div>'; return; }
     body.innerHTML = items.map((item) => `<div class="collection-card" data-id="${esc(item.id)}">${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}">` : ""}<div class="collection-card-name">${esc(item.name)}</div><div class="collection-card-year">${item.year || ""}</div></div>`).join("");

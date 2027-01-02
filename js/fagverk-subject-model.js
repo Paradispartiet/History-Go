@@ -312,6 +312,103 @@
     return controlsPromise;
   }
 
+  const RELIGION_COMPLETION = 'data/fag/religion/religion_university_completion_v1.json';
+  const RELIGION_READINESS = 'data/fag/religion/religion_university_readiness_v1.json';
+  const RELIGION_SOURCES = 'data/fag/religion/kilder_religion_canonical_v1.json';
+  const RELIGION_ARTICLES = 'data/fagverk/religion/emneartikler';
+  const relId = value => typeof value === 'string' && /^[a-z0-9_]+$/.test(value);
+  const relRefId = value => typeof value === 'string' && /^[a-z0-9_-]+$/.test(value);
+  const relRequire = (ok, message) => { if (!ok) throw new Error(`Religion: ${message}`); };
+  async function loadReligionUniversity(model) {
+    const [completion, readiness, registry] = await Promise.all([RELIGION_COMPLETION, RELIGION_READINESS, RELIGION_SOURCES].map(p => fetchJson(p)));
+    const contract = readiness.topic_article_contract;
+    relRequire(completion.schema === 'history_go_religion_university_completion_v1' && completion.subject_id === 'religion' && completion.status === 'complete' && completion.complete_ready === true && completion.readiness_matrix === RELIGION_READINESS, 'fordypningen er ikke godkjent');
+    relRequire(readiness.schema === 'history_go_religion_university_readiness_v1' && readiness.subject_id === 'religion' && contract?.directory === RELIGION_ARTICLES && contract.article_schema === 'history_go_religion_topic_article_v1' && contract.article_status_required === 'complete', 'ugyldig artikkelkontrakt');
+    relRequire(registry.schema === 'history_go_religion_source_registry_v1' && registry.subject_id === 'religion', 'ugyldig kilderegister');
+    const methods = CORE.list(readiness.required_method_ids);
+    relRequire(methods.length === completion.required_method_count && methods.every(id => model.methodsById.has(id)), 'ufullstendig metodekatalog');
+    const areas = CORE.list(readiness.university_core_matrix).map(row => ({ id: row.area_id, label: row.label, description: row.completion_requirement, topicIds: CORE.list(readiness.required_topics_by_area?.[row.area_id]), status: row.current_status }));
+    const areasById = new Map(), topicToArea = new Map();
+    for (const area of areas) {
+      relRequire(relId(area.id) && area.label && area.status === 'complete' && !areasById.has(area.id) && area.topicIds.length === 6, 'ugyldig fordypningsområde');
+      areasById.set(area.id, area);
+      for (const id of area.topicIds) { relRequire(relId(id) && !topicToArea.has(id), 'ugyldig eller duplisert emne'); topicToArea.set(id, area.id); }
+    }
+    relRequire(areas.length === 12 && areas.length === completion.university_area_count && topicToArea.size === 72 && topicToArea.size === completion.canonical_topic_count && topicToArea.size === completion.standalone_article_count && topicToArea.size === contract.canonical_topic_count, 'ufullstendig fordypningsmatrise');
+    const sourcePaths = CORE.list(registry.source_documents);
+    relRequire(sourcePaths.length === areas.length && new Set(sourcePaths).size === areas.length && sourcePaths.every(p => typeof p === 'string' && /^data\/fagverk\/religion\/[a-z0-9-]+\/claims\.json$/.test(p)), 'ugyldig kildepeker');
+    let packetsPromise;
+    function packets() { return packetsPromise ||= Promise.all(sourcePaths.map(p => fetchJson(p))).then(docs => {
+      const result = new Map(); let claimCount = 0, sourceCount = 0; const claimIds = new Set();
+      for (const doc of docs) {
+        const area = areasById.get(doc.area_id);
+        relRequire(doc.schema === 'history_go_religion_topic_claims_v1' && doc.subject_id === 'religion' && area && !result.has(area.id), 'ugyldig områdekilde');
+        const sources = new Map(), claims = new Map();
+        for (const source of CORE.list(doc.sources)) { relRequire(relRefId(source.id) && source.title && source.source_location && !sources.has(source.id) && /^https:\/\//i.test(source.url), 'ugyldig kilde'); sources.set(source.id, source); }
+        for (const claim of CORE.list(doc.claims)) { relRequire(relRefId(claim.id) && claim.claim && area.topicIds.includes(claim.topic_id) && !claimIds.has(claim.id) && CORE.list(claim.source_ids).length && claim.source_ids.every(id => sources.has(id)), 'ugyldig kildebelagt påstand'); claimIds.add(claim.id); claims.set(claim.id, claim); }
+        claimCount += claims.size; sourceCount += sources.size; result.set(area.id, {claims, sources});
+      }
+      relRequire(result.size === areas.length && claimCount === completion.registered_claim_count && sourceCount === completion.registered_source_count, 'ufullstendig kildedekning');
+      return result;
+    }).catch(error => { packetsPromise = null; throw error; }); }
+    const articles = new Map();
+    async function loadArticle(areaId, topicId) {
+      relRequire(areasById.has(areaId) && topicToArea.get(topicId) === areaId && relId(topicId), 'ukjent fordypningsemne');
+      if (!articles.has(topicId)) articles.set(topicId, (async () => {
+        const [article, sourcePackets] = await Promise.all([fetchJson(`${RELIGION_ARTICLES}/${topicId}.json`), packets()]);
+        const {claims, sources} = sourcePackets.get(areaId);
+        relRequire(article.schema === contract.article_schema && article.article_status === contract.article_status_required && article.subject_id === 'religion' && article.area_id === areaId && article.topic_id === topicId && article.editorial_review?.status === 'approved' && article.quality_review?.status === 'high_quality' && CORE.list(article.quality_review.critical_flags).length === 0, 'artikkelidentitet eller redaksjonell status avviker');
+        relRequire(CORE.list(contract.required_fields).every(key => article[key] !== undefined && article[key] !== null && (typeof article[key] !== 'string' || article[key].trim()) && (!Array.isArray(article[key]) || article[key].length)), 'manglende artikkelfelt');
+        const claimSet = new Set(article.claim_ids), sourceSet = new Set(article.source_ids);
+        relRequire(claimSet.size === article.claim_ids.length && sourceSet.size === article.source_ids.length && [...claimSet].every(id => claims.get(id)?.topic_id === topicId) && [...sourceSet].every(id => sources.has(id)), 'artikkelens påstands- eller kilde-ID avviker');
+        for (const row of [...article.theories_researchers_and_findings, ...article.documented_cases_or_teaching_scenarios]) relRequire(CORE.list(row.claim_ids).every(id => claimSet.has(id)) && CORE.list(row.source_ids).every(id => sourceSet.has(id)), 'avsnittets påstands- eller kilde-ID avviker');
+        relRequire(article.documented_cases_or_teaching_scenarios.every(row => ['documented_method_case','analytical_teaching_scenario'].includes(row.case_status)), 'ukjent casestatus');
+        relRequire(article.methods_and_limitations.every(row => model.methodsById.has(row.method_id)), 'ukjent metode');
+        return { article, claims: article.claim_ids.map(id => claims.get(id)), sources: [...new Set([...article.source_ids, ...article.claim_ids.flatMap(id=>claims.get(id).source_ids)])].map(id => sources.get(id)) };
+      })().catch(error => { articles.delete(topicId); throw error; }));
+      return articles.get(topicId);
+    }
+    return {areas, areasById, topicToArea, loadArticle, loadArea: async areaId => { const area = areasById.get(areaId); relRequire(area, 'ukjent fordypningsområde'); return Promise.all(area.topicIds.map(id => loadArticle(areaId, id))); }};
+  }
+
+  const PHILOSOPHY_DIR = 'data/fagverk/filosofi';
+  const philosophyRequire=(ok,msg)=>{if(!ok)throw new Error(`Filosofi: ${msg}`);};
+  const philosophySame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+  async function loadPhilosophyArticles(model) {
+    const [registry,completion,sourceRegistry]=await Promise.all(['filosofi_article_registry_v1.json','filosofi_completion_v1.json','filosofi_sources_v1.json'].map(name=>fetchJson(`${PHILOSOPHY_DIR}/${name}`)));
+    philosophyRequire(registry.schema==='history_go_fagverk_filosofi_article_registry_v1'&&registry.subject_id==='filosofi'&&registry.status==='complete'&&registry.editorial_quality==='university_depth_reviewed'&&registry.sources_file===`${PHILOSOPHY_DIR}/filosofi_sources_v1.json`, 'ugyldig artikkelregister');
+    philosophyRequire(completion.schema==='history_go_fagverk_filosofi_completion_v1'&&completion.subject_id==='filosofi'&&completion.status==='complete'&&completion.complete_ready===true&&completion.editorial_quality==='university_depth_reviewed'&&completion.reviewed_article_count===68&&completion.remaining_university_review_count===0&&completion.standalone_article_count===68&&completion.chapter_count===20&&completion.canonical_domain_count===20&&completion.canonical_emne_count===68&&completion.canonical_method_count===34&&completion.canonical_concept_count===204&&completion.total_claim_count===428&&completion.source_registration_count===110,'sluttporten er ikke bestått');
+    philosophyRequire(sourceRegistry.schema==='history_go_fagverk_filosofi_sources_v1'&&sourceRegistry.subject_id==='filosofi','ugyldig kilderegister');
+    const sourceById=new Map();for(const s of CORE.list(sourceRegistry.sources)){philosophyRequire(typeof s.id==='string'&&/^[a-z0-9_-]+$/.test(s.id)&&s.title&&s.publisher&&s.use&&/^https:\/\//i.test(s.url)&&!sourceById.has(s.id),'ugyldig kilde-ID');sourceById.set(s.id,s);}
+    philosophyRequire(sourceById.size===completion.source_registration_count&&model.emners.length===68&&model.domains.length===20&&model.chapters.length===20&&model.methods.length===34,'canonical dekning avviker');
+    const byId=new Map();const conceptIds=new Set();
+    for(const row of CORE.list(registry.articles)){
+      const emne=model.emnersById.get(row.id);
+      philosophyRequire(emne&&/^em_filosofi_[a-z0-9_]+$/.test(row.id)&&!byId.has(row.id)&&row.file===`${PHILOSOPHY_DIR}/articles/${row.id}.json`&&row.title===emne.title&&row.domain_id===emne.domainId&&row.editorial_quality==='university_depth_reviewed'&&philosophySame(row.concept_ids,emne.source.core_concepts)&&row.word_count>=completion.minimum_words_per_article&&row.claim_count>=5&&CORE.list(row.source_ids).length>=3&&row.source_ids.every(id=>sourceById.has(id)),'ugyldig artikkelpeker');
+      byId.set(row.id,row);row.concept_ids.forEach(id=>conceptIds.add(id));
+    }
+    philosophyRequire(byId.size===68&&conceptIds.size===204&&[...byId.values()].reduce((n,r)=>n+r.word_count,0)===completion.total_word_count&&[...byId.values()].reduce((n,r)=>n+r.claim_count,0)===428,'ufullstendig artikkeldekning');
+    const chapterArticleIds=new Map(),covered=new Set();
+    for(const c of CORE.list(registry.chapters)){const ch=model.chaptersById.get(c.id);philosophyRequire(ch&&c.title===ch.title&&c.file===ch.file&&c.primary_domain_id===ch.primaryDomainId&&philosophySame(c.article_ids,ch.source.article_ids)&&philosophySame(c.emne_ids,ch.emneIds)&&philosophySame(c.article_ids,c.emne_ids)&&!chapterArticleIds.has(c.id),'ugyldig kapittelkobling');for(const id of c.article_ids){philosophyRequire(byId.get(id)?.domain_id===ch.primaryDomainId&&!covered.has(id),'ugyldig eller duplisert kapittelemne');covered.add(id);}chapterArticleIds.set(c.id,c.article_ids);}
+    philosophyRequire(chapterArticleIds.size===20&&covered.size===68,'ufullstendig kapitteldekning');
+    const cache=new Map();
+    async function loadArticle(id){
+      const meta=byId.get(id),emne=model.emnersById.get(id);philosophyRequire(meta&&emne,'ukjent emneartikkel');
+      if(!cache.has(id))cache.set(id,(async()=>{
+        const a=await fetchJson(meta.file);
+        philosophyRequire(a.schema==='history_go_fagverk_filosofi_article_v1'&&a.subject_id==='filosofi'&&a.id===id&&a.domain_id===emne.domainId&&a.title===emne.title&&a.canonical_definition===emne.definition&&a.status==='complete'&&a.editorial_quality==='university_depth_reviewed'&&a.quality?.review_state==='university_depth_reviewed'&&a.quality?.reviewed_against_university_gate===true&&a.quality?.source_integrity?.state==='reviewed'&&a.university_quality?.review_status==='reviewed','artikkelidentitet eller faglig review avviker');
+        philosophyRequire(philosophySame(a.concept_ids,meta.concept_ids)&&philosophySame(a.method_ids,emne.source.method_ids)&&a.method_ids.every(mid=>model.methodsById.has(mid))&&philosophySame(a.theory_hook_ids,emne.source.theory_hook_ids)&&philosophySame(a.source_ids,meta.source_ids),'artikkelens canonicale koblinger avviker');
+        const sectionIds=['problem','begreper','argument','uenighet','teorihistorie','metode','case','kilder','avgrensning'];
+        philosophyRequire(philosophySame(CORE.list(a.sections).map(s=>s.id),sectionIds)&&a.sections.every(s=>typeof s.title==='string'&&s.title&&Array.isArray(s.paragraphs)&&s.paragraphs.length&&s.paragraphs.every(p=>typeof p==='string'&&p.trim())),'ufullstendig artikkelprosa');
+        const paragraphs=a.sections.flatMap(s=>s.paragraphs);philosophyRequire(paragraphs.join(' ').trim().split(/\s+/).length===meta.word_count,'artikkelens faktiske ordmengde avviker');
+        const claimIds=new Set(),articleSources=new Set(a.source_ids);philosophyRequire(CORE.list(a.claims).length===meta.claim_count,'artikkelens claimantall avviker');
+        for(const c of a.claims){philosophyRequire(typeof c.id==='string'&&c.id.startsWith(`${id}_claim_`)&&!claimIds.has(c.id)&&c.text&&c.type&&CORE.list(c.source_ids).length>=2&&c.source_ids.every(s=>articleSources.has(s)&&sourceById.has(s)),'ugyldig påstands- eller kildekobling');claimIds.add(c.id);}
+        return {article:a,sources:a.source_ids.map(s=>sourceById.get(s))};
+      })().catch(err=>{cache.delete(id);throw err;}));return cache.get(id);
+    }
+    return {byId,chapterArticleIds,loadArticle};
+  }
+
   function load(subjectId, { allowPlanned = false } = {}) {
     const cacheKey = `${CORE.text(subjectId)}:${allowPlanned ? 'planned-ok' : 'materialized'}`;
     if (!subjectPromises.has(cacheKey)) {
@@ -341,7 +438,7 @@
           ? composeNaturFinal({ ...source, registry: controls.registry, statusEntry: baseStatusEntry, overlay: finalOverlay })
           : { ...source, registry: controls.registry, statusEntry: baseStatusEntry };
 
-        return CORE.normalizeSubject({
+        const model = CORE.normalizeSubject({
           subjectId: id,
           categoryLabel: controls.categories?.labels?.[id],
           categoryDescription: controls.categories?.decisions?.[id],
@@ -354,6 +451,9 @@
           badge,
           source: { pensum: composed.pensum, emners: composed.emners, fagkart: composed.fagkart, methods: composed.methods, curriculum: composed.curriculum, concepts: composed.concepts, periodGuides: composed.periodGuides, periodModules: composed.periodModules, runtimeManifest: composed.runtimeManifest }
         });
+        if (id === 'religion') { try { model.university = await loadReligionUniversity(model); } catch (error) { model.universityError = error.message; } }
+        if(id==='filosofi'){try{model.philosophyArticles=await loadPhilosophyArticles(model);}catch(error){model.philosophyArticleError=error.message;}}
+        return model;
       })().catch((error) => {
         subjectPromises.delete(cacheKey);
         throw error;

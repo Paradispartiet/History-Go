@@ -1349,6 +1349,12 @@ function renderStoriesSection(stories) {
 // ============================================================
 // 3. PERSON-POPUP
 // ============================================================
+// Legacy popup and reward card have no adjacent-credit/full-image contract.
+// The V2 profile supports the actual credited original after Continue.
+function legacyPopupPortraitRequiresContext(person) {
+  return person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true;
+}
+
 window.showPersonPopup = function(person) {
   if (!person) return;
 
@@ -1400,8 +1406,8 @@ window.showPersonPopup = function(person) {
         ${kindLabel ? `<p class="hg-popup-cat hg-modal-meta">${hgEsc(kindLabel)}</p>` : ``}
       </header>
       <div class="hg-modal-body">
-        <img src="${face}" class="hg-popup-face">
-        <img src="${cardImg}" class="hg-popup-cardimg">
+        ${legacyPopupPortraitRequiresContext(person) ? "" : `<img src="${face}" class="hg-popup-face">
+        <img src="${cardImg}" class="hg-popup-cardimg">`}
 
       <div class="hg-section">
         <h3>Verk</h3>
@@ -1970,7 +1976,7 @@ window.showRewardPerson = function(person) {
   if (!person) return;
 
   const BASE = document.querySelector("base")?.href || "";
-  const card =
+  const card = legacyPopupPortraitRequiresContext(person) ? "" :
     person.cardImage || person.image || `${BASE}bilder/kort/people/${person.id}.PNG`;
 
   const categoryId = getLastQuizCategoryId(person.id);
@@ -1985,7 +1991,7 @@ window.showRewardPerson = function(person) {
         <h2 class="reward-title">🎉 Gratulerer!</h2>
         <p class="reward-sub">Du har samlet kortet</p>
 
-        <img id="rewardCardImg" src="${card}" class="reward-card-img">
+        ${card ? `<img id="rewardCardImg" src="${card}" class="reward-card-img">` : `<p class="reward-sub">${hgEsc(person.name || person.id)}</p>`}
 
         ${
           knowledgeBlocks || triviaList.length

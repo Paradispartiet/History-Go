@@ -125,6 +125,16 @@
     return getActiveRoleTitle(getActivePosition());
   }
 
+  function getCanonicalLifePositionTitle() {
+    const positions = window.CivicationLifePositions?.getState?.();
+    const primary = positions?.primary;
+    const active = primary?.badge_id && positions?.active_by_badge?.[primary.badge_id];
+    // A suggestion or unlocked path is not an active life position. Keep
+    // formal employment and voluntarily selected life position distinct.
+    return active && active.label === primary.label && active.id === primary.id
+      ? String(primary.label || "").trim() : "";
+  }
+
   /**
    * Builds the compact Civication header from the same active-position source as
    * Min situasjon, Aktiv rolle and Arbeidsdag. Lifestory day/meters may be passed
@@ -138,11 +148,14 @@
     const lifeState = opts.state || {};
     const view = opts.view || {};
     const activeRoleTitle = getCanonicalActiveRoleTitle();
+    const lifePositionTitle = getCanonicalLifePositionTitle();
     /** @type {CiviHeaderChip[]} */
     const chips = [];
 
     if (activeRoleTitle) {
       chips.push({ kind: "role", label: activeRoleTitle });
+    } else if (lifePositionTitle) {
+      chips.push({ kind: "role life-position", label: "Livsposisjon: " + lifePositionTitle });
     } else if (opts.includeEmptyRole !== false) {
       chips.push({ kind: "role is-empty", label: "Ingen aktiv rolle" });
     }

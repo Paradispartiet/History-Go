@@ -62,6 +62,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Locate installed Chrome
         run: echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - name: Reproduce readiness race with controlled native browser (diagnostic only)
+        run: node scripts/reproduce-grini-readiness-browser.mjs
       - name: Verify source-owned chronology rendering
         run: node --test tests/place-sheet-chronology-renderer.test.mjs tests/place-sheet-history-renderer.test.mjs tests/place-sheet-news-renderer.test.mjs
       - name: Verify PlaceCard, portraits, QuizCard and Fagverk

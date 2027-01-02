@@ -34,6 +34,7 @@ type DataHubApi = {
   loadPlaces?: (opts?: DataHubFetchOptions) => Promise<Place[]>;
   loadPeople?: (opts?: DataHubFetchOptions) => Promise<unknown[]>;
   loadBadges?: (opts?: DataHubFetchOptions) => Promise<unknown[]>;
+  getBadgeImagePath?: (category: unknown) => string;
   loadRoutes?: (opts?: DataHubFetchOptions) => Promise<unknown[]>;
   loadHistoricalRoutes?: (opts?: DataHubFetchOptions) => Promise<unknown[]>;
   loadFullPlace?: (placeId: string | number | null | undefined, opts?: DataHubFetchOptions) => Promise<Place | null>;

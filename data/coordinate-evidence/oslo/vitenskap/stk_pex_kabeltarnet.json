@@ -5,13 +5,13 @@
   "evidenceStatus": "applied_to_place",
   "coordinateDecision": "candidate_ready_for_production",
   "currentCoordinate": {
-    "lat": 59.927639,
-    "lon": 10.816681,
+    "lat": 59.92686537062678,
+    "lon": 10.81895066878676,
     "r": 75,
     "coordStatus": "verified",
     "coordSource": "geonorge_adresser_v1",
     "coordType": "address_point",
-    "coordNote": "Kartverket/Geonorge-adressepunktet for Kabelgata 51 brukes som byggpunkt for PEX-tårnet. Tårnet Kulturarena, Oxer og Oslo kommune dokumenterer adressen og kabelproduksjonen. Radius 75 meter dekker tårnbygningen, ikke hele STK-området."
+    "coordNote": "Kartverket/Geonorge verifisert adressepunkt for Kabelgata 51 (adresse-ID 6264993266) ligger i samme bygning som PEX-tårnet, 16,85 m fra sentrum av tårnets byggdel (OpenStreetMap way 48851498, større bygningsflate way 1022645581; © OpenStreetMap-bidragsytere). Punktet er adresseanker, ikke oppmålt inngang eller tårnets eksakte takmidtpunkt. Tidligere punkt 59.927639, 10.816681 var fotografiets kameraposisjon, ikke tårnets adressepunkt; korrigert 152,95 m. Radius 75 m er beholdt, dekker tårnbygningen, ikke hele STK-området. Nærmeste annet punkt, Kloden teater – Pilotscenen, ligger 140,15 m unna, nominell radiusavstand 5,15 m."
   },
   "identity": {
     "currentName": "STK PEX-kabeltårnet",
@@ -32,11 +32,11 @@
       "sourceProvider": "official_address",
       "sourceName": "Kartverket/Geonorge – Kabelgata 51",
       "sourceUrl": "https://ws.geonorge.no/adresser/v1/sok?adressenavn=Kabelgata&nummer=51&kommunenummer=0301&treffPerSide=20",
-      "sourceObjectId": "geonorge-address-v1:0301:stk_pex_kabeltarnet:59.92763900,10.81668100",
+      "sourceObjectId": "geonorge-adresser-v1:0301:21424:51",
       "sourceQuality": "official_address",
-      "finding": "Offisielt adressepunkt.",
+      "finding": "Geonorge returnerte ett verifisert adressetreff, adresse-ID 6264993266, adressepunkt 59.92686537062678, 10.81895066878676. Punktet ligger inne i større byggpolygon, 16,85 m fra tårnbyggdelens centroid.",
       "canVerifyCoordinate": true,
-      "reason": "Canonical byggpunkt under address-first policy."
+      "reason": "Kanonisk adresseanker under address-first policy; ikke oppmålt tårnsentrum."
     },
     {
       "sourceProvider": "manual_research",
@@ -77,32 +77,81 @@
       "finding": "Dokumenterer stedets identitet og teknologiske funksjon.",
       "canVerifyCoordinate": false,
       "reason": "Identitets- og funksjonskryssjekk."
+    },
+    {
+      "sourceProvider": "manual_research",
+      "sourceName": "Wikimedia Commons – fotografiets kameraposisjon",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:2020-08_T%C3%A5rnet_fra_Kabelgata.jpg",
+      "sourceObjectId": "wikimedia-file:93314921:camera-location",
+      "sourceQuality": "documented_photo_camera_location",
+      "finding": "Den tidligere koordinaten 59.927639, 10.816681 er uttrykkelig fotografiets kameraposisjon, heading 94,80°, og ikke et adresse- eller byggpunkt.",
+      "canVerifyCoordinate": false,
+      "reason": "Avviser tidligere koordinatkilde; ikke ny kartplassering."
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceName": "OpenStreetMap – Ekstruder-tårnet, bygningsdel",
+      "sourceUrl": "https://www.openstreetmap.org/way/48851498",
+      "sourceObjectId": "osm-way:48851498",
+      "sourceQuality": "public_mapped_tower_geometry",
+      "finding": "Tårnbyggdelen er merket man_made=tower, building:part=yes og old_name=Ekstruder-tårnet. Polygoncentroid ligger 16,85 m fra det verifiserte adressepunktet. © OpenStreetMap-bidragsytere, ODbL.",
+      "canVerifyCoordinate": false,
+      "reason": "Geometrisk kryssjekk; ikke valgt kanonisk adresseanker."
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceName": "OpenStreetMap – større bygningsflate",
+      "sourceUrl": "https://www.openstreetmap.org/way/1022645581",
+      "sourceObjectId": "osm-way:1022645581",
+      "sourceQuality": "public_mapped_building_geometry",
+      "finding": "Bygningspolygon med ref:bygningsnr=300678661 inneholder både tårnbyggdelens centroid og den verifiserte Geonorge-adressen. © OpenStreetMap-bidragsytere, ODbL.",
+      "canVerifyCoordinate": false,
+      "reason": "Støtter at offisielt adressepunkt representerer samme bygg, uten påstand om oppmålt inngang."
     }
   ],
   "addressCandidates": [
     {
       "address": "Kabelgata 51, 0581 Oslo",
       "sourceProvider": "official_address",
-      "sourceObjectId": "geonorge-address-v1:0301:stk_pex_kabeltarnet:59.92763900,10.81668100",
-      "lat": 59.927639,
-      "lon": 10.816681,
+      "sourceObjectId": "geonorge-adresser-v1:0301:21424:51",
+      "lat": 59.92686537062678,
+      "lon": 10.81895066878676,
       "canApplyToPlace": true
     }
   ],
   "sourceObjectCandidates": [
     {
       "sourceProvider": "official_address",
-      "sourceObjectId": "geonorge-address-v1:0301:stk_pex_kabeltarnet:59.92763900,10.81668100",
+      "sourceObjectId": "geonorge-adresser-v1:0301:21424:51",
       "canApplyToPlace": true
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm-way:48851498",
+      "canApplyToPlace": false
+    },
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm-way:1022645581",
+      "canApplyToPlace": false
     }
   ],
-  "geometryCandidates": [],
+  "geometryCandidates": [
+    {
+      "sourceProvider": "osm",
+      "sourceObjectId": "osm-way:48851498",
+      "lat": 59.92701664460019,
+      "lon": 10.818968507731276,
+      "coordRole": "building_center",
+      "canApplyToPlace": false
+    }
+  ],
   "coordinateCandidates": [
     {
       "sourceProvider": "official_address",
-      "sourceObjectId": "geonorge-address-v1:0301:stk_pex_kabeltarnet:59.92763900,10.81668100",
-      "lat": 59.927639,
-      "lon": 10.816681,
+      "sourceObjectId": "geonorge-adresser-v1:0301:21424:51",
+      "lat": 59.92686537062678,
+      "lon": 10.81895066878676,
       "coordRole": "display_marker",
       "canApplyToPlace": true
     }
@@ -110,9 +159,10 @@
   "decision": {
     "canBecomeVerified": true,
     "blockedReason": "",
-    "nextAction": "Koordinaten er anvendt i canonical place-fil."
+    "nextAction": "Korriger det tidligere kamerapunktet til verifisert adresseanker i canonical place-fil og generert indeks; behold radius og identitet."
   },
   "notes": [
-    "Kartverket/Geonorge-adressepunktet for Kabelgata 51 brukes som byggpunkt for PEX-tårnet. Tårnet Kulturarena, Oxer og Oslo kommune dokumenterer adressen og kabelproduksjonen. Radius 75 meter dekker tårnbygningen, ikke hele STK-området."
+    "Kartverket/Geonorge verifisert adressepunkt for Kabelgata 51 (adresse-ID 6264993266) ligger i samme bygning som PEX-tårnet, 16,85 m fra sentrum av tårnets byggdel (OpenStreetMap way 48851498, større bygningsflate way 1022645581; © OpenStreetMap-bidragsytere). Punktet er adresseanker, ikke oppmålt inngang eller tårnets eksakte takmidtpunkt. Tidligere punkt 59.927639, 10.816681 var fotografiets kameraposisjon, ikke tårnets adressepunkt; korrigert 152,95 m. Radius 75 m er beholdt, dekker tårnbygningen, ikke hele STK-området. Nærmeste annet punkt, Kloden teater – Pilotscenen, ligger 140,15 m unna, nominell radiusavstand 5,15 m.",
+    "Den gamle kilden er bevart som avvist fotografisk kameraposisjon; ny offisiell kilde-ID følger adressefinnerens faktiske kommunekode, adressekode og husnummer. OSM brukes kun som geometri- og identitetskryssjekk; den ikke-valgte tårncentroiden ville skapt nominell radiusoverlapp med Kloden teater."
   ]
 }

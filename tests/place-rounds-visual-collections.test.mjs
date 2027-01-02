@@ -357,3 +357,34 @@ test("collection credits do not invent author or unsafe links and metadata-free 
   assert.equal(bare.parentElement,list);
   assert.equal(bare.querySelector(".pc-structure-credit"),null);
 });
+
+test("compact uncaptioned People corner does not expose a portrait that requires nearby credit", async () => {
+  const place={id:"credit_place",category:"musikk"};
+  const credited={id:"a",name:"A",placeId:place.id,image:"a.jpg",imageMeta:{adjacentCredit:true,credit:"Photo: Test / Wikimedia"}};
+  const ordinary={id:"b",name:"B",placeId:place.id,image:"b.jpg"};
+  const w=make(place,{PEOPLE:[credited,ordinary]});
+  await w.HGPlaceCardCollections.apply(place);
+  const icon=w.document.getElementById("pcPeopleIcon");
+  assert.equal(icon.querySelector("img")?.getAttribute("src"),"b.jpg");
+  w.PEOPLE=[credited];
+  await w.HGPlaceCardCollections.apply(place);
+  assert.equal(icon.querySelector("img"),null);
+  assert.equal(icon.dataset.collectionItemCount,"1");
+  assert.equal(icon.hidden,false);
+});
+
+
+test("compact uncaptioned People corner also excludes a portrait requiring preservation of the whole image", async () => {
+  const place={id:"unclipped_place",category:"musikk"};
+  const protectedPortrait={id:"a",name:"A",placeId:place.id,image:"a.jpg",imageMeta:{preserveFullImage:true}};
+  const ordinary={id:"b",name:"B",placeId:place.id,image:"b.jpg"};
+  const w=make(place,{PEOPLE:[protectedPortrait,ordinary]});
+  await w.HGPlaceCardCollections.apply(place);
+  const icon=w.document.getElementById("pcPeopleIcon");
+  assert.equal(icon.querySelector("img")?.getAttribute("src"),"b.jpg");
+  w.PEOPLE=[protectedPortrait];
+  await w.HGPlaceCardCollections.apply(place);
+  assert.equal(icon.querySelector("img"),null);
+  assert.equal(icon.dataset.collectionItemCount,"1");
+  assert.equal(icon.hidden,false);
+});

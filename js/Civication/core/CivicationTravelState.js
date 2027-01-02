@@ -1,9 +1,10 @@
 // ============================================================
 // CivicationTravelState – Civication-owned travel state v1
 // ------------------------------------------------------------
-// Owns only hg_civi_travel_v1. It records requested destinations
-// from Civication UI events without mutating History Go progression,
-// calendar/time, home, jobs, mail, active position, maps or UI.
+// Owns hg_civi_travel_v1. Request-only events never change time.
+// Explicitly confirmed, same-phase walks from a verified public arrival
+// use the existing calendar. They never grant History Go progression or
+// change home, jobs, mail, active position or the day-phase owner.
 // ============================================================
 
 (function () {
@@ -11,6 +12,12 @@
 
   const root = typeof window !== "undefined" ? window : globalThis;
   const SOURCE = "CivicationTravelState";
+  // Same walking policy as the previously tested Civication map pilot.
+  // This is an estimate, not a calculated road route.
+  const WALK_METERS_PER_MINUTE = 75;
+  const WALK_DETOUR_FACTOR = 1.25;
+  let confirmingWalk = false;
+  const privateHomeQuotes = new WeakMap();
 
   const DEFAULT_STATE = Object.freeze({
     version: 1,
@@ -267,9 +274,13 @@
     if (!destination || typeof destination !== "object") return state;
 
     const safeOptions = options && typeof options === "object" && !Array.isArray(options) ? options : {};
+    return commitArrival(state, destination, safeOptions.tripId) || state;
+  }
+
+  function commitArrival(state, destination, requestedTripId) {
     const completedAt = nowIso();
     const tripId = String(
-      safeOptions.tripId ||
+      requestedTripId ||
       destination.tripId ||
       `travel-${destination.placeId || "destination"}-${completedAt}`
     );
@@ -303,7 +314,7 @@
       updatedAt: completedAt
     });
 
-    writeStoredState(next);
+    if (writeStoredState(next) === false) return null;
     dispatch("civi:travelCompleted", {
       tripId,
       currentLocation,
@@ -326,7 +337,222 @@
     return next;
   }
 
+  function mapCoordinates(value) {
+    const { lat, lon } = value || {};
+    return Number.isFinite(lat) && Number.isFinite(lon) &&
+      lat >= 59.75 && lat <= 60.10 && lon >= 10.45 && lon <= 11.00 ? { lat, lon } : null;
+  }
+
+  function canonicalCoordinates(place) {
+    const status = String(place?.raw?.coordStatus || place?.coordStatus || "");
+    return /^verified(?:_|$)/.test(status) ? mapCoordinates(place) : null;
+  }
+
+  function catalogPlace(id) {
+    const layerPlace = root.CivicationHistoryGoPlaceLayer?.getCatalogPlace?.(id);
+    if (layerPlace) return layerPlace;
+    const globalPlace = Array.isArray(root.PLACES) && root.PLACES.find(p => String(p?.id) === id);
+    if (globalPlace) return globalPlace;
+    for (const renderer of [root.CivicationThreeMap, root.CivicationCanvasMap]) {
+      const targets = renderer?.getHitTargets?.();
+      const hit = Array.isArray(targets) ? targets.find(p => String(p?.id) === id) : null;
+      if (hit?.place) return hit.place;
+    }
+    return null;
+  }
+
+  function estimateWalk(from, to) {
+    const rad = Math.PI / 180;
+    const a = Math.sin((to.lat - from.lat) * rad / 2) ** 2 +
+      Math.cos(from.lat * rad) * Math.cos(to.lat * rad) *
+      Math.sin((to.lon - from.lon) * rad / 2) ** 2;
+    const directMeters = 6371000 * 2 * Math.asin(Math.sqrt(Math.min(1, a)));
+    const distanceMeters = Math.round(directMeters * WALK_DETOUR_FACTOR);
+    return { distanceMeters, durationMinutes: Math.max(1, Math.ceil(distanceMeters / WALK_METERS_PER_MINUTE)) };
+  }
+
+  // The existing road router stores verified, mode-specific planned
+  // routes. Use one only when both public place coordinates match its
+  // exact endpoints and its evidence is still valid. Never copy addresses.
+  function matchingWalkRoute(from, to) {
+    let routes = [];
+    try { const existing = root.CivicationPersonalRoutes?.listRoutes?.(); if (Array.isArray(existing)) routes = existing; }
+    catch (_) {}
+    const pointsMatch = (point, coordinates) => point?.latitude === coordinates.lat && point?.longitude === coordinates.lon;
+    const route = routes.find(r => r?.travelMode === "walking" && r.routingStatus === "verified_route" &&
+      Array.isArray(r.waypoints) && r.waypoints.length === 2 &&
+      pointsMatch(r.waypoints[0], from) && pointsMatch(r.waypoints[1], to) &&
+      /^https:\/\/api\.openrouteservice\.org\/v2\/directions\/foot-walking\/geojson$/.test(r.routeEvidence?.sourceUrl || "") &&
+      Date.parse(r.routeEvidence?.checkedAt || "") <= Date.now() && Date.parse(r.routeEvidence?.validUntil || "") > Date.now() &&
+      /^ors-geometry-v1-[a-f0-9]{8}$/.test(r.geometryRevision || "") &&
+      r.roadGeometry?.type === "LineString" && Array.isArray(r.roadGeometry.coordinates) &&
+      r.roadGeometry.coordinates.length >= 2 &&
+      r.roadGeometry.coordinates.every(pair => Array.isArray(pair) && pair.length === 2 &&
+        Number.isFinite(pair[0]) && Math.abs(pair[0]) <= 180 && Number.isFinite(pair[1]) && Math.abs(pair[1]) <= 90) &&
+      Number.isFinite(r.distanceMeters) && r.distanceMeters > 0 &&
+      Number.isFinite(r.durationMinutes) && r.durationMinutes > 0);
+    return route ? { distanceMeters: Math.round(route.distanceMeters),
+      durationMinutes: Math.max(1, Math.ceil(route.durationMinutes)),
+      estimateMethod: "verified_walking_route_v1", revision: route.geometryRevision } : null;
+  }
+
+  function walkingEstimate(from, to) {
+    return matchingWalkRoute(from, to) || { ...estimateWalk(from, to),
+      estimateMethod: "walking_detour_estimate_v1", revision: "walk-75m-1.25" };
+  }
+
+  function wouldConflictWithAppointment(quote, target, clock) {
+    // Existing day plan marks a required current map action. Do not let an
+    // unrelated walk silently displace it. Ordinary optional activities stay free.
+    const plan = root.CivicationSpatialDayBridge?.getDayPlan?.();
+    const nowAction = Array.isArray(plan) ? plan.find(row => row.state === "now") : null;
+    const required = nowAction?.map_context;
+    if (nowAction?.phase === clock.phase && required?.relevance === "required" && required.place_id &&
+        String(required.place_id) !== quote.placeId) return true;
+
+    // Preserve exact authored deadlines when present in the existing
+    // runtime mail (including saves from earlier production candidates).
+    const runtime = root.CivicationDailyMailBuilder?.inspect?.()?.runtime;
+    if (runtime?.calendar_day != null && runtime.calendar_day !== clock.dayIndex) return false;
+    for (const row of Array.isArray(runtime?.items) ? runtime.items : []) {
+      const event = row?.event || row;
+      const status = String(row?.status || event?.status || "queued").toLowerCase();
+      if (!["queued", "pending", "delivered", "open"].includes(status)) continue;
+      const appointment = event?.spatial_appointment;
+      const deadline = appointment?.deadline_minute;
+      const placeId = String(appointment?.place_id || "");
+      if (appointment?.day_index !== clock.dayIndex || !placeId || !Number.isInteger(deadline) ||
+          deadline < clock.currentMinutes || deadline >= 1440) continue;
+      if (quote.placeId === placeId) {
+        if (quote.arrivalMinute > deadline) return true;
+      } else {
+        const next = canonicalCoordinates(catalogPlace(placeId));
+        // When another appointment is soon, unknown route data cannot certify
+        // that the player makes it. Never silently invent an arrival.
+        if (!next) {
+          if (deadline <= quote.phaseEndMinute) return true;
+        } else if (quote.arrivalMinute + walkingEstimate(target, next).durationMinutes > deadline) return true;
+      }
+    }
+    return false;
+  }
+
+  // Start the game at a home the player actually selected, only on day one.
+  // The private route planner's coordinates are never copied into a public place,
+  // quote payload or stored travel receipt. The explicit UI action is the assertion
+  // of a simulated departure, not an observation of real-world GPS.
+  function initialPrivateHome(clock, state) {
+    if (clock.dayIndex !== 1 || clock.phase !== "morning" || state.currentLocation ||
+        state.travelLog.length || state.activeTrip) return null;
+    let home, privateHome;
+    try {
+      home = root.CivicationHome?.getState?.();
+      privateHome = root.CivicationPersonalRoutes?.getGameHome?.();
+    } catch (_) { return null; }
+    const district = home?.currentDistrictId || home?.home?.district;
+    if (!district || home?.home?.status !== "settled" ||
+        !["stable", "strained", "at_risk"].includes(home?.housingStatus)) return null;
+    if (!privateHome && root.CivicationPersonalRoutes?.getGameHomeStatus?.() === "reconfirm") return { needsReconfirm: true };
+    if (privateHome?.kind !== "home" ||
+        privateHome?.geocoded !== true || privateHome?.source !== "player_entered") return null;
+    const coordinates = mapCoordinates({lat: privateHome.latitude, lon: privateHome.longitude});
+    return coordinates ? { coordinates, district: String(district), binding: privateHome.gameHomeBinding } : null;
+  }
+
+  function previewMapWalk(placeId) {
+    const id = String(placeId || "").trim();
+    const calendar = root.CivicationCalendar;
+    const clock = calendar?.getClock?.();
+    const phaseEndMinute = calendar?.getCurrentPhaseEndMinute?.();
+    const state = getState();
+    const from = state.currentLocation;
+    if (!id || !clock || !Number.isInteger(clock.dayIndex) || clock.dayIndex < 1 ||
+        !Number.isInteger(clock.currentMinutes) || clock.currentMinutes < 0 || clock.currentMinutes >= 1440 || typeof clock.phase !== "string")
+      return { ok: false, reason: "clock_unavailable" };
+    if (confirmingWalk || state.activeTrip) return { ok: false, reason: "active_trip" };
+    const initialHome = initialPrivateHome(clock, state);
+    if (initialHome?.needsReconfirm) return { ok: false, reason: "home_reconfirm_required" };
+    // Outside explicit first-day departure, require a same-day public arrival.
+    if (!initialHome && (!from || from.status !== "arrived" || from.origin !== "history_go_place" ||
+        from.dayIndex !== clock.dayIndex || !from.placeId || !Number.isFinite(Date.parse(from.arrivedAt || "")) ||
+        !Number.isInteger(from.calendarMinute) || from.calendarMinute < 0 || from.calendarMinute > clock.currentMinutes))
+      return { ok: false, reason: "origin_unverified" };
+    if (!initialHome && from.placeId === id) return { ok: false, reason: "already_here" };
+    const origin = initialHome ? initialHome.coordinates :
+      mapCoordinates(from.mapCoordinates) || canonicalCoordinates(catalogPlace(String(from.placeId)));
+    const target = canonicalCoordinates(catalogPlace(id));
+    if (!origin || !target) return { ok: false, reason: "coordinates_unverified" };
+    const estimate = walkingEstimate(origin, target);
+    const quote = {
+      ...estimate, placeId: id, fromId: initialHome ? "private-home" : String(from.placeId),
+      fromName: initialHome ? "Hjem" : from.placeName,
+      initialHome: !!initialHome,
+      dayIndex: clock.dayIndex, phase: clock.phase, phaseEndMinute,
+      departureMinute: clock.currentMinutes,
+      arrivalMinute: clock.currentMinutes + estimate.durationMinutes,
+      routeKey: initialHome ? "private-home:" + estimate.revision :
+        [origin.lat, origin.lon, target.lat, target.lon, estimate.revision].join(","),
+      estimateMethod: estimate.estimateMethod
+    };
+    if (clock.isLoggedIn === true) return { ...quote, ok: false, reason: "work_shift" };
+    if (!calendar?.advanceByMinutes || !calendar?.setClock || !Number.isFinite(phaseEndMinute) ||
+        quote.arrivalMinute >= phaseEndMinute || quote.arrivalMinute >= 1440)
+      return { ...quote, ok: false, reason: "phase_boundary" };
+    try {
+      if (wouldConflictWithAppointment(quote, target, clock)) return { ...quote, ok: false, reason: "appointment_conflict" };
+    } catch (_) { return { ...quote, ok: false, reason: "appointment_unavailable" }; }
+    const approved = { ...quote, ok: true, reason: null };
+    if (initialHome) privateHomeQuotes.set(approved, initialHome);
+    return approved;
+  }
+
+  function confirmMapWalk(placeId, displayedQuote) {
+    const quote = previewMapWalk(placeId);
+    if (!quote.ok || !("placeId" in quote)) return quote;
+    const same = displayedQuote && ["placeId", "fromId", "dayIndex", "phase", "phaseEndMinute", "departureMinute",
+      "arrivalMinute", "routeKey", "distanceMeters", "durationMinutes", "initialHome"].every(k => quote[k] === displayedQuote[k]) &&
+      (!quote.initialHome || (privateHomeQuotes.has(displayedQuote) &&
+        JSON.stringify(privateHomeQuotes.get(displayedQuote)) === JSON.stringify(privateHomeQuotes.get(quote))));
+    if (!same) return { ...quote, ok: false, reason: "stale_quote" };
+
+    const calendar = root.CivicationCalendar;
+    const before = calendar.getClock();
+    const state = getState();
+    const place = catalogPlace(quote.placeId);
+    confirmingWalk = true;
+    try {
+      const arrival = calendar.advanceByMinutes(quote.durationMinutes);
+      if (arrival.dayIndex !== quote.dayIndex || arrival.currentMinutes !== quote.arrivalMinute ||
+          arrival.phase !== quote.phase) throw new Error("Travel crossed the existing clock window");
+      const { destination } = normalizeTravelRequest({ placeId: quote.placeId, place, source: "CivicationHistoryGoPlaceLayer" });
+      const sourceState = quote.initialHome ? { ...state, currentLocation: {
+        placeId: "private-home", placeName: "Hjem", origin: "private_simulated_home",
+        dayIndex: quote.dayIndex, calendarMinute: quote.departureMinute,
+        status: "departed", simulated: true
+      }} : state;
+      const next = commitArrival(sourceState, {...destination, calendarMinute: quote.arrivalMinute,
+        departureMinute: quote.departureMinute, durationMinutes: quote.durationMinutes,
+        distanceMeters: quote.distanceMeters, estimateMethod: quote.estimateMethod,
+        mapCoordinates: canonicalCoordinates(place)}, `walk-${quote.dayIndex}-${quote.departureMinute}-${quote.fromId}-${quote.placeId}`);
+      if (!next) throw new Error("Unable to persist walk arrival");
+      return { ...quote, location: next.currentLocation };
+    } catch (_) {
+      // Calendar writes and route commits belong to existing storage owners.
+      // Do not leave a paid journey without its arrival if storage rejects it.
+      try {
+        const restored = calendar.setClock(before);
+        if (restored.dayIndex !== before.dayIndex || restored.currentMinutes !== before.currentMinutes ||
+            restored.phase !== before.phase) return { ...quote, ok: false, reason: "rollback_failed" };
+      } catch (_) { return { ...quote, ok: false, reason: "rollback_failed" }; }
+      return { ...quote, ok: false, reason: "storage_failed" };
+    } finally { confirmingWalk = false; }
+  }
+
   function handleTravelRequest(eventOrDetail) {
+    // A queued map action must not cancel an already-started trip, including
+    // a home return restored from an existing private gameplay save.
+    const current = getState();
+    if (confirmingWalk || current.activeTrip) return current;
     const normalized = normalizeTravelRequest(eventOrDetail);
     const updatedAt = nowIso();
     const patch = {
@@ -373,7 +599,9 @@
     getCurrentDestination,
     getCurrentLocation,
     appendTravelLog,
-    completeCurrentTravel
+    completeCurrentTravel,
+    previewMapWalk,
+    confirmMapWalk
   };
 
   root.CivicationTravelState = api;

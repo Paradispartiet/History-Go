@@ -1,0 +1,25 @@
+name: Oslo Hagerup and Nationalbiblioteket Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/litteratur/oslo/places_litteratur/inger_hagerups_plass.json'
+      - 'data/places/litteratur/oslo/places_litteratur/nasjonalbiblioteket.json'
+      - 'data/runtime/place-open/inger_hagerups_plass.json'
+      - 'data/runtime/place-open/nasjonalbiblioteket.json'
+      - 'tests/oslo-hagerup-nb-fagverk.test.mjs'
+      - '.github/workflows/oslo-hagerup-nb-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/oslo-hagerup-nb-fagverk.test.mjs

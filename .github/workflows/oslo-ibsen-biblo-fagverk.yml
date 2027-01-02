@@ -1,0 +1,29 @@
+name: Oslo Ibsen Museum and Biblo Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/litteratur/oslo/places_litteratur/ibsen_museum_teater.json'
+      - 'data/places/litteratur/oslo/places_litteratur/biblo_toyen.json'
+      - 'data/runtime/place-open/ibsen_museum_teater.json'
+      - 'data/runtime/place-open/biblo_toyen.json'
+      - 'bilder/places/litteratur/arbins-gate-1-2016-original.jpg'
+      - 'bilder/places/litteratur/ibsen-arbeidsvaerelse-1898-commons-original.jpg'
+      - 'bilder/places/litteratur/toyen-torg-2015-context-original.jpg'
+      - 'bilder/steder/biblo_toyen/biblo-concept-v1.webp'
+      - 'tests/oslo-ibsen-biblo-fagverk.test.mjs'
+      - '.github/workflows/oslo-ibsen-biblo-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-ibsen-biblo-fagverk.test.mjs

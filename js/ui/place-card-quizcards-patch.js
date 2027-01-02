@@ -226,6 +226,12 @@
     const quizProfile = isRecord(place.quiz_profile) ? place.quiz_profile : null;
     pushId(ids, quizProfile == null ? void 0 : quizProfile.targetId);
     pushId(ids, quizProfile == null ? void 0 : quizProfile.personId);
+    const normalized = new Set(ids.map(normalizeKey).filter(Boolean));
+    if (normalized.has("bjorvika") || normalized.has("deichman_bjorvika") || normalized.has("deichmanske_bjorvika")) ids.push("deichman_bjorvika");
+    return [...new Set(ids.filter(Boolean))];
+  }
+  function collectLinkedPeopleIds(place, linkedPeople) {
+    const ids = [];
     if (Array.isArray(place.people)) {
       for (const person of place.people) {
         if (isRecord(person)) {
@@ -239,9 +245,10 @@
         }
       }
     }
-    const normalized = new Set(ids.map(normalizeKey).filter(Boolean));
-    if (normalized.has("bjorvika") || normalized.has("deichman_bjorvika") || normalized.has("deichmanske_bjorvika")) {
-      ids.push("deichman_bjorvika");
+    if (Array.isArray(linkedPeople)) {
+      for (const person of linkedPeople) {
+        if (isRecord(person)) pushId(ids, person.id);
+      }
     }
     return [...new Set(ids.filter(Boolean))];
   }
@@ -325,18 +332,20 @@
       ).catch(() => []);
       return collectionsPromise;
     };
-    const resolveQuizCard = async (place) => {
-      var _a;
-      const targetIds = new Set(collectTargetIds(place));
-      if (!targetIds.size) return null;
+    const resolveQuizCard = async (place, linkedPeople) => {
+      var _a, _b;
+      const directIds = new Set(collectTargetIds(place));
+      const originalImage = (_a = document2.getElementById("pcQuizCardImage")) == null ? void 0 : _a.getAttribute("src");
+      const personIds = new Set(collectLinkedPeopleIds(place, originalImage ? void 0 : linkedPeople));
+      if (!directIds.size && !personIds.size) return null;
       const collections = await loadCollections();
-      for (const collection of collections) {
-        const cards = Array.isArray(collection.cards) ? collection.cards : [];
-        for (const card of cards) {
-          const rawTarget = String((_a = card == null ? void 0 : card.targetId) != null ? _a : "").trim();
-          const normalizedTarget = normalizeKey(rawTarget);
-          if (rawTarget && (targetIds.has(rawTarget) || targetIds.has(normalizedTarget))) {
-            return card;
+      for (const targetIds of [directIds, personIds]) {
+        for (const collection of collections) {
+          const cards = Array.isArray(collection.cards) ? collection.cards : [];
+          for (const card of cards) {
+            const rawTarget = String((_b = card == null ? void 0 : card.targetId) != null ? _b : "").trim();
+            const normalizedTarget = normalizeKey(rawTarget);
+            if (rawTarget && (targetIds.has(rawTarget) || targetIds.has(normalizedTarget))) return card;
           }
         }
       }
@@ -374,9 +383,9 @@
       var _a, _b;
       (_b = (_a = runtime.HGQuizLoadAccelerator) == null ? void 0 : _a.prewarm) == null ? void 0 : _b.call(_a);
     };
-    const applyForPlace = async (place) => {
+    const applyForPlace = async (place, linkedPeople) => {
       var _a, _b;
-      const cardData = await resolveQuizCard(place);
+      const cardData = await resolveQuizCard(place, linkedPeople);
       const showingId = String(((_b = (_a = document2.getElementById("placeCard")) == null ? void 0 : _a.dataset) == null ? void 0 : _b.currentPlaceId) || "").trim();
       if (showingId && showingId !== String((place == null ? void 0 : place.id) || "").trim()) return false;
       return cardData ? applyQuizCard(cardData) : false;
@@ -545,7 +554,7 @@
     const originalOpenPlaceCard = runtime.openPlaceCard;
     if (typeof originalOpenPlaceCard !== "function") return;
     runtime.openPlaceCard = async function patchedOpenPlaceCard(place, ...args) {
-      var _a, _b, _c, _d;
+      var _a, _b, _c, _d, _e, _f, _g;
       const result = await originalOpenPlaceCard.call(this, place, ...args);
       const cardNode = document.getElementById("placeCard");
       const activeId = String(((_a = cardNode == null ? void 0 : cardNode.dataset) == null ? void 0 : _a.currentPlaceId) || "").trim();
@@ -555,7 +564,9 @@
       quizCards.prewarm();
       visitButton.patch(activePlace);
       try {
-        await quizCards.applyForPlace(activePlace);
+        const payload = (_f = (_e = runtime.HGPlaceOpen) == null ? void 0 : _e.get) == null ? void 0 : _f.call(_e, resolvedId);
+        const linkedPeople = String(((_g = payload == null ? void 0 : payload.place) == null ? void 0 : _g.id) || "").trim() === resolvedId ? payload == null ? void 0 : payload.people : void 0;
+        await quizCards.applyForPlace(activePlace, linkedPeople);
       } catch (error) {
         console.warn(
           "[place-card-quizcards-patch] kunne ikke aktivere quizkort",

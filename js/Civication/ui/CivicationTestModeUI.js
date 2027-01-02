@@ -643,8 +643,9 @@
 
   function mount() {
     if (!hasDom()) return;
+    // Keep the permanent Test button; defer the role catalog to the existing
+    // explicit openPanel/listRoles/loadRoles paths. Normal play needs none of it.
     ensureButton();
-    loadRolesAsync();
   }
 
   function unmount() {

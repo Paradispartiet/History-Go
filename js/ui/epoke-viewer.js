@@ -554,7 +554,11 @@
     const stories = (Array.isArray(connections?.stories) ? connections.stories : [])
       .filter((story) => !materializedStoryIds.has(txt(story?.id)));
     const group = (label, items) => items.length ? `<div class="hg-epoke-connection-group"><strong>${esc(label)}</strong><div class="hg-epoke-connection-list">${items.join("")}</div></div>` : "";
-    const peopleHtml = group("Mennesker", people.map((person) => `<button type="button" class="hg-epoke-connection" data-epoke-person-id="${esc(txt(person?.id))}">${txt(person?.image || person?.cardImage) ? `<img src="${esc(person.image || person.cardImage)}" alt="">` : ""}<span>${esc(person?.name || person?.id)}</span></button>`));
+    const peopleHtml = group("Mennesker", people.map((person) => {
+      const image = person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true
+        ? "" : txt(person?.image || person?.cardImage);
+      return `<button type="button" class="hg-epoke-connection" data-epoke-person-id="${esc(txt(person?.id))}">${image ? `<img src="${esc(image)}" alt="">` : ""}<span>${esc(person?.name || person?.id)}</span></button>`;
+    }));
     const worksHtml = group("Verk og objekter", works.slice(0, 5).map((work) => `<button type="button" class="hg-epoke-connection" data-epoke-place-id="${esc(placeId)}">${esc(work?.title || work?.id)}</button>`));
     const storiesHtml = group("Fortellinger", stories.slice(0, 5).map((story) => `<button type="button" class="hg-epoke-connection" data-epoke-place-id="${esc(placeId)}">${esc(story?.title || story?.id)}${Number.isFinite(story?.year) ? ` · ${esc(story.year)}` : ""}</button>`));
     return peopleHtml || worksHtml || storiesHtml ? `<div class="hg-epoke-connections">${peopleHtml}${worksHtml}${storiesHtml}</div>` : "";

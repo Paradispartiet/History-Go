@@ -130,7 +130,12 @@
     if (!entry) { clear(); failedKey = ""; return; }
     const key = place.id + "\n" + entry.src;
     if (failedKey === key) { clear(); return; }
-    if (activeKey === key && image && image.parentElement === place.row) return;
+    if (activeKey === key && image && image.parentElement === place.row) {
+      // A load can finish while the sheet is transiently hidden or rebuilding.
+      // When the same current row owns the decoded image again, reveal it.
+      if (image.hidden && image.complete && image.naturalWidth > 0) image.hidden = false;
+      return;
+    }
     clear();
     failedKey = "";
     activeKey = key;

@@ -164,6 +164,14 @@ function advancePhase() {
     cal.DAY_PHASES = DAY_PHASES;
     cal.getPhase = getPhase;
     cal.getPhaseLabel = getPhaseLabel;
+    // Read the existing phase anchors without changing the phase owner.
+    // Dagslutt is not an ordinary travel window.
+    cal.getCurrentPhaseEndMinute = function () {
+      const current = getSafeClock();
+      const index = DAY_PHASES.indexOf(current.phase);
+      return index >= 0 && index < DAY_PHASES.length - 1
+        ? getPhaseMinutes(DAY_PHASES[index + 1], current) : null;
+    };
     cal.setPhase = setPhase;
     cal.advancePhase = advancePhase;
     cal.markDailyFlag = markDailyFlag;

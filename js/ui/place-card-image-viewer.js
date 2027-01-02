@@ -4,7 +4,7 @@
   "use strict";
   const card = document.getElementById("placeCard");
   if (!card) return;
-  const popup = ".placecard-round-popup";
+  const popup = ".placecard-round-popup, .hg-popup.person-popup-v2";
   const controls = new Map();
   const viewer = document.createElement("dialog");
   viewer.id = "pcImageViewer";
@@ -63,6 +63,9 @@
   };
 
   function describe(image) {
+    if (image.matches?.("[data-person-hero-image][data-photo-source]")) {
+      return [image.dataset.caption || image.alt, image.dataset.credit].filter(Boolean).join(" · ");
+    }
     const figure = image.closest("figure")?.querySelector("figcaption");
     const aerial = image.closest(".pc-aerial-photo");
     const owner = image.closest(".pc-editorial-round-slot, .pc-structure-member, .pc-object-member, .pc-person, .pc-round-gallery-item, .pc-heading-hero");
@@ -72,7 +75,11 @@
     const asset = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
     let exactAsset = false;
     if (asset && place?.id === card.dataset.currentPlaceId && place[asset]) {
-      try { exactAsset = new URL(place[asset], document.baseURI).href === (image.currentSrc || image.src); }
+      try {
+        const shown = image.currentSrc || image.src;
+        const variant = window.HG_I18N?.localizeMediaAsset?.(place, asset);
+        exactAsset = [place[asset], variant].filter(Boolean).some(path => new URL(path, document.baseURI).href === shown);
+      }
       catch { /* Leave unrelated and stale images unchanged. */ }
     }
     const canonicalCredit = exactAsset ? place[asset + "Meta"]?.credit : "";
@@ -105,6 +112,22 @@
   }
 
   function originalCredit(image) {
+    // For opted-in documentary person photos, the profile already exposes
+    // these exact reviewed source fields. Do not generate external links from
+    // the filename or admit another provider through the viewer.
+    if (image.matches?.("[data-person-hero-image][data-photo-source]")) {
+      try {
+        const source = new URL(image.dataset.photoSource), license = new URL(image.dataset.photoLicenseUrl);
+        if (source.origin === "https://commons.wikimedia.org" && !source.username && !source.password &&
+            !source.search && !source.hash && /^\/wiki\/File:[^/]+\.(?:jpe?g|png|tiff?|webp)$/i.test(decodeURIComponent(source.pathname)) &&
+            !license.username && !license.password && !license.search && !license.hash &&
+            ((license.origin === "https://creativecommons.org" && /^\/(?:licenses\/(?:by|by-sa)\/[0-9.]+(?:\/[a-z]+)?|publicdomain\/(?:zero|mark)\/1\.0)\//.test(license.pathname)) ||
+              (license.origin === "https://commons.wikimedia.org" && license.pathname === "/wiki/Commons:Public_domain"))) {
+          return {source:source.href,license:image.dataset.photoLicense,licenseUrl:license.href};
+        }
+      } catch { /* Only the verified exact source/license pair is linked. */ }
+      return null;
+    }
     const field = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
     const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
     if (!field || !place || place.id !== card.dataset.currentPlaceId || !place[field]) return null;
@@ -166,7 +189,7 @@
     const description = describe(image);
     const credit = originalCredit(image);
     const label = " · Originalfoto";
-    const terms = credit?.license ? " · " + credit.license + " · " + credit.transformation : "";
+    const terms = credit?.license ? " · " + credit.license + (credit.transformation ? " · " + credit.transformation : "") : "";
     if (caption.textContent === description + (credit ? label : "") + terms &&
         (caption.querySelector("a")?.getAttribute("href") || "") === (credit?.source || "")) return;
     caption.textContent = description;
@@ -182,7 +205,7 @@
     addLink(credit.source, "Originalfoto");
     if (credit.license) {
       addLink(credit.licenseUrl, credit.license);
-      caption.append(" · " + credit.transformation);
+      if (credit.transformation) caption.append(" · " + credit.transformation);
     }
   }
 
@@ -220,7 +243,7 @@
 
   function currentRoots() {
     return card.matches(".is-unified-place.is-place-sheet-direct") && card.getAttribute("aria-hidden") !== "true"
-      ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(popup)] : [];
+      ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(".placecard-round-popup, .hg-popup.person-popup-v2 .hg-person-credited-portrait")] : [];
   }
 
   function sync() {
@@ -250,9 +273,14 @@
       // Badge and map artwork are identity marks, not expandable photographs.
       if (image.closest("#pcBadgesIcon, .pc-badge-round-img, .pc-underbadge-thumb")) continue;
       if (image.closest(".pc-map-logo")) continue;
-      // Compact People controls are navigational thumbnails, not photographs
-      // in the reading surface. The actual person popup keeps photo viewing.
-      if (image.closest('#pcPeopleIcon, [data-pc-editorial-round="pcPeopleIcon"], .pc-people-context-cover, .pc-people-context-portrait')) continue;
+      // Brand logos in the collection preview are identity/navigation marks.
+      // Keep their pointer target on the canonical Brands action, including
+      // the compact legacy gallery and linked brand rows in the popup.
+      // Documentary Object artwork still expands.
+      if (image.closest('#pcBrandsIcon, [data-pc-editorial-round="pcBrandsIcon"], [data-pc-round-gallery-brand="1"], button[data-brand]')) continue;
+      // Compact People controls and linked member portraits are navigational
+      // thumbnails. Keep the actual person popup photograph expandable.
+      if (image.closest('#pcPeopleIcon, [data-pc-editorial-round="pcPeopleIcon"], .pc-people-context-cover, .pc-people-context-portrait, button[data-person]')) continue;
       // The QuizCard back already has its own expansion and reading controls.
       if (!image.naturalWidth || image.closest("[hidden], .pc-side-stack, .pc-card-face-back, .is-flipped .pc-card-face-front, [data-pc-editorial-source]")) continue;
       const box = image.getBoundingClientRect();

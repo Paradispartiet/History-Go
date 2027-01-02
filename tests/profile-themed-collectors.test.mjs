@@ -459,7 +459,7 @@ test('twelve V9 collections have canonical memberships and preserve shared visit
 
 
 test('twelve V10 collections have canonical memberships and shared visit progression',()=>{
-  const expected={"grunnlovshistorie":10,"historiske_tingsteder":4,"bankhistorie":5,"arbeiderhistorie":7,"verft":8,"geologi":8,"utsiktspunkter":5,"verneomrader":5,"botaniske_hager":3,"rockklubber":6,"kringkasting":4,"funksjonalisme":3};
+  const expected={"grunnlovshistorie":10,"historiske_tingsteder":4,"bankhistorie":5,"arbeiderhistorie":7,"verft":8,"geologi":8,"utsiktspunkter":11,"verneomrader":5,"botaniske_hager":3,"rockklubber":6,"kringkasting":4,"funksjonalisme":3};
   for(const [id,count] of Object.entries(expected)){
     const members=rows(id).map(r=>r.place.id);
     assert.equal(members.length,count);

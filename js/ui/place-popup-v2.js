@@ -580,7 +580,8 @@
         <h3>Personer</h3>
         <div class="hg-place-people-grid">
           ${people.map(person => {
-            const image = firstText(person?.imageCard, person?.cardImage, person?.image);
+            const image = person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true
+              ? "" : firstText(person?.imageCard, person?.cardImage, person?.image);
             const personView = global.HG_I18N?.localizePerson?.(person) || person;
             const summary = compactText(firstText(personView?.desc, personView?.wiki, personView?.description));
             const meta = personMeta(person);

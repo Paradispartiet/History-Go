@@ -1,3 +1,4 @@
+import { assertFaunaSourceRuntimeParity } from "./lib/fauna-source-runtime-contract.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import crypto from "node:crypto";
@@ -18,8 +19,7 @@ const runtimeManifest=json("data/runtime/nature-all.json");
 const runtime=runtimeManifest.groups.fauna.flatMap(json);
 const flatten=xs=>xs.flatMap(x=>x.kind==="emne_pack"?flatten(x.items):[x]);
 const active=flatten(manifest.files.flatMap(p=>json("data/natur/fauna/"+p)));
-assert.equal(active.length,447); // Existing manifest contains one duplicate record.
-assert.equal(new Set(active.map(x=>x.id)).size,446);
+assertFaunaSourceRuntimeParity(json);
 const reviewedButterflies=json("data/natur/fauna/sommerfugler-079-082-integration-candidate.json").items;
 assert.equal(reviewedButterflies.length,4);
 for(const x of reviewedButterflies) assert.deepEqual(active.find(y=>y.id===x.record.id),x.record,"Curated butterfly source must match reviewed candidate");

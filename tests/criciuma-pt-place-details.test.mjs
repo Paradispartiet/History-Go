@@ -56,7 +56,7 @@ test('non-PT and unlisted places preserve object identity, and prior base proven
  assert.deepEqual(localizePlaceDetails(view,'nb',null).fagverk,input.fagverk);
 });
 
-test('all 42 canonical runtime places localize every approved display field with metadata preserved',async()=>{
+test('all 43 canonical runtime places localize every approved display field with metadata preserved',async()=>{
  const {localizePlaceDetails}=await load();
  const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
  const actualIds=Object.keys(pack.entries);
@@ -83,8 +83,65 @@ test('all 42 canonical runtime places localize every approved display field with
    assert.deepEqual(localizePlaceDetails(view,'pt',pack),expected,id+' repeated PT localization');
  }
  assert.equal(taskCount,68);
- assert.equal(count-taskCount,2566);
- assert.equal(count,2634);
+ // Paço added one, Mina three, Ghisi one and MuZoo Park three and coal-memory five source-bound labels; no new task fields.
+ assert.equal(count-taskCount,2579);
+ assert.equal(count,2647);
+});
+
+test('Paço Municipal gallery source label localizes without changing its URL or physical-visit lock',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_paco_municipal';
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+ const url='https://cnvmais.com/artigo/no-centenario-de-criciuma-itamar-cobra-reparo-historico-em-galeria-de-ex-prefeitos';
+ const nb=place.externalLinks.find(x=>x.url===url);
+ assert.equal(nb?.label,'CNV Mais: Itamar da Silva om ordførergalleriet, 2025');
+ const view=localizePlaceDetails(place,'pt',pack);
+ const pt=view.externalLinks.find(x=>x.url===url);
+ assert.deepEqual(pt,{...nb,label:'CNV Mais: Itamar da Silva sobre a galeria dos ex-prefeitos, 2025'});
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+});
+
+test('Mina concession-history links retain exact source URLs and invalid physical-visit lock in both languages',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_mina_octavio_fontana';
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+ const labels=[
+  ['https://portal.doe.sea.sc.gov.br/repositorio/2012/20120217/Jornal/377.pdf#page=73','Diário Oficial SC: konsesjonskonkurranse 2012','Diário Oficial SC: licitação para concessão em 2012'],
+  ['https://apoio.criciuma.sc.gov.br/files/2026-05-26-1779828138-26-05-2026.html','Criciúma: kommunal oppfølging av driftskontrakten 2026','Criciúma: acompanhamento municipal do contrato de concessão em 2026'],
+  ['https://portal.doe.sea.sc.gov.br/repositorio/2022/20220707/Jornal/2936.pdf#page=105','Diário Oficial SC: trukket utvidelseskonkurranse 2022','Diário Oficial SC: revogação da licitação de ampliação em 2022']
+ ];
+ const view=localizePlaceDetails(place,'pt',pack);
+ for(const [url,nbLabel,ptLabel] of labels){
+  const nb=place.externalLinks.find(x=>x.url===url);
+  assert.equal(nb?.label,nbLabel);
+  assert.deepEqual(view.externalLinks.find(x=>x.url===url),{...nb,label:ptLabel});
+ }
+ assert.equal(place.coordStatus,'invalid');
+ assert.equal(view.coordStatus,'invalid');
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+});
+
+test('Ghisi related bridge source remains an exact localized reference without activating a new place',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const id='criciuma_memorial_agente_ferroviario_mario_ghisi';
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+ const url='https://repositorio.unesc.net/server/api/core/bitstreams/74b3b21e-18fe-40a4-9b51-eb432037dde5/content#page=133';
+ const nb=place.externalLinks.find(x=>x.url===url);
+ assert.equal(nb?.label,'UNESC: Oliveira om den flyttede gangbroen, 2011');
+ const view=localizePlaceDetails(place,'pt',pack);
+ assert.deepEqual(view.externalLinks.find(x=>x.url===url),{...nb,label:'UNESC: Oliveira sobre a passarela transferida, 2011'});
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+ assert.equal(Object.keys(pack.entries).length,43);
+ assert.ok(!Object.keys(pack.entries).some(x=>x.includes('passarela')));
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
 });
 
 test('rejects missing display row and out-of-city forged entry',async()=>{
@@ -247,4 +304,51 @@ test('Rio sampling-method preview resolves to exact five-point original in both 
  assert.equal(translated.url,item.url);
  assert.equal(place.physicalVisitDisabled,true);
  assert.equal(view.physicalVisitDisabled,true);
+});
+
+test('MuZoo Parque das Nações distinguishes dated visit counts and future exhibition, with localized sources and unchanged visit lock',async()=>{
+ const {localizePlaceDetails}=await load();
+ const id='criciuma_museu_zoologia_parque_das_nacoes';
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const locale=JSON.parse(readFileSync(new URL('../data/i18n/content/places/pt.json',import.meta.url),'utf8'))[id];
+ const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+ const view=localizePlaceDetails(place,'pt',pack);
+ assert.match(place.popupDesc,/26 000 besøk/);
+ assert.match(place.popupDesc,/over 30 000 besøk/);
+ assert.match(place.popupDesc,/åpningen kunne vente til 2027/);
+ assert.match(locale.popupDesc,/26 mil visitas/);
+ assert.match(locale.popupDesc,/mais de 30 mil visitas/);
+ assert.match(locale.popupDesc,/inauguração poderia ficar para 2027/);
+ const url='https://engeplus.com.br/noticia/museu-de-zoologia-do-parque-das-nacoes-completa-um-ano-de-funcionamento-em-crici-224743';
+ const oldLink=place.externalLinks.find(x=>x.url===url);
+ assert.equal(oldLink?.label,'Engeplus: besøkstall og museumskoordinatorens intervju, desember 2025');
+ assert.deepEqual(view.externalLinks.find(x=>x.url===url),{...oldLink,label:'Engeplus: números de visitantes e entrevista com a coordenadora do museu, dezembro de 2025'});
+ assert.equal(place.physicalVisitDisabled,true);
+ assert.equal(view.physicalVisitDisabled,true);
+ assert.equal(Object.keys(pack.entries).length,43);
+ assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+});
+
+test('Criciúma coal memory histories include attributed education, preservation and dated visitor evidence in both languages',async()=>{
+ const {localizePlaceDetails}=await load();
+ const pack=JSON.parse(readFileSync(new URL('../data/i18n/content/place-details/pt.json',import.meta.url),'utf8'));
+ const locale=JSON.parse(readFileSync(new URL('../data/i18n/content/places/pt.json',import.meta.url),'utf8'));
+ const cases=[
+  ['criciuma_mina_octavio_fontana',/19 800 besøk/,/19,8 mil visitas/,'https://engeplus.com.br/noticia/mina-de-visitacao-octavio-fontana-registra-quase-20-mil-visitantes-em-2026','Engeplus: besøkstall til 15. desember 2026','Engeplus: números de visitas até 15 de dezembro de 2026'],
+  ['criciuma_caixa_de_embarque',/mer enn 35 grupper/,/mais de 35 conjuntos/,'https://rhhj.anpuh.org/RHHJ/article/download/746/387/2776#page=4','Cardoso og Coelho: kullminner og kulturvern, s. 105–106','Cardoso e Coelho: memórias do carvão e patrimônio, p. 105–106'],
+  ['criciuma_cedoc_unesc',/åttende og niende skoletrinn/,/8º e 9º anos/,'https://rhhj.anpuh.org/RHHJ/article/download/746/387/2776#page=9','Cardoso og Coelho: CEDOCs verksteder fra 2016, s. 110–113','Cardoso e Coelho: oficinas do CEDOC de 2016, p. 110–113']
+ ];
+ for (const [id,nb,pt,url,nbLabel,ptLabel] of cases){
+  const place=JSON.parse(readFileSync(new URL('../data/runtime/place-open/'+id+'.json',import.meta.url),'utf8')).place;
+  assert.match(place.popupDesc,nb,id);
+  assert.match(locale[id].popupDesc,pt,id);
+  const oldLink=place.externalLinks.find(x=>x.url===url);
+  assert.equal(oldLink?.label,nbLabel,id);
+  const view=localizePlaceDetails(place,'pt',pack);
+  assert.deepEqual(view.externalLinks.find(x=>x.url===url),{...oldLink,label:ptLabel});
+  assert.equal(place.physicalVisitDisabled,true);
+  assert.equal(view.physicalVisitDisabled,true);
+  assert.deepEqual(localizePlaceDetails(view,'nb',null),place);
+ }
+ assert.equal(Object.keys(pack.entries).length,43);
 });

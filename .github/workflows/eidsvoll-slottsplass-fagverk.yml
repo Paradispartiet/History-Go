@@ -1,0 +1,25 @@
+name: Eidsvolls plass og Slottsplassen Fagverk
+on:
+  pull_request:
+    paths:
+      - 'data/places/politikk/oslo/places_politikk/eidsvolls_plass.json'
+      - 'data/places/politikk/oslo/slottsplassen.json'
+      - 'data/runtime/place-open/eidsvolls_plass.json'
+      - 'data/runtime/place-open/slottsplassen.json'
+      - 'tests/eidsvoll-slottsplass-fagverk.test.mjs'
+      - '.github/workflows/eidsvoll-slottsplass-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/eidsvoll-slottsplass-fagverk.test.mjs

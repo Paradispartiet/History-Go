@@ -175,3 +175,17 @@ test("renders Micro Places in a dedicated mini popup without full-place chrome",
   assert.doesNotMatch(captured.html, /Ta quiz/);
   assert.equal(captured.quizTarget, "");
 });
+
+test("place popup compact People retains named restricted portraits as neutral cards", () => {
+  const { window, captured } = createHarness();
+  window.getPeopleForPlace = () => [
+    { id:"credit",name:"Kreditering",desc:"Historie",image:"credit-original.jpg",cardImage:"credit-card.jpg",imageMeta:{adjacentCredit:true} },
+    { id:"watermark",name:"Vannmerket",desc:"Historie",image:"full-original.jpg",imageCard:"full-alias.jpg",imageMeta:{preserveFullImage:true} },
+    { id:"ordinary",name:"Vanlig",desc:"Historie",image:"ordinary.jpg",cardImage:"ordinary-card.jpg" }
+  ];
+  window.showPlacePopup({id:"test_place",name:"Teststed",category:"by",desc:"Beskrivelse"});
+  assert.match(captured.html,/Kreditering/);assert.match(captured.html,/Vannmerket/);
+  assert.match(captured.html,/data-person="credit"/);assert.match(captured.html,/data-person="watermark"/);
+  assert.doesNotMatch(captured.html,/credit-original|credit-card|full-original|full-alias/);
+  assert.match(captured.html,/ordinary-card\.jpg/);
+});

@@ -1,0 +1,27 @@
+name: Oslo Sagene and Stubljan Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_05/sagene_festivitetshus.json'
+      - 'data/places/historie/oslo/places_historie_oslo_kultureiendommer_batch_07/stubljan_paviljongen_hvervenbukta.json'
+      - 'data/runtime/place-open/sagene_festivitetshus.json'
+      - 'data/runtime/place-open/stubljan_paviljongen_hvervenbukta.json'
+      - 'bilder/places/historie/sagene-*-original.jpg'
+      - 'bilder/places/historie/stubljan-*-original.jpg'
+      - 'tests/oslo-sagene-stubljan-fagverk.test.mjs'
+      - '.github/workflows/oslo-sagene-stubljan-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-sagene-stubljan-fagverk.test.mjs
