@@ -15,14 +15,14 @@ Dette er en streng geografisk pilot for å dokumentere hvordan teoriobjekter bru
 
 | Teori | Claims | Cases | Kilder | Claim-typer | Pilotstatus |
 |---|---:|---:|---:|---:|---|
-| Periodisering, epoker og analytiske grenser | 4 | 4 | 6 | 4 | evidence_ready |
+| Periodisering, epoker og analytiske grenser | 4 | 4 | 8 | 4 | evidence_ready |
 | Brudd, kontinuitet og omforming | 3 | 3 | 6 | 3 | evidence_ready |
 | Tidslag og samtidighet i sted | 3 | 3 | 6 | 3 | evidence_ready |
 | Lang varighet og strukturell endring | 4 | 2 | 4 | 4 | evidence_ready |
-| Hendelse, forløp og konsekvens | 4 | 2 | 4 | 4 | evidence_ready |
+| Hendelse, forløp og konsekvens | 4 | 2 | 6 | 4 | evidence_ready |
 | Historiske rytmer, tempo og modernisering | 4 | 2 | 4 | 4 | evidence_ready |
 | Erfaringsrom og forventningshorisont | 4 | 3 | 5 | 4 | evidence_ready |
-| Kronologi, datering og usikkerhet | 4 | 4 | 6 | 4 | evidence_ready |
+| Kronologi, datering og usikkerhet | 4 | 4 | 8 | 4 | evidence_ready |
 | Anakronisme og historisk begrepsbruk | 3 | 2 | 3 | 2 | evidence_ready |
 | Samtid, ettertid og historisk fortelling | 4 | 3 | 6 | 4 | evidence_ready |
 | Kildekritikk, opphav og formål | 3 | 3 | 3 | 3 | evidence_ready |
@@ -35,7 +35,7 @@ Dette er en streng geografisk pilot for å dokumentere hvordan teoriobjekter bru
 | Bilder, fotografi og visuelle kilder | 3 | 2 | 2 | 3 | evidence_ready |
 | Muntlige kilder og erindring | 4 | 2 | 4 | 4 | evidence_ready |
 | Digitale kilder, metadata og søk | 5 | 4 | 5 | 5 | evidence_ready |
-| Institusjonsbygging, mandat og funksjon | 6 | 5 | 6 | 6 | evidence_ready |
+| Institusjonsbygging, mandat og funksjon | 6 | 5 | 8 | 6 | evidence_ready |
 | Embetsverk, kontor og byråkrati | 4 | 2 | 3 | 4 | evidence_ready |
 | Beslutningskjede, kompetanse og ansvar | 4 | 2 | 4 | 4 | evidence_ready |
 | Statlig kapasitet, ressurser og gjennomføring | 4 | 4 | 4 | 4 | evidence_ready |
@@ -55,15 +55,15 @@ Dette er en streng geografisk pilot for å dokumentere hvordan teoriobjekter bru
 | Svartedauden og senmiddelalderens omforming: forklarings- og kildebane | 4 | 2 | 3 | 4 | evidence_ready |
 | Skriftkultur, diplom og muntlig rett: forklarings- og kildebane | 4 | 2 | 3 | 4 | evidence_ready |
 | Samiske kontaktsoner, handel og statsgrenser i middelalderen: forklarings- og kildebane | 6 | 2 | 3 | 6 | evidence_ready |
-| Grunnlov som rom og tekst | 5 | 3 | 6 | 5 | evidence_ready |
+| Grunnlov som rom og tekst | 5 | 3 | 8 | 5 | evidence_ready |
 | Embetsstat og demokratisering: forklarings- og kildebane | 4 | 2 | 5 | 4 | evidence_ready |
-| Nasjonal identitet og historiske fortellinger: forklarings- og kildebane | 4 | 3 | 5 | 4 | evidence_ready |
+| Nasjonal identitet og historiske fortellinger: forklarings- og kildebane | 4 | 3 | 7 | 4 | evidence_ready |
 | Embetsstat og kommunalt selvstyre: forklarings- og kildebane | 3 | 2 | 2 | 3 | evidence_ready |
-| Stemmerett, partier og parlamentarisme: forklarings- og kildebane | 8 | 3 | 9 | 7 | evidence_ready |
+| Stemmerett, partier og parlamentarisme: forklarings- og kildebane | 8 | 3 | 11 | 7 | evidence_ready |
 | Nasjon, språk, skole og institusjoner: forklarings- og kildebane | 8 | 3 | 11 | 8 | evidence_ready |
-| Union, selvstendighet og 1905: forklarings- og kildebane | 6 | 3 | 6 | 6 | evidence_ready |
+| Union, selvstendighet og 1905: forklarings- og kildebane | 6 | 3 | 8 | 6 | evidence_ready |
 | Eksklusjon, fornorskning og statsborgerskap: forklarings- og kildebane | 6 | 2 | 8 | 6 | evidence_ready |
-| Kommunalt selvstyre, lokal forvaltning og politisk deltakelse: forklarings- og kildebane | 4 | 2 | 5 | 4 | evidence_ready |
+| Kommunalt selvstyre, lokal forvaltning og politisk deltakelse: forklarings- og kildebane | 4 | 2 | 7 | 4 | evidence_ready |
 | 1905, unionsoppløsning og ny utenrikspolitisk orientering: forklarings- og kildebane | 5 | 2 | 3 | 5 | evidence_ready |
 | Industriby, produksjon og arbeiderliv | 5 | 3 | 6 | 5 | evidence_ready |
 | Fabrikk, arbeidsprosess og organisering | 5 | 2 | 3 | 5 | evidence_ready |

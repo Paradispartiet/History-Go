@@ -447,14 +447,16 @@
     let home, privateHome;
     try {
       home = root.CivicationHome?.getState?.();
-      privateHome = root.CivicationPersonalRoutes?.getHome?.();
+      privateHome = root.CivicationPersonalRoutes?.getGameHome?.();
     } catch (_) { return null; }
     const district = home?.currentDistrictId || home?.home?.district;
     if (!district || home?.home?.status !== "settled" ||
-        !["stable", "strained", "at_risk"].includes(home?.housingStatus) || privateHome?.kind !== "home" ||
+        !["stable", "strained", "at_risk"].includes(home?.housingStatus)) return null;
+    if (!privateHome && root.CivicationPersonalRoutes?.getGameHomeStatus?.() === "reconfirm") return { needsReconfirm: true };
+    if (privateHome?.kind !== "home" ||
         privateHome?.geocoded !== true || privateHome?.source !== "player_entered") return null;
     const coordinates = mapCoordinates({lat: privateHome.latitude, lon: privateHome.longitude});
-    return coordinates ? { coordinates, district: String(district) } : null;
+    return coordinates ? { coordinates, district: String(district), binding: privateHome.gameHomeBinding } : null;
   }
 
   function previewMapWalk(placeId) {
@@ -469,6 +471,7 @@
       return { ok: false, reason: "clock_unavailable" };
     if (confirmingWalk || state.activeTrip) return { ok: false, reason: "active_trip" };
     const initialHome = initialPrivateHome(clock, state);
+    if (initialHome?.needsReconfirm) return { ok: false, reason: "home_reconfirm_required" };
     // Outside explicit first-day departure, require a same-day public arrival.
     if (!initialHome && (!from || from.status !== "arrived" || from.origin !== "history_go_place" ||
         from.dayIndex !== clock.dayIndex || !from.placeId || !Number.isFinite(Date.parse(from.arrivedAt || "")) ||
