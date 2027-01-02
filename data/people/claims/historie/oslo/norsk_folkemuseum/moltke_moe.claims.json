@@ -1,0 +1,146 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "moltke_moe",
+  "profile_file": "data/people/historie/oslo/norsk_folkemuseum/moltke_moe.json",
+  "identity": {
+    "canonical_identity": "Moltke Moe, folklorist og medstifter med dokumentert virke ved Norsk Folkemuseum.",
+    "name_variants": [
+      "Moltke Moe"
+    ],
+    "not": [
+      "navnelike personer",
+      "fiktiv rollefigur"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "c01",
+      "claim": "Folkeminneforskeren Moltke Moe støttet Hans Aalls arbeid for å stifte Norsk Folkemuseum i 1894.",
+      "source_url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+      "source_location": "En ung mann får en idé",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "c02",
+      "claim": "Etter artium fikk den unge Hans Aall bli med Moe på feltarbeid i Telemark.",
+      "source_url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+      "source_location": "Hans Aall",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "c03",
+      "claim": "Moe ble en mentor for Aall og bidro til opprettelsen av museumsforeningen.",
+      "source_url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+      "source_location": "En ung mann får en idé",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "c04",
+      "claim": "Han satt i museets styre frem til sin død i 1913.",
+      "source_url": "https://snl.no/Moltke_Moe",
+      "source_location": "Biografiens organisasjonsarbeid",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "image_source",
+      "claim": "Historisk fotografi av Moltke Moe; identitet, opphav og rettighetsmetadata fremgår av kildesiden, originalfilen er bevart uten ny beskjæring eller komprimering.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Portrett_av_Moltke_Moe.jpg",
+      "source_location": "Summary; Licensing; Original file",
+      "source_type": "archive",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "c01"
+    ],
+    "kindLabel": [
+      "c01",
+      "c03"
+    ],
+    "placeId": [
+      "c01"
+    ],
+    "places[norsk_folkemuseum]": [
+      "c01"
+    ],
+    "year": [
+      "c01"
+    ],
+    "image": [
+      "image_source"
+    ],
+    "cardImage": [
+      "image_source"
+    ],
+    "imageMeta": [
+      "image_source"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "c01"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "c04"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "5/5",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2027-01-02",
+    "validator_version": "1.0.0",
+    "current_status": "ready_people_v1"
+  }
+}

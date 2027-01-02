@@ -1,0 +1,106 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "bernhard_faeroyvik",
+  "profile_file": "data/people/historie/oslo/norsk_maritimt_museum/bernhard_faeroyvik.json",
+  "identity": {
+    "canonical_identity": "Bernhard Færøyvik, båtforsker og samler med dokumentert virke ved Norsk Maritimt Museum (tidligere Norsk Sjøfartsmuseum).",
+    "name_variants": [
+      "Bernhard Færøyvik"
+    ],
+    "not": [
+      "navnelike personer",
+      "fiktiv rollefigur"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "c01",
+      "claim": "Bernhard Færøyvik skaffet grunnstammen i museets samling av åpne tradisjonsbåter.",
+      "source_url": "https://marmuseum.no/sjoveien",
+      "source_location": "Båtsamlingen",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "explicit"
+    },
+    {
+      "id": "c02",
+      "claim": "Han dokumenterte eldre bruksbåter med skisser, oppteikninger og fotografier.",
+      "source_url": "https://kringom.no/nb/ytre-sogn/solund/bernhard-faeroyvik-nybrotsmann-i-bathistorie",
+      "source_location": "Båtgransking",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "c03",
+      "claim": "Båtene i museets samling representerer regionale byggeskikker og ulike bruksområder langs norskekysten.",
+      "source_url": "https://marmuseum.no/sjoveien",
+      "source_location": "Båtsamlingen",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "c01"
+    ],
+    "kindLabel": [
+      "c01",
+      "c02"
+    ],
+    "placeId": [
+      "c01"
+    ],
+    "places[norsk_maritimt_museum]": [
+      "c01"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "c01"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "c03"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "3/3",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2027-01-02",
+    "validator_version": "1.0.0",
+    "current_status": "ready_people_v1"
+  }
+}

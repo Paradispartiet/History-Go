@@ -1,0 +1,402 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "norsk_maritimt_museum",
+  "placeFile": "data/places/historie/oslo/places_historie/norsk_maritimt_museum.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Norsk Maritimt Museum er en sjøfartsinstitusjon etablert 1914, med eget museumsanlegg på Bygdøynes fra 1958.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Stedet er Norsk Maritimt Museums anlegg og samlinger, ikke Frammuseet, Kon-Tiki Museet eller de opprinnelige arkeologiske funnstedene.",
+    "temporalScope": {
+      "start": "1914",
+      "end": "2027-01-02",
+      "precision": "period",
+      "rationale": "Fra stiftelsen til kontroll av dokumentert museumsanlegg."
+    },
+    "sourceIds": [
+      "source_mar_about",
+      "source_mar_boat",
+      "source_mar_photo"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Fartøy, arkeologiske fragmenter, rekonstruksjoner og museumsbygninger representerer ulike materielle kilder.",
+      "caseIds": [
+        "case_mar_byggetrinn",
+        "case_mar_vaaghals"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Museets fire byggetrinn viser endrede funksjoner i sjøfrontens museumsmiljø.",
+      "caseIds": [
+        "case_mar_byggetrinn"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Bevaring av båter og funn krever ulike arbeidsrom og faglige metoder.",
+      "caseIds": [
+        "case_mar_byggetrinn",
+        "case_mar_vaaghals"
+      ]
+    },
+    {
+      "emneId": "em_his_samtid_ettertid_fortelling",
+      "siteSpecificRationale": "Barcode 6 som funn og Vaaghals som senere rekonstruksjon illustrerer skillet mellom spor og fortolkning.",
+      "caseIds": [
+        "case_mar_vaaghals"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_mar_about",
+      "url": "https://marmuseum.no/om-norsk-maritimt-museum",
+      "sourceLocation": "Stiftelse, arkitekter og fire byggetrinn",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_mar_boat",
+      "url": "https://marmuseum.no/sjoveien",
+      "sourceLocation": "Båthallen, rehabilitering og utstilling",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "current",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_mar_collection",
+      "url": "https://marmuseum.no/samling",
+      "sourceLocation": "Samlingstyper og bevaring",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "current",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_mar_vaaghals",
+      "url": "https://marmuseum.no/vaaghals",
+      "sourceLocation": "Barcode 6 og rekonstruksjonen",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "mixed",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_mar_lab",
+      "url": "https://marmuseum.no/en/the-boat-lab",
+      "sourceLocation": "Praktisk rekonstruksjon og båtbygging",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "current",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_mar_photo",
+      "url": "https://commons.wikimedia.org/wiki/File:Bygd%C3%B6y_NSM_rk_168378_IMG_4846.JPG",
+      "sourceLocation": "Bygdøynes, fotografi 2013",
+      "sourceType": "primary",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "retrospective",
+      "provenance": "Fotografi av museumsanlegget sett fra sjøen, med kulturminnereferanse.",
+      "limitations": "Dokumenterer synlig bygning i 2013, ikke historiske åpninger."
+    },
+    {
+      "id": "source_mar_theory",
+      "url": "https://www.press.jhu.edu/books/title/10644/clues-myths-and-historical-method",
+      "sourceLocation": "Clues, Myths, and the Historical Method",
+      "sourceType": "scholarly",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "retrospective",
+      "provenance": "Carlo Ginzburgs faglige verk om spor og historisk metode.",
+      "limitations": "Teori er ikke primærbevis for det konkrete arkeologiske funnet."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_mar_byggetrinn",
+      "claim": "Maritimt Museum ble utviklet fra samlingsinstitusjon til et eget utstillings- og fagkompleks på Bygdøynes.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1914",
+          "end": "1988",
+          "precision": "period",
+          "rationale": "Museets etablering og fire byggetrinn på Bygdøynes."
+        },
+        "startPoint": "Museet stiftes i 1914 med maritimt samlingsgrunnlag.",
+        "endPoint": "Det fjerde byggetrinnet gir plass til flere fagfunksjoner i 1988.",
+        "breaks": [
+          "Båthallen åpner 1958",
+          "Sentralhall og Triangelbygg åpner i senere byggetrinn"
+        ],
+        "continuities": [
+          "Sjøfartssamlinger som faglig hovedformål"
+        ],
+        "sourceIds": [
+          "source_mar_about",
+          "source_mar_boat",
+          "source_mar_collection",
+          "source_mar_photo"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Trond Eliassen",
+          "roleOrInterest": "Arkitekt for museumsanlegget",
+          "powerPosition": "Faglig påvirkning av rom og bygningsform",
+          "sourceIds": [
+            "source_mar_about"
+          ]
+        },
+        {
+          "name": "Birger Lambertz-Nilssen",
+          "roleOrInterest": "Medarkitekt for anlegget",
+          "powerPosition": "Faglig påvirkning av utstillingsarkitektur",
+          "sourceIds": [
+            "source_mar_about"
+          ]
+        },
+        {
+          "name": "Norsk Sjøfartsmuseum",
+          "roleOrInterest": "Samlings- og utstillingsinstitusjon",
+          "powerPosition": "Organisering og museumsdrift",
+          "sourceIds": [
+            "source_mar_about",
+            "source_mar_collection"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Bevaring, utstilling og praktisk fagarbeid krever forskjellige rom; utvidelsene viser endrede behov uten at alle investeringsbeslutninger er kjent.",
+        "sourceIds": [
+          "source_mar_about",
+          "source_mar_boat",
+          "source_mar_collection",
+          "source_mar_photo"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_mar_about",
+          "source_mar_photo"
+        ],
+        "comparison": "Museets retrospektive bygningshistorie daterer de enkelte fasene. Fotografiet fra 2013 dokumenterer det senere komplekset og naboen.",
+        "contradictionsOrSilences": [
+          "Bildet gir ikke årstall for forskjellige bygningsdeler."
+        ],
+        "conclusionLimits": "Ingen identifisering av hvert rom eller adgang basert på oversiktsfoto."
+      },
+      "comparativeScale": {
+        "localFinding": "Sjøfront og arkitektur samler museumsfunksjoner på Bygdøynes.",
+        "widerContext": "Institusjonen forvalter maritim historie langs norskekysten gjennom et nasjonalt museum.",
+        "scale": "national",
+        "sourceIds": [
+          "source_mar_about",
+          "source_mar_boat",
+          "source_mar_collection",
+          "source_mar_photo"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "De successive byggetrinnene ga økende kapasitet til utstilling og fagarbeid.",
+        "alternativeExplanations": [
+          "Finansiering, plass og konserveringsbehov kan ha påvirket fasene."
+        ],
+        "uncertainty": "De enkelte beslutningene krever samtidige prosjekt- og finansieringsdokumenter.",
+        "sourceIds": [
+          "source_mar_about",
+          "source_mar_boat",
+          "source_mar_collection",
+          "source_mar_photo"
+        ]
+      }
+    },
+    {
+      "id": "case_mar_vaaghals",
+      "claim": "Arkeologiske spor fra Bjørvika og museets rekonstruksjonsarbeid gir et eksempel på materialbasert historisk kunnskapsproduksjon.",
+      "temporalSequence": {
+        "scope": {
+          "start": "2008",
+          "end": "2027-01-02",
+          "precision": "period",
+          "rationale": "Fra funn til nåværende dokumentasjon av rekonstruksjon."
+        },
+        "startPoint": "Restene av Barcode 6 avdekkes under utgravingene i 2008–2009.",
+        "endPoint": "Museet dokumenterer Vaaghals som rekonstruksjon og Båtlabens praktiske lærearbeid.",
+        "breaks": [
+          "Funn av fartøyfragmenter",
+          "Rekonstruksjon av Vaaghals"
+        ],
+        "continuities": [
+          "Undersøkelse av båtbygging gjennom materielle spor"
+        ],
+        "sourceIds": [
+          "source_mar_vaaghals",
+          "source_mar_lab",
+          "source_mar_theory"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Museets arkeologer",
+          "roleOrInterest": "Studerer og tolker bevarte fartøyspor",
+          "powerPosition": "Faglig gransking av materialet",
+          "sourceIds": [
+            "source_mar_vaaghals"
+          ]
+        },
+        {
+          "name": "Båtlaben",
+          "roleOrInterest": "Prøver ut rekonstruksjon og håndverk",
+          "powerPosition": "Praktisk formidlings- og kunnskapsarbeid",
+          "sourceIds": [
+            "source_mar_lab"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Rekonstruksjon innebærer valg når bare deler av den historiske båten er bevart; original og senere fortolkning må ikke forveksles.",
+        "sourceIds": [
+          "source_mar_vaaghals",
+          "source_mar_lab",
+          "source_mar_theory"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_mar_vaaghals",
+          "source_mar_theory"
+        ],
+        "comparison": "Prosjektomtalen identifiserer funnet og rekonstruksjonen; Ginzburgs verk gir en metodisk ramme for å tolke spor.",
+        "contradictionsOrSilences": [
+          "Teoriverket er ikke en arkeologisk rapport for Barcode 6."
+        ],
+        "conclusionLimits": "Rekonstruksjonen dokumenterer ikke alle detaljer av den opprinnelige båten."
+      },
+      "comparativeScale": {
+        "localFinding": "Praktisk båtbygging og samlingsarbeid formidles ved sjøfartsmuseet.",
+        "widerContext": "Arkeologiske funn i Oslo gir kunnskap om historiske maritime miljøer og håndverk.",
+        "scale": "national",
+        "sourceIds": [
+          "source_mar_vaaghals",
+          "source_mar_lab",
+          "source_mar_theory"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Bevarte fragmenter gir grunnlag for en dokumentert rekonstruksjon, men ikke fullstendig fasit.",
+        "alternativeExplanations": [
+          "Komparative fartøy og håndverkskunnskap kan supplere manglende originalspor."
+        ],
+        "uncertainty": "Eksakte materialvalg og alternative rekonstruksjoner krever komplett prosjekt- og funndokumentasjon.",
+        "sourceIds": [
+          "source_mar_vaaghals",
+          "source_mar_lab",
+          "source_mar_theory"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Museets nåværende samlingsomtaler og fotografier dokumenterer det stående museumsanlegget og samlingsarbeidet.",
+    "originalSiteRelationship": "Stedet er Norsk Maritimt Museums anlegg og samlinger, ikke Frammuseet, Kon-Tiki Museet eller de opprinnelige arkeologiske funnstedene. Ingen fysisk besøks- eller GPS-verifisering.",
+    "sourceIds": [
+      "source_mar_boat",
+      "source_mar_collection",
+      "source_mar_photo"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "norsk_maritimt_museum",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/norsk_maritimt_museum.json",
+    "productionContext": "data/quiz/production_context/historie/norsk_maritimt_museum.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "6 dokumenterte stedlige tidsankere kontrollert mot kildene. Eksisterende Story er bevart uendret; ikke en kalender- eller GPS-endring."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.actors",
+        "caseRealizations.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.comparativeScale",
+        "caseRealizations.causationAndUncertainty",
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go redaksjonell kildekontroll",
+    "reviewedAt": "2027-01-02",
+    "notes": "Konkret museumsidentitet, to selvstendige historiske case, kildegrenser og stedlige tidsankere. Quizåpning kontrollert i lokal kanonisk pakke; produksjonspublisering og separat kart-/besøkskontroll gjenstår."
+  }
+}

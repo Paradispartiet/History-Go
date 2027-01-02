@@ -1,0 +1,4192 @@
+{
+  "targetId": "norsk_folkemuseum",
+  "categoryId": "historie",
+  "generator_version": "historygo_source_review_bygdoy_major_20270102",
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/norsk_folkemuseum.json",
+    "context_artifact": "data/quiz/production_context/historie/norsk_folkemuseum.json",
+    "standard_version": "3.5",
+    "profile": "major_10x7",
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_industri_arbeid_sosialhistorie",
+      "his_minne_kulturarv_historiebruk",
+      "his_samisk_urfolkshistorie",
+      "his_vitenskap_teknologi_kunnskap"
+    ],
+    "emne_ids": [
+      "em_his_kildekritikk_arkiv_spor",
+      "em_his_kulturminner_bevaring",
+      "em_his_museum_samling_kanon",
+      "em_his_samisk_urfolkshistorie_kunst_kulturarv_og_revitalisering_som_historisk_praksis",
+      "em_his_sosialhistorie_hverdagsliv",
+      "em_his_vitenskap_teknologi_digitalisering_og_datamakt"
+    ],
+    "topic_hook_ids": [
+      "his_kulturminneutvelgelse_verdi"
+    ],
+    "method_ids": [
+      "met_digital_kildekritikk",
+      "met_kildekritikk",
+      "met_museums_og_samlingsanalyse",
+      "met_restaurerings_autentisitetsanalyse",
+      "met_sporlesning",
+      "met_visuell_kildekritikk"
+    ],
+    "thinker_ids": [
+      "laurajane_smith"
+    ],
+    "works": [
+      "Uses of Heritage"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "git ls-tree -r HEAD",
+        "data/quiz/**",
+        "data/quizcards/**",
+        "data/knowledge/**",
+        "data/stories/**",
+        "data/runtime/place-open/norsk_folkemuseum.json"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Full exact checkout 98679a301d: no matching learning target ID or direct alias in quiz, QuizCard, Knowledge; full tree covers 37 190 entries. 144/145 active aggregate/legacy and card source files individually fetched with matching Git blobs; the missing pre-existing unrelated card file is preserved, not invented. Two existing museum Stories retained byte-identically. Existing place quiz_profile preserved."
+      ],
+      "knowledge_migration": [
+        "Create new canonical question IDs and run existing Knowledge generator, not manual invented IDs."
+      ]
+    },
+    "profile_decision": {
+      "profile": "major",
+      "set_count": 10,
+      "questions_per_set": 7,
+      "justification": "Ti ulike, dokumenterte læringsløp: Stiftelsen, menneskene og institusjonen, Friluftsmuseet som bygd landskap, Torget, utstillingene og gatehandelen, Bolig og hverdagsliv i Wessels gate, Sosial historie og faglig utvidelse, Kilder, kataloger og immateriell kulturarv, Utstillingsvalg, samlingshistorie og kildekritikk, Digital dokumentasjon, samlingsarbeid og forskning, Nyere miljøer, vern og levende formidling, Samisk kulturarv, råderett og tilbakeføring. Major-profilen 10x7 er begrunnet i de uavhengige kildesporene, ikke i et antallsmål."
+    },
+    "held_back_candidates": [
+      {
+        "track": "Physical visit, entrance and GPS",
+        "reason": "Not part of digital learning revision; preserve existing canonical state."
+      },
+      {
+        "track": "Current attendance, exact maritime county count",
+        "reason": "Not reliably stable or sources reflect different periods."
+      }
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "middle",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "profile_snapshot": {
+    "place_type": "museum",
+    "subtype": "nasjonalt_kulturhistorisk_friluftsmuseum",
+    "signature_features": [
+      "grunnlagt i 1894 på initiativ fra Hans Aall",
+      "permanent museumsområde på Bygdøy fra 1898",
+      "et av Europas største og eldste friluftsmuseer",
+      "viser hverdagsliv i Norge fra 1500-tallet til i dag",
+      "Gol stavkirke og Kong Oscar IIs Samling inngår i museumsområdet"
+    ],
+    "primary_angles": [
+      "museumshistorie",
+      "hverdagsliv",
+      "kulturarv",
+      "historiske_bygninger",
+      "nasjonal_identitet"
+    ],
+    "question_families": [
+      "historisk_endring",
+      "institusjonshistorie",
+      "hverdagsliv",
+      "kulturarv",
+      "kontrast"
+    ],
+    "avoid_angles": [
+      "generisk_friluftsmuseum",
+      "behandle_gol_stavkirke_som_hele_museet"
+    ],
+    "must_include": [
+      "grunnleggelsen i 1894 og etableringen på Bygdøy",
+      "rollen som museum for dagligliv og kulturhistorie",
+      "at Gol stavkirke er ett separat fysisk objekt inne i museumsområdet"
+    ],
+    "contrast_targets": [
+      "gol_stavkirke_bygdoy",
+      "frammuseet",
+      "kon_tiki_museet"
+    ],
+    "notes": "Spør stedet som et stort kulturhistorisk museumslandskap. Ikke reduser hele Norsk Folkemuseum til Gol stavkirke, som fortsatt skal være en separat canonical place."
+  },
+  "sources": {
+    "folk-national": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+    "folk-oscar": "https://norskfolkemuseum.no/kong-oscar-iis-samling",
+    "folk-collections": "https://norskfolkemuseum.no/Samlingene",
+    "folk-kiosk": "https://norskfolkemuseum.no/narvesenkioskene",
+    "folk-wessels": "https://norskfolkemuseum.no/en/the-apartment-building",
+    "folk-social": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+    "folk-digital": "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger",
+    "folk-90s": "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum",
+    "folk-21c": "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen",
+    "folk-baastede": "https://norskfolkemuseum.no/baastede",
+    "smith-anu": "https://chms.cass.anu.edu.au/research/publications/uses-heritage",
+    "smith-routledge": "https://www.routledge.com/Uses-of-Heritage/Smith/p/book/9780415318303"
+  },
+  "sets": [
+    {
+      "set_id": "historie_norsk_folkemuseum_set_1",
+      "level": 1,
+      "order": 1,
+      "xp": 50,
+      "title": "Stiftelsen, menneskene og institusjonen",
+      "phase": "opening",
+      "questions": [
+        {
+          "question": "Hva kjennetegnet ideen Hans Aall fikk på sin innsamlingsreise?",
+          "options": [
+            "Bygge opp en samling av hovedsakelig nyere industriell design",
+            "Skape et arkeologisk museum av forhistoriske løsfunn",
+            "Bevare spor etter alminnelige menneskers liv",
+            "Samle utelukkende billedkunst fra norske kunstnere"
+          ],
+          "answer": "Bevare spor etter alminnelige menneskers liv",
+          "answerIndex": 2,
+          "knowledge": "Aall ville dokumentere hvordan mennesker bodde og arbeidet, ikke bare kunst som var laget for å bli betraktet.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-01",
+          "claim_basis": "Aall ville dokumentere hvordan mennesker bodde og arbeidet, ikke bare kunst som var laget for å bli betraktet.",
+          "id": "norsk_folkemuseum_quiz_01",
+          "quiz_id": "historie_norsk_folkemuseum_set_1_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "En ung mann får en idé",
+          "explanation": "Aall ville dokumentere hvordan mennesker bodde og arbeidet, ikke bare kunst som var laget for å bli betraktet.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Aall ville dokumentere hvordan mennesker bodde og arbeidet, ikke bare kunst som var laget for å bli betraktet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_aall_ville_dokumentere_h_a99711aa36",
+          "knowledge_unit_ids": [
+            "ku_historie_aall_ville_dokumentere_h_a99711aa36"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva gjorde kjøpet av tomt på Bygdøy mulig?",
+          "options": [
+            "Et friluftsmuseum med bygninger og miljøer",
+            "Samle utstillingene i en eksisterende byleilighet",
+            "Opprette et separat arkiv uten mulighet for bygningsflytting",
+            "Gjøre museet om til en samling av industriprodukter"
+          ],
+          "answer": "Et friluftsmuseum med bygninger og miljøer",
+          "answerIndex": 0,
+          "knowledge": "Den permanente tomten gjorde det mulig å flytte og vise hele bygninger og tun.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-02",
+          "claim_basis": "Den permanente tomten gjorde det mulig å flytte og vise hele bygninger og tun.",
+          "id": "norsk_folkemuseum_quiz_02",
+          "quiz_id": "historie_norsk_folkemuseum_set_1_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "Plan for museumsområdet 1898",
+          "explanation": "Den permanente tomten gjorde det mulig å flytte og vise hele bygninger og tun.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Den permanente tomten gjorde det mulig å flytte og vise hele bygninger og tun.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_den_permanente_tomten_gj_1e70619e1e",
+          "knowledge_unit_ids": [
+            "ku_historie_den_permanente_tomten_gj_1e70619e1e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken rolle hadde Moltke Moe i museets etablering?",
+          "options": [
+            "Han ledet arbeidet med å flytte de samiske samlingene i etterkrigstiden",
+            "Han støttet og veiledet Hans Aall",
+            "Han var ansvarlig arkitekt for friluftsbygningene",
+            "Han overtok som museumsdirektør etter andre verdenskrig"
+          ],
+          "answer": "Han støttet og veiledet Hans Aall",
+          "answerIndex": 1,
+          "knowledge": "Moe hadde erfaring med folkeminneinnsamling og var en viktig støttespiller.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-03",
+          "claim_basis": "Moe hadde erfaring med folkeminneinnsamling og var en viktig støttespiller.",
+          "id": "norsk_folkemuseum_quiz_03",
+          "quiz_id": "historie_norsk_folkemuseum_set_1_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "En ung mann får en idé",
+          "explanation": "Moe hadde erfaring med folkeminneinnsamling og var en viktig støttespiller.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Moe hadde erfaring med folkeminneinnsamling og var en viktig støttespiller.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_moe_hadde_erfaring_med_f_812c68e160",
+          "knowledge_unit_ids": [
+            "ku_historie_moe_hadde_erfaring_med_f_812c68e160"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken historiker ble den første formannen i Foreningen Norsk Folkemuseum?",
+          "options": [
+            "Halvard Bjørkvik",
+            "Reidar Kjellberg",
+            "Gustav Storm",
+            "Olav Aaraas"
+          ],
+          "answer": "Gustav Storm",
+          "answerIndex": 2,
+          "knowledge": "Gustav Storm ble den første formannen da foreningen ble stiftet.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-10",
+          "claim_basis": "Gustav Storm ble den første formannen da foreningen ble stiftet.",
+          "id": "norsk_folkemuseum_quiz_04",
+          "quiz_id": "historie_norsk_folkemuseum_set_1_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "En ung mann får en idé",
+          "explanation": "Gustav Storm ble den første formannen da foreningen ble stiftet.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Gustav Storm ble den første formannen da foreningen ble stiftet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_gustav_storm_ble_den_f_r_7fcf26f436",
+          "knowledge_unit_ids": [
+            "ku_historie_gustav_storm_ble_den_f_r_7fcf26f436"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvor ble Foreningen Norsk Folkemuseum stiftet?",
+          "options": [
+            "Båthallen på Bygdøynes",
+            "Katedralskolens tidligere aula i Dronningens gate",
+            "Nordiska museets lokaler i Stockholm",
+            "Studentersamfundets lokaler i Universitetsgaten"
+          ],
+          "answer": "Studentersamfundets lokaler i Universitetsgaten",
+          "answerIndex": 3,
+          "knowledge": "Stiftelsesmøtet fant sted i Universitetsgaten 26 i Kristiania, før museet flyttet til Bygdøy.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-20",
+          "claim_basis": "Stiftelsesmøtet fant sted i Universitetsgaten 26 i Kristiania, før museet flyttet til Bygdøy.",
+          "id": "norsk_folkemuseum_quiz_05",
+          "quiz_id": "historie_norsk_folkemuseum_set_1_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "En ung mann får en idé",
+          "explanation": "Stiftelsesmøtet fant sted i Universitetsgaten 26 i Kristiania, før museet flyttet til Bygdøy.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Stiftelsesmøtet fant sted i Universitetsgaten 26 i Kristiania, før museet flyttet til Bygdøy.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_stiftelsesm_tet_fant_ste_bb3fbfa788",
+          "knowledge_unit_ids": [
+            "ku_historie_stiftelsesm_tet_fant_ste_bb3fbfa788"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var Elise Aalls første rolle i Folkemuseets stab?",
+          "options": [
+            "Museumsarkitekt",
+            "Konservator for arbeiderminner",
+            "Kasserer",
+            "Konservator for samiske samlinger"
+          ],
+          "answer": "Kasserer",
+          "answerIndex": 2,
+          "knowledge": "Den første staben bestod av Aall som konservator og Elise Aall som kasserer.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-43",
+          "claim_basis": "Den første staben bestod av Aall som konservator og Elise Aall som kasserer.",
+          "id": "norsk_folkemuseum_quiz_06",
+          "quiz_id": "historie_norsk_folkemuseum_set_1_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "Museets personale",
+          "explanation": "Den første staben bestod av Aall som konservator og Elise Aall som kasserer.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Den første staben bestod av Aall som konservator og Elise Aall som kasserer.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_den_f_rste_staben_bestod_d72877d551",
+          "knowledge_unit_ids": [
+            "ku_historie_den_f_rste_staben_bestod_d72877d551"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken stilling fikk Hans Aall ved museet i 1895?",
+          "options": [
+            "Bygmester",
+            "Kasserer",
+            "Konservator",
+            "Bibliotekar"
+          ],
+          "answer": "Konservator",
+          "answerIndex": 2,
+          "knowledge": "Aall ble først konservator, og stillingen ble senere omgjort til direktør.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-44",
+          "claim_basis": "Aall ble først konservator, og stillingen ble senere omgjort til direktør.",
+          "id": "norsk_folkemuseum_quiz_07",
+          "quiz_id": "historie_norsk_folkemuseum_set_1_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "En ung mann får en idé",
+          "explanation": "Aall ble først konservator, og stillingen ble senere omgjort til direktør.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Aall ble først konservator, og stillingen ble senere omgjort til direktør.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_aall_ble_f_rst_konservat_e009b46286",
+          "knowledge_unit_ids": [
+            "ku_historie_aall_ble_f_rst_konservat_e009b46286"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_2",
+      "level": 2,
+      "order": 2,
+      "xp": 50,
+      "title": "Friluftsmuseet som bygd landskap",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hvilken stavkirke står i Kong Oscar IIs samling på Folkemuseet?",
+          "options": [
+            "Borgund stavkirke",
+            "Urnes stavkirke",
+            "Heddal stavkirke",
+            "Gol stavkirke"
+          ],
+          "answer": "Gol stavkirke",
+          "answerIndex": 3,
+          "knowledge": "Kirken fra Gol er del av den historiske bygningssamlingen.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-08",
+          "claim_basis": "Kirken fra Gol er del av den historiske bygningssamlingen.",
+          "id": "norsk_folkemuseum_quiz_08",
+          "quiz_id": "historie_norsk_folkemuseum_set_2_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-oscar"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/kong-oscar-iis-samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Kong Oscar IIs Samling",
+          "explanation": "Kirken fra Gol er del av den historiske bygningssamlingen.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-oscar",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Kong Oscar IIs Samling",
+              "url": "https://norskfolkemuseum.no/kong-oscar-iis-samling",
+              "claim_basis": "Kirken fra Gol er del av den historiske bygningssamlingen.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_kirken_fra_gol_er_del_av_aa6aa56f42",
+          "knowledge_unit_ids": [
+            "ku_historie_kirken_fra_gol_er_del_av_aa6aa56f42"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilket lite bygg i den tidlige friluftssamlingen kom fra Damstredet?",
+          "options": [
+            "DNT-hytta Hovinkoia",
+            "Henrik Wergelands lysthus",
+            "Narvesens Tyrihans-kiosk",
+            "Aalls Terningbekken"
+          ],
+          "answer": "Henrik Wergelands lysthus",
+          "answerIndex": 1,
+          "knowledge": "Lysthuset ble flyttet fra Damstredet i Kristiania.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-15",
+          "claim_basis": "Lysthuset ble flyttet fra Damstredet i Kristiania.",
+          "id": "norsk_folkemuseum_quiz_09",
+          "quiz_id": "historie_norsk_folkemuseum_set_2_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "Museet åpner i 1902",
+          "explanation": "Lysthuset ble flyttet fra Damstredet i Kristiania.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Lysthuset ble flyttet fra Damstredet i Kristiania.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_lysthuset_ble_flyttet_fr_142787d1cb",
+          "knowledge_unit_ids": [
+            "ku_historie_lysthuset_ble_flyttet_fr_142787d1cb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvordan organiserte museet bygdene i den opprinnelige planen for Bygdøy?",
+          "options": [
+            "Tunene skulle organiseres etter eiernes yrkestittel",
+            "Alle hus ble samlet i én bygård",
+            "Alle bygninger skulle representere samme distrikt",
+            "Tun med bygninger som viste forskjellige distrikters byggeskikk"
+          ],
+          "answer": "Tun med bygninger som viste forskjellige distrikters byggeskikk",
+          "answerIndex": 3,
+          "knowledge": "Planen la vekt på regionale bygningstradisjoner i friluftsmuseet.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-17",
+          "claim_basis": "Planen la vekt på regionale bygningstradisjoner i friluftsmuseet.",
+          "id": "norsk_folkemuseum_quiz_10",
+          "quiz_id": "historie_norsk_folkemuseum_set_2_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "Plan for museumsområdet 1898",
+          "explanation": "Planen la vekt på regionale bygningstradisjoner i friluftsmuseet.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Planen la vekt på regionale bygningstradisjoner i friluftsmuseet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_planen_la_vekt_pa_region_ebed0ff798",
+          "knowledge_unit_ids": [
+            "ku_historie_planen_la_vekt_pa_region_ebed0ff798"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken tidligere byggesamling ble en del av Folkemuseet i 1907?",
+          "options": [
+            "Norsk Sjøfartsmuseums båtsamling",
+            "Kunstindustrimuseets tekstilsamling",
+            "Norges Vels landbruksmuseum",
+            "Kong Oscar IIs Samling"
+          ],
+          "answer": "Kong Oscar IIs Samling",
+          "answerIndex": 3,
+          "knowledge": "Kong Oscar IIs Samling, etablert i 1881, ble innlemmet i Norsk Folkemuseum i 1907.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-23",
+          "claim_basis": "Kong Oscar IIs Samling, etablert i 1881, ble innlemmet i Norsk Folkemuseum i 1907.",
+          "id": "norsk_folkemuseum_quiz_11",
+          "quiz_id": "historie_norsk_folkemuseum_set_2_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Om samlingene",
+          "explanation": "Kong Oscar IIs Samling, etablert i 1881, ble innlemmet i Norsk Folkemuseum i 1907.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Kong Oscar IIs Samling, etablert i 1881, ble innlemmet i Norsk Folkemuseum i 1907.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_kong_oscar_iis_samling_e_a0c9e5b78d",
+          "knowledge_unit_ids": [
+            "ku_historie_kong_oscar_iis_samling_e_a0c9e5b78d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva ble «Depotbygningen» rundt det tidlige museumstorget brukt til?",
+          "options": [
+            "Utstilling av ovner",
+            "Administrasjon av samiske lydopptak",
+            "Utstilling av kirkesaker",
+            "Utstilling av framkomstmidler"
+          ],
+          "answer": "Utstilling av framkomstmidler",
+          "answerIndex": 3,
+          "knowledge": "Depotbygningen var et ombygd arbeidsskur og rommet samlingen av framkomstmidler.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-37",
+          "claim_basis": "Depotbygningen var et ombygd arbeidsskur og rommet samlingen av framkomstmidler.",
+          "id": "norsk_folkemuseum_quiz_12",
+          "quiz_id": "historie_norsk_folkemuseum_set_2_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "De første museumsbygningene rundt Torvet",
+          "explanation": "Depotbygningen var et ombygd arbeidsskur og rommet samlingen av framkomstmidler.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Depotbygningen var et ombygd arbeidsskur og rommet samlingen av framkomstmidler.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_depotbygningen_var_et_om_865d53a4ee",
+          "knowledge_unit_ids": [
+            "ku_historie_depotbygningen_var_et_om_865d53a4ee"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var den tidlige bygningen kalt «Kirken» opprinnelig?",
+          "options": [
+            "En original stavkirke fra Gol",
+            "Et nybygd bibliotek fra etterkrigstiden",
+            "En paviljong fra Bergensutstillingen i 1898",
+            "En kopi av Ridehuset ved Akershus"
+          ],
+          "answer": "En paviljong fra Bergensutstillingen i 1898",
+          "answerIndex": 2,
+          "knowledge": "Henrik Bulls paviljong ble flyttet til Folkemuseet og brukt til kirkelig samlingsmateriale.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-38",
+          "claim_basis": "Henrik Bulls paviljong ble flyttet til Folkemuseet og brukt til kirkelig samlingsmateriale.",
+          "id": "norsk_folkemuseum_quiz_13",
+          "quiz_id": "historie_norsk_folkemuseum_set_2_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "De første museumsbygningene rundt Torvet",
+          "explanation": "Henrik Bulls paviljong ble flyttet til Folkemuseet og brukt til kirkelig samlingsmateriale.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Henrik Bulls paviljong ble flyttet til Folkemuseet og brukt til kirkelig samlingsmateriale.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_henrik_bulls_paviljong_b_32c25be634",
+          "knowledge_unit_ids": [
+            "ku_historie_henrik_bulls_paviljong_b_32c25be634"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var det tidligere tilholdsstedet til Aalls bolig Terningbekken?",
+          "options": [
+            "Bogstad gård i Sørkedalen",
+            "Wessels gate 15",
+            "Bygdøynesveien ved Båthallen",
+            "Drammensveien før flytting til museumsområdet"
+          ],
+          "answer": "Drammensveien før flytting til museumsområdet",
+          "answerIndex": 3,
+          "knowledge": "Aall flyttet selv et løkkehus fra Drammensveien til museet og bodde der.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-45",
+          "claim_basis": "Aall flyttet selv et løkkehus fra Drammensveien til museet og bodde der.",
+          "id": "norsk_folkemuseum_quiz_14",
+          "quiz_id": "historie_norsk_folkemuseum_set_2_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "Museet åpner i 1902",
+          "explanation": "Aall flyttet selv et løkkehus fra Drammensveien til museet og bodde der.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Aall flyttet selv et løkkehus fra Drammensveien til museet og bodde der.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_aall_flyttet_selv_et_l_k_1486e68dac",
+          "knowledge_unit_ids": [
+            "ku_historie_aall_flyttet_selv_et_l_k_1486e68dac"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_3",
+      "level": 3,
+      "order": 3,
+      "xp": 50,
+      "title": "Torget, utstillingene og gatehandelen",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hva var utfordringen med å bruke tårnkiosken som telegramkontor?",
+          "options": [
+            "Telegramtjenesten overtok etter avissalget",
+            "Kiosken var ikke innredet for telegrammer fra starten",
+            "Telegramrommet ble den viktigste inntektskilden",
+            "Telegramrommet ble ingen praktisk suksess"
+          ],
+          "answer": "Telegramrommet ble ingen praktisk suksess",
+          "answerIndex": 3,
+          "knowledge": "Det ene siderommet var planlagt for telegramskriving, men løsningen slo ikke an.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-05",
+          "claim_basis": "Det ene siderommet var planlagt for telegramskriving, men løsningen slo ikke an.",
+          "id": "norsk_folkemuseum_quiz_15",
+          "quiz_id": "historie_norsk_folkemuseum_set_3_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-kiosk"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/narvesenkioskene"
+          ],
+          "source_origin": "external",
+          "source_location": "Narvesens tårnkiosk fra Elisenbergveien",
+          "explanation": "Det ene siderommet var planlagt for telegramskriving, men løsningen slo ikke an.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-kiosk",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Narvesenkioskene",
+              "url": "https://norskfolkemuseum.no/narvesenkioskene",
+              "claim_basis": "Det ene siderommet var planlagt for telegramskriving, men løsningen slo ikke an.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_det_ene_siderommet_var_p_054f9096f8",
+          "knowledge_unit_ids": [
+            "ku_historie_det_ene_siderommet_var_p_054f9096f8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva skilte den større Tyrihans-kiosken fra tårnkiosken?",
+          "options": [
+            "En mer romslig løsning med nyklassisistisk preg",
+            "En automat uten plass til avisselger",
+            "En konstruksjon som var et sjøgående fartøy",
+            "Et middelaldersk tårn uten ekspedisjonsluke"
+          ],
+          "answer": "En mer romslig løsning med nyklassisistisk preg",
+          "answerIndex": 0,
+          "knowledge": "De to kioskgenerasjonene viser endring i arbeidsform og arkitektur.",
+          "difficulty": 2,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-11",
+          "claim_basis": "De to kioskgenerasjonene viser endring i arbeidsform og arkitektur.",
+          "id": "norsk_folkemuseum_quiz_16",
+          "quiz_id": "historie_norsk_folkemuseum_set_3_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-kiosk"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/narvesenkioskene"
+          ],
+          "source_origin": "external",
+          "source_location": "Narvesenkiosken Tyrihans",
+          "explanation": "De to kioskgenerasjonene viser endring i arbeidsform og arkitektur.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-kiosk",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Narvesenkioskene",
+              "url": "https://norskfolkemuseum.no/narvesenkioskene",
+              "claim_basis": "De to kioskgenerasjonene viser endring i arbeidsform og arkitektur.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_de_to_kioskgenerasjonene_91b4c08a13",
+          "knowledge_unit_ids": [
+            "ku_historie_de_to_kioskgenerasjonene_91b4c08a13"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken aktivitet er tårnkioskens to ekspedisjonsluker et konkret spor etter?",
+          "options": [
+            "Søm av klær på loftet",
+            "Matlaging over åpen ild",
+            "Salg til kunder fra mer enn én side",
+            "Fortøyning av småbåter"
+          ],
+          "answer": "Salg til kunder fra mer enn én side",
+          "answerIndex": 2,
+          "knowledge": "Lukene organiserte møtet mellom avisselgeren og folk ute i gaten.",
+          "difficulty": 2,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-12",
+          "claim_basis": "Lukene organiserte møtet mellom avisselgeren og folk ute i gaten.",
+          "id": "norsk_folkemuseum_quiz_17",
+          "quiz_id": "historie_norsk_folkemuseum_set_3_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-kiosk"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/narvesenkioskene"
+          ],
+          "source_origin": "external",
+          "source_location": "Narvesens tårnkiosk fra Elisenbergveien",
+          "explanation": "Lukene organiserte møtet mellom avisselgeren og folk ute i gaten.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-kiosk",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Narvesenkioskene",
+              "url": "https://norskfolkemuseum.no/narvesenkioskene",
+              "claim_basis": "Lukene organiserte møtet mellom avisselgeren og folk ute i gaten.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_lukene_organiserte_m_tet_cb4efa4adb",
+          "knowledge_unit_ids": [
+            "ku_historie_lukene_organiserte_m_tet_cb4efa4adb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva representerte første «Bygderum»-utstilling i Ridehuset?",
+          "options": [
+            "Et katalogisert lager for skipsmodeller",
+            "Gjenstander fra ulike norske dalfører, ordnet distriktsvis",
+            "En eneste komplett bygård fra hovedstaden",
+            "Skiftende utstillinger av moderne byplaner"
+          ],
+          "answer": "Gjenstander fra ulike norske dalfører, ordnet distriktsvis",
+          "answerIndex": 1,
+          "knowledge": "Ridehusets første etasje skilte distriktsordnede bygdemiljøer fra tidsrom med bypregede gjenstander.",
+          "difficulty": 2,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-35",
+          "claim_basis": "Ridehusets første etasje skilte distriktsordnede bygdemiljøer fra tidsrom med bypregede gjenstander.",
+          "id": "norsk_folkemuseum_quiz_18",
+          "quiz_id": "historie_norsk_folkemuseum_set_3_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "De første museumsbygningene rundt Torvet",
+          "explanation": "Ridehusets første etasje skilte distriktsordnede bygdemiljøer fra tidsrom med bypregede gjenstander.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Ridehusets første etasje skilte distriktsordnede bygdemiljøer fra tidsrom med bypregede gjenstander.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_ridehusets_f_rste_etasje_b440c1420f",
+          "knowledge_unit_ids": [
+            "ku_historie_ridehusets_f_rste_etasje_b440c1420f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvordan var «Tidsværelsene» i Ridehuset organisert?",
+          "options": [
+            "Gjenstander fra bymiljøer ordnet etter stilhistorie",
+            "Arkeologiske båtfunn ordnet etter funnsted",
+            "Gårdstun ordnet etter terrengtype",
+            "Gjenstander ordnet bare etter materialtype"
+          ],
+          "answer": "Gjenstander fra bymiljøer ordnet etter stilhistorie",
+          "answerIndex": 0,
+          "knowledge": "Tidens stiluttrykk og bypreg var det sentrale ordningsprinsippet for Tidsværelsene.",
+          "difficulty": 2,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-36",
+          "claim_basis": "Tidens stiluttrykk og bypreg var det sentrale ordningsprinsippet for Tidsværelsene.",
+          "id": "norsk_folkemuseum_quiz_19",
+          "quiz_id": "historie_norsk_folkemuseum_set_3_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "De første museumsbygningene rundt Torvet",
+          "explanation": "Tidens stiluttrykk og bypreg var det sentrale ordningsprinsippet for Tidsværelsene.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Tidens stiluttrykk og bypreg var det sentrale ordningsprinsippet for Tidsværelsene.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_tidens_stiluttrykk_og_by_5dbbaa2315",
+          "knowledge_unit_ids": [
+            "ku_historie_tidens_stiluttrykk_og_by_5dbbaa2315"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken gjenstandsgruppe hadde et eget utstillingsrom i Vagtgangen?",
+          "options": [
+            "Ovner",
+            "Bunader fra Hallingdal",
+            "Skipsmodeller",
+            "Arkeologiske myntfunn"
+          ],
+          "answer": "Ovner",
+          "answerIndex": 0,
+          "knowledge": "Vagtgangen ble brukt som utstillingslokale for ovnssamlingen.",
+          "difficulty": 2,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-39",
+          "claim_basis": "Vagtgangen ble brukt som utstillingslokale for ovnssamlingen.",
+          "id": "norsk_folkemuseum_quiz_20",
+          "quiz_id": "historie_norsk_folkemuseum_set_3_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "De første museumsbygningene rundt Torvet",
+          "explanation": "Vagtgangen ble brukt som utstillingslokale for ovnssamlingen.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Vagtgangen ble brukt som utstillingslokale for ovnssamlingen.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_vagtgangen_ble_brukt_som_ec9f9d8670",
+          "knowledge_unit_ids": [
+            "ku_historie_vagtgangen_ble_brukt_som_ec9f9d8670"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken av de to kiosktypene ble laget først av Narvesens eget kioskkompani for Kristiania?",
+          "options": [
+            "Tårnkioskmodellen tegnet av Jørgen Haslef Berner",
+            "Tyrihans-modellen fra mellomkrigstiden",
+            "En nyklassisistisk teglkiosk fra 1930-årene",
+            "Et kioskbodsegment opprinnelig i Wessels gate 15"
+          ],
+          "answer": "Tårnkioskmodellen tegnet av Jørgen Haslef Berner",
+          "answerIndex": 0,
+          "knowledge": "Museet identifiserer tårnkioskmodellen som den første kompagniet produserte for utplassering i Kristiania; den bevarte kiosken er fra 1910.",
+          "difficulty": 3,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-54",
+          "claim_basis": "Museet identifiserer tårnkioskmodellen som den første kompagniet produserte for utplassering i Kristiania; den bevarte kiosken er fra 1910.",
+          "id": "norsk_folkemuseum_quiz_21",
+          "quiz_id": "historie_norsk_folkemuseum_set_3_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-kiosk"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/narvesenkioskene"
+          ],
+          "source_origin": "external",
+          "source_location": "Narvesens tårnkiosk fra Elisenbergveien",
+          "explanation": "Museet identifiserer tårnkioskmodellen som den første kompagniet produserte for utplassering i Kristiania; den bevarte kiosken er fra 1910.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-kiosk",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Narvesenkioskene",
+              "url": "https://norskfolkemuseum.no/narvesenkioskene",
+              "claim_basis": "Museet identifiserer tårnkioskmodellen som den første kompagniet produserte for utplassering i Kristiania; den bevarte kiosken er fra 1910.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_identifiserer_tar_7a0a96187d",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_identifiserer_tar_7a0a96187d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_4",
+      "level": 4,
+      "order": 4,
+      "xp": 50,
+      "title": "Bolig og hverdagsliv i Wessels gate",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hvorfor er Wessels gate 15 så egnet til å sammenligne boligliv?",
+          "options": [
+            "Leilighetene er valgt for å illustrere den samme perioden",
+            "De ulike periodeinnredningene viser skiftende levekår",
+            "Leilighetene viser bare borgerskapets boliginnredning i 1870-årene",
+            "Gården er et uendret interiør fra oppføringsåret"
+          ],
+          "answer": "De ulike periodeinnredningene viser skiftende levekår",
+          "answerIndex": 1,
+          "knowledge": "Gården rommer miljøer fra ulike epoker og sosiale grupper i et samlet bygg.",
+          "difficulty": 1,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-04",
+          "claim_basis": "Gården rommer miljøer fra ulike epoker og sosiale grupper i et samlet bygg.",
+          "id": "norsk_folkemuseum_quiz_22",
+          "quiz_id": "historie_norsk_folkemuseum_set_4_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-wessels"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en/the-apartment-building"
+          ],
+          "source_origin": "external",
+          "source_location": "The Apartment Building; The Apartments",
+          "explanation": "Gården rommer miljøer fra ulike epoker og sosiale grupper i et samlet bygg.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-wessels",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – The Apartment Building",
+              "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+              "claim_basis": "Gården rommer miljøer fra ulike epoker og sosiale grupper i et samlet bygg.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_garden_rommer_milj_er_fr_9c38aee7f5",
+          "knowledge_unit_ids": [
+            "ku_historie_garden_rommer_milj_er_fr_9c38aee7f5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva kan en leilighet fra 1950 og en fra 1965 vise som en fasade alene ikke viser?",
+          "options": [
+            "Endringer i hverdagsliv og bruk av rom",
+            "At alle familier levde helt likt",
+            "Eksakt hvem som bygde alle husene i Oslo",
+            "Hvilken bergart som finnes under Bygdøy"
+          ],
+          "answer": "Endringer i hverdagsliv og bruk av rom",
+          "answerIndex": 0,
+          "knowledge": "Møbler, interiør og rombruk gir kilder til sosialhistorie.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-13",
+          "claim_basis": "Møbler, interiør og rombruk gir kilder til sosialhistorie.",
+          "id": "norsk_folkemuseum_quiz_23",
+          "quiz_id": "historie_norsk_folkemuseum_set_4_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-wessels"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en/the-apartment-building"
+          ],
+          "source_origin": "external",
+          "source_location": "The Apartment Building; The Apartments",
+          "explanation": "Møbler, interiør og rombruk gir kilder til sosialhistorie.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-wessels",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – The Apartment Building",
+              "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+              "claim_basis": "Møbler, interiør og rombruk gir kilder til sosialhistorie.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_m_bler_interi_r_og_rombr_c336684308",
+          "knowledge_unit_ids": [
+            "ku_historie_m_bler_interi_r_og_rombr_c336684308"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva må en historisk tolkning av en innredet museumsleilighet skille mellom?",
+          "options": [
+            "Billettsalg og togavganger",
+            "Fasade og fjorddybde",
+            "Besøksrute og personens fødselsdag",
+            "Historisk inventar og museets tolkning av perioden"
+          ],
+          "answer": "Historisk inventar og museets tolkning av perioden",
+          "answerIndex": 3,
+          "knowledge": "Innredningen er en faglig formidling; den er ikke i seg selv et urørt øyeblikk fra fortiden.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-19",
+          "claim_basis": "Innredningen er en faglig formidling; den er ikke i seg selv et urørt øyeblikk fra fortiden.",
+          "id": "norsk_folkemuseum_quiz_24",
+          "quiz_id": "historie_norsk_folkemuseum_set_4_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-wessels"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en/the-apartment-building"
+          ],
+          "source_origin": "external",
+          "source_location": "The Apartment Building; The Apartments",
+          "explanation": "Innredningen er en faglig formidling; den er ikke i seg selv et urørt øyeblikk fra fortiden.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-wessels",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – The Apartment Building",
+              "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+              "claim_basis": "Innredningen er en faglig formidling; den er ikke i seg selv et urørt øyeblikk fra fortiden.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_museums_og_samlingsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_innredningen_er_en_fagli_6db812201b",
+          "knowledge_unit_ids": [
+            "ku_historie_innredningen_er_en_fagli_6db812201b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hvilken boligtype var Wessels gate 15 representativ for ved oppføringen?",
+          "options": [
+            "En moderne etterkrigsblokk i drabantbyen",
+            "En enkeltstående trevilla på Bygdøy",
+            "En murgård fra eldre boligstrøk i Oslo",
+            "Et gårdstun fra Telemark"
+          ],
+          "answer": "En murgård fra eldre boligstrøk i Oslo",
+          "answerIndex": 2,
+          "knowledge": "Museet skildrer gården som typisk for eldre bymessige boligkvartaler.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-26",
+          "claim_basis": "Museet skildrer gården som typisk for eldre bymessige boligkvartaler.",
+          "id": "norsk_folkemuseum_quiz_25",
+          "quiz_id": "historie_norsk_folkemuseum_set_4_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-wessels"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en/the-apartment-building"
+          ],
+          "source_origin": "external",
+          "source_location": "The Apartment Building; The Apartments",
+          "explanation": "Museet skildrer gården som typisk for eldre bymessige boligkvartaler.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-wessels",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – The Apartment Building",
+              "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+              "claim_basis": "Museet skildrer gården som typisk for eldre bymessige boligkvartaler.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_skildrer_garden_s_e4e6014de0",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_skildrer_garden_s_e4e6014de0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "I hvilken periodeinnredning møter man en førstegenerasjons innvandrerfamilie fra Pakistan?",
+          "options": [
+            "Hjemmet fra 2002",
+            "Hjemmet fra 1905",
+            "Arkitekthjemmet fra 1979",
+            "Studenthybelen fra 1982"
+          ],
+          "answer": "Hjemmet fra 2002",
+          "answerIndex": 0,
+          "knowledge": "Utstillingens hjem fra 2002 omhandler en norsk-pakistansk familie.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-27",
+          "claim_basis": "Utstillingens hjem fra 2002 omhandler en norsk-pakistansk familie.",
+          "id": "norsk_folkemuseum_quiz_26",
+          "quiz_id": "historie_norsk_folkemuseum_set_4_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-wessels"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en/the-apartment-building"
+          ],
+          "source_origin": "external",
+          "source_location": "The Apartment Building; The Apartments",
+          "explanation": "Utstillingens hjem fra 2002 omhandler en norsk-pakistansk familie.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-wessels",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – The Apartment Building",
+              "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+              "claim_basis": "Utstillingens hjem fra 2002 omhandler en norsk-pakistansk familie.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_utstillingens_hjem_fra_2_2a34699b41",
+          "knowledge_unit_ids": [
+            "ku_historie_utstillingens_hjem_fra_2_2a34699b41"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva er et særtrekk ved hjemmet fra 1905 i Wessels gate-utstillingen?",
+          "options": [
+            "En studenthybel preget av 1980-årene",
+            "Kombinasjon av jugendstil, tradisjonelt håndverk og dragestil",
+            "Teakmøbler og familiens fjernsyn",
+            "Funksjonalistisk innredning fra 1930-årene"
+          ],
+          "answer": "Kombinasjon av jugendstil, tradisjonelt håndverk og dragestil",
+          "answerIndex": 1,
+          "knowledge": "Museets innredning fra 1905 viser møtet mellom nye stilidealer og eldre håndverk.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-28",
+          "claim_basis": "Museets innredning fra 1905 viser møtet mellom nye stilidealer og eldre håndverk.",
+          "id": "norsk_folkemuseum_quiz_27",
+          "quiz_id": "historie_norsk_folkemuseum_set_4_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-wessels"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en/the-apartment-building"
+          ],
+          "source_origin": "external",
+          "source_location": "The Apartment Building; The Apartments",
+          "explanation": "Museets innredning fra 1905 viser møtet mellom nye stilidealer og eldre håndverk.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-wessels",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – The Apartment Building",
+              "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+              "claim_basis": "Museets innredning fra 1905 viser møtet mellom nye stilidealer og eldre håndverk.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museets_innredning_fra_1_dd98066ac3",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_innredning_fra_1_dd98066ac3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilket byggemateriale er sentralt når museet omtaler gården fra Wessels gate som en typisk bybolig?",
+          "options": [
+            "Laftet tømmer som gårdstunets hovedtype",
+            "Murstein",
+            "Klinkbygde båtbord",
+            "Stålrammer fra et moderne kontorbygg"
+          ],
+          "answer": "Murstein",
+          "answerIndex": 1,
+          "knowledge": "Wessels gate 15 var en treetasjes murgård i det eldre Oslo.",
+          "difficulty": 3,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-52",
+          "claim_basis": "Wessels gate 15 var en treetasjes murgård i det eldre Oslo.",
+          "id": "norsk_folkemuseum_quiz_28",
+          "quiz_id": "historie_norsk_folkemuseum_set_4_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-wessels"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en/the-apartment-building"
+          ],
+          "source_origin": "external",
+          "source_location": "The Apartment Building; The Apartments",
+          "explanation": "Wessels gate 15 var en treetasjes murgård i det eldre Oslo.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-wessels",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – The Apartment Building",
+              "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+              "claim_basis": "Wessels gate 15 var en treetasjes murgård i det eldre Oslo.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_wessels_gate_15_var_en_t_f4268277b6",
+          "knowledge_unit_ids": [
+            "ku_historie_wessels_gate_15_var_en_t_f4268277b6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_5",
+      "level": 5,
+      "order": 5,
+      "xp": 50,
+      "title": "Sosial historie og faglig utvidelse",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hvilket tema skulle museet ta mer systematisk inn etter krigen?",
+          "options": [
+            "Moderne passasjerflys cockpitutstyr",
+            "Kun aristokratiske jaktvåpen",
+            "Konkurranser mellom seilskip",
+            "Arbeideres og husmenns levekår"
+          ],
+          "answer": "Arbeideres og husmenns levekår",
+          "answerIndex": 3,
+          "knowledge": "Museets faglige perspektiv ble utvidet til flere gruppers erfaringer.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-14",
+          "claim_basis": "Museets faglige perspektiv ble utvidet til flere gruppers erfaringer.",
+          "id": "norsk_folkemuseum_quiz_29",
+          "quiz_id": "historie_norsk_folkemuseum_set_5_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Innsamling og forskning; Husmannsplassen",
+          "explanation": "Museets faglige perspektiv ble utvidet til flere gruppers erfaringer.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "Museets faglige perspektiv ble utvidet til flere gruppers erfaringer.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museets_faglige_perspekt_828eb6435b",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_faglige_perspekt_828eb6435b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken avdeling ved Folkemuseet arbeidet med arbeiderminner fra 1950?",
+          "options": [
+            "Avdeling for Arbeiderminner",
+            "Bibliotekets kartavdeling",
+            "En avdeling for polarhistoriske ekspedisjoner",
+            "Båthallen for tradisjonsbåter"
+          ],
+          "answer": "Avdeling for Arbeiderminner",
+          "answerIndex": 0,
+          "knowledge": "Arbeiderminnene ble et systematisk prosjekt for å dokumentere arbeid og levekår.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-29",
+          "claim_basis": "Arbeiderminnene ble et systematisk prosjekt for å dokumentere arbeid og levekår.",
+          "id": "norsk_folkemuseum_quiz_30",
+          "quiz_id": "historie_norsk_folkemuseum_set_5_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Innsamling og forskning; Husmannsplassen",
+          "explanation": "Arbeiderminnene ble et systematisk prosjekt for å dokumentere arbeid og levekår.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "Arbeiderminnene ble et systematisk prosjekt for å dokumentere arbeid og levekår.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_arbeiderminnene_ble_et_s_bcd297f0f2",
+          "knowledge_unit_ids": [
+            "ku_historie_arbeiderminnene_ble_et_s_bcd297f0f2"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var viktig med de fem flyttede husene fra Enerhaugen?",
+          "options": [
+            "Arbeiderklassens byboliger fikk en plass i friluftsmuseet",
+            "Husene viste bare gårdshushold fra middelalderen",
+            "Museet erstattet hele Gamlebyen med nye kontorbygg",
+            "De ble bygget til museumsbruk uten tidligere byhistorie"
+          ],
+          "answer": "Arbeiderklassens byboliger fikk en plass i friluftsmuseet",
+          "answerIndex": 0,
+          "knowledge": "De små boligene utvidet hvilke samfunnslag museet dokumenterte.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-30",
+          "claim_basis": "De små boligene utvidet hvilke samfunnslag museet dokumenterte.",
+          "id": "norsk_folkemuseum_quiz_31",
+          "quiz_id": "historie_norsk_folkemuseum_set_5_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Enerhaugen",
+          "explanation": "De små boligene utvidet hvilke samfunnslag museet dokumenterte.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "De små boligene utvidet hvilke samfunnslag museet dokumenterte.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_de_sma_boligene_utvidet__c58bca2605",
+          "knowledge_unit_ids": [
+            "ku_historie_de_sma_boligene_utvidet__c58bca2605"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva gjorde museet med Husmannsplassen i 1952?",
+          "options": [
+            "Flyttet hele anlegget til en bydel utenfor Bygdøy",
+            "Omgjorde den til et aviskioskkompleks",
+            "Fjernet alle bygningene for å lage en park",
+            "Supplerte den eksisterende stua med flere uthus"
+          ],
+          "answer": "Supplerte den eksisterende stua med flere uthus",
+          "answerIndex": 3,
+          "knowledge": "Det ble satt opp stabbur, fjøs og løe slik at husmannsplassen fremstod som et mer samlet miljø.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-31",
+          "claim_basis": "Det ble satt opp stabbur, fjøs og løe slik at husmannsplassen fremstod som et mer samlet miljø.",
+          "id": "norsk_folkemuseum_quiz_32",
+          "quiz_id": "historie_norsk_folkemuseum_set_5_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Husmannsplassen",
+          "explanation": "Det ble satt opp stabbur, fjøs og løe slik at husmannsplassen fremstod som et mer samlet miljø.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "Det ble satt opp stabbur, fjøs og løe slik at husmannsplassen fremstod som et mer samlet miljø.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_det_ble_satt_opp_stabbur_d590e1e613",
+          "knowledge_unit_ids": [
+            "ku_historie_det_ble_satt_opp_stabbur_d590e1e613"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var et viktig tegn på publikumsformidling i etterkrigstiden?",
+          "options": [
+            "En samling stengt for publikum permanent",
+            "Overgang til et rent digitalt museum uten gjenstander",
+            "Utvidet skoletjeneste og demonstrasjoner av ferdigheter",
+            "Avvikling av museets folkeopplysning"
+          ],
+          "answer": "Utvidet skoletjeneste og demonstrasjoner av ferdigheter",
+          "answerIndex": 2,
+          "knowledge": "Museets historikk fremhever flere nye formidlingstilbud, inkludert skoletjeneste og levende aktiviteter.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-34",
+          "claim_basis": "Museets historikk fremhever flere nye formidlingstilbud, inkludert skoletjeneste og levende aktiviteter.",
+          "id": "norsk_folkemuseum_quiz_33",
+          "quiz_id": "historie_norsk_folkemuseum_set_5_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Publikum- og skoletjeneste",
+          "explanation": "Museets historikk fremhever flere nye formidlingstilbud, inkludert skoletjeneste og levende aktiviteter.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "Museets historikk fremhever flere nye formidlingstilbud, inkludert skoletjeneste og levende aktiviteter.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museets_historikk_fremhe_66af3d789f",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_historikk_fremhe_66af3d789f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var utgangspunktet for Aagot Noss’ undersøkelse i Hallingdal?",
+          "options": [
+            "En undersøkelse av moderne skipsuniformer",
+            "Feltarbeid med drakter bevart hos folk",
+            "Kjøp av en samling uten dokumentasjon på utenlandsk auksjon",
+            "Kartlegging av kun tekstiler som allerede var i museumsbutikken"
+          ],
+          "answer": "Feltarbeid med drakter bevart hos folk",
+          "answerIndex": 1,
+          "knowledge": "Hun søkte fram draktmateriale i gårder og hjem og bygde kunnskap gjennom feltarbeid.",
+          "difficulty": 2,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-48",
+          "claim_basis": "Hun søkte fram draktmateriale i gårder og hjem og bygde kunnskap gjennom feltarbeid.",
+          "id": "norsk_folkemuseum_quiz_34",
+          "quiz_id": "historie_norsk_folkemuseum_set_5_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Folkedraktundersøkelsene",
+          "explanation": "Hun søkte fram draktmateriale i gårder og hjem og bygde kunnskap gjennom feltarbeid.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "Hun søkte fram draktmateriale i gårder og hjem og bygde kunnskap gjennom feltarbeid.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_hun_s_kte_fram_draktmate_91bda1d835",
+          "knowledge_unit_ids": [
+            "ku_historie_hun_s_kte_fram_draktmate_91bda1d835"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva bør en kildekritisk lesning av eldre draktutstillinger ta hensyn til?",
+          "options": [
+            "At nyere utstillingsvalg automatisk er samtidige originalkilder",
+            "Både plagg, lokal bruk og museets utvalg og kategorisering",
+            "Bare etikettens dato uten sammenheng",
+            "At alle plagg i et område nødvendigvis var ens"
+          ],
+          "answer": "Både plagg, lokal bruk og museets utvalg og kategorisering",
+          "answerIndex": 1,
+          "knowledge": "Draktforskning og utstillinger bygger på valg, dokumentasjon og tolkning av innsamlet materiale.",
+          "difficulty": 3,
+          "emne_id": "em_his_sosialhistorie_hverdagsliv",
+          "claim_id": "norsk_folkemuseum-learning-51",
+          "claim_basis": "Draktforskning og utstillinger bygger på valg, dokumentasjon og tolkning av innsamlet materiale.",
+          "id": "norsk_folkemuseum_quiz_35",
+          "quiz_id": "historie_norsk_folkemuseum_set_5_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Folkedraktundersøkelsene",
+          "explanation": "Draktforskning og utstillinger bygger på valg, dokumentasjon og tolkning av innsamlet materiale.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "Draktforskning og utstillinger bygger på valg, dokumentasjon og tolkning av innsamlet materiale.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kildekritikk",
+          "primary_knowledge_unit_id": "ku_historie_draktforskning_og_utstil_d915c2f89b",
+          "knowledge_unit_ids": [
+            "ku_historie_draktforskning_og_utstil_d915c2f89b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_6",
+      "level": 6,
+      "order": 6,
+      "xp": 50,
+      "title": "Kilder, kataloger og immateriell kulturarv",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hva kan spørrelister og intervjuer supplere ved en museumsgjenstand?",
+          "options": [
+            "En sikker datering av alle gjenstander uten katalogdata",
+            "Kunnskap om bruk, vaner og erfaringer",
+            "En nøyaktig kjemisk analyse av materialet uten fysisk undersøkelse",
+            "Et komplett register over alle tidligere eiere fra bare ett intervju"
+          ],
+          "answer": "Kunnskap om bruk, vaner og erfaringer",
+          "answerIndex": 1,
+          "knowledge": "Fortellinger og dokumentasjon kan utdype betydningen til ting som er bevart.",
+          "difficulty": 1,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "norsk_folkemuseum-learning-06",
+          "claim_basis": "Fortellinger og dokumentasjon kan utdype betydningen til ting som er bevart.",
+          "id": "norsk_folkemuseum_quiz_36",
+          "quiz_id": "historie_norsk_folkemuseum_set_6_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Om samlingene; Norsk Etnologisk Granskning",
+          "explanation": "Fortellinger og dokumentasjon kan utdype betydningen til ting som er bevart.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Fortellinger og dokumentasjon kan utdype betydningen til ting som er bevart.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fortellinger_og_dokument_61f2eeeb7d",
+          "knowledge_unit_ids": [
+            "ku_historie_fortellinger_og_dokument_61f2eeeb7d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken kildetype kan brukes for å kontrollere opphavet til en bestemt museumsgjenstand?",
+          "options": [
+            "En ukildet påstand i et spill",
+            "En generell reklameplakat uten objektinformasjon",
+            "Museets samlingskatalog og registrerte proveniens",
+            "Billettprisen på en vilkårlig dag"
+          ],
+          "answer": "Museets samlingskatalog og registrerte proveniens",
+          "answerIndex": 2,
+          "knowledge": "Registrering og kataloginformasjon knytter en gjenstand til opphav og dokumentasjon.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "norsk_folkemuseum-learning-18",
+          "claim_basis": "Registrering og kataloginformasjon knytter en gjenstand til opphav og dokumentasjon.",
+          "id": "norsk_folkemuseum_quiz_37",
+          "quiz_id": "historie_norsk_folkemuseum_set_6_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Digitale ressurser; DigitaltMuseum",
+          "explanation": "Registrering og kataloginformasjon knytter en gjenstand til opphav og dokumentasjon.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Registrering og kataloginformasjon knytter en gjenstand til opphav og dokumentasjon.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kildekritikk",
+          "primary_knowledge_unit_id": "ku_historie_registrering_og_katalogi_e71607306d",
+          "knowledge_unit_ids": [
+            "ku_historie_registrering_og_katalogi_e71607306d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hvilken organisert innsamling sikrer kunnskap om immateriell kulturarv?",
+          "options": [
+            "Norsk kunstindustrimuseums byggetegningsarkiv",
+            "Norsk skipsregister",
+            "Oslo Byarkivs adressebokprosjekt",
+            "Norsk Etnologisk Granskning"
+          ],
+          "answer": "Norsk Etnologisk Granskning",
+          "answerIndex": 3,
+          "knowledge": "Norsk Etnologisk Granskning samler blant annet intervjuer, svar på spørrelister og annet dokumentasjonsmateriale.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "norsk_folkemuseum-learning-21",
+          "claim_basis": "Norsk Etnologisk Granskning samler blant annet intervjuer, svar på spørrelister og annet dokumentasjonsmateriale.",
+          "id": "norsk_folkemuseum_quiz_38",
+          "quiz_id": "historie_norsk_folkemuseum_set_6_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Om samlingene; Norsk Etnologisk Granskning",
+          "explanation": "Norsk Etnologisk Granskning samler blant annet intervjuer, svar på spørrelister og annet dokumentasjonsmateriale.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Norsk Etnologisk Granskning samler blant annet intervjuer, svar på spørrelister og annet dokumentasjonsmateriale.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_norsk_etnologisk_granskn_0d2cbd880b",
+          "knowledge_unit_ids": [
+            "ku_historie_norsk_etnologisk_granskn_0d2cbd880b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva kan film og lyd fra museets samlinger belyse som en murvegg ikke alene viser?",
+          "options": [
+            "Kulturhistorisk verdi uten annen kildekritikk",
+            "Mursteinens nøyaktige produksjonssted i alle tilfeller",
+            "Språk, fortellinger og praksis",
+            "Eksakte mål på hver enkelt museumsgjenstand"
+          ],
+          "answer": "Språk, fortellinger og praksis",
+          "answerIndex": 2,
+          "knowledge": "Lyd og film kan bevare kunnskap om uttrykk og praksiser som ikke lagres i selve bygningen.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "norsk_folkemuseum-learning-22",
+          "claim_basis": "Lyd og film kan bevare kunnskap om uttrykk og praksiser som ikke lagres i selve bygningen.",
+          "id": "norsk_folkemuseum_quiz_39",
+          "quiz_id": "historie_norsk_folkemuseum_set_6_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Om samlingene; Norsk Etnologisk Granskning",
+          "explanation": "Lyd og film kan bevare kunnskap om uttrykk og praksiser som ikke lagres i selve bygningen.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Lyd og film kan bevare kunnskap om uttrykk og praksiser som ikke lagres i selve bygningen.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_lyd_og_film_kan_bevare_k_6fcf33faef",
+          "knowledge_unit_ids": [
+            "ku_historie_lyd_og_film_kan_bevare_k_6fcf33faef"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva betyr at museet fikk en samling som depositum?",
+          "options": [
+            "Alle gjenstandene ble nødvendigvis produsert på Bygdøy",
+            "Samlingen er lånt til ubestemt bruk uten avtale",
+            "Museet forvalter den under en ordning med en annen institusjon",
+            "Museet har kjøpt alle gjenstandene på auksjon"
+          ],
+          "answer": "Museet forvalter den under en ordning med en annen institusjon",
+          "answerIndex": 2,
+          "knowledge": "Samlinger kan være deponert eller overført fra andre institusjoner; proveniens og eierskap må skjelnes.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "norsk_folkemuseum-learning-24",
+          "claim_basis": "Samlinger kan være deponert eller overført fra andre institusjoner; proveniens og eierskap må skjelnes.",
+          "id": "norsk_folkemuseum_quiz_40",
+          "quiz_id": "historie_norsk_folkemuseum_set_6_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "concept",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Om samlingene",
+          "explanation": "Samlinger kan være deponert eller overført fra andre institusjoner; proveniens og eierskap må skjelnes.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Samlinger kan være deponert eller overført fra andre institusjoner; proveniens og eierskap må skjelnes.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_samlinger_kan_v_re_depon_acb1040718",
+          "knowledge_unit_ids": [
+            "ku_historie_samlinger_kan_v_re_depon_acb1040718"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva skiller et innsamlet fotografi fra en gjenstand i samlingskatalogen?",
+          "options": [
+            "Et fotografi er aldri historisk kilde",
+            "En gjenstand har ikke noe dokumenterbart opphav",
+            "Fotografiet kan gi visuell dokumentasjon av miljø og bruk",
+            "Et fotografi kan ikke katalogiseres"
+          ],
+          "answer": "Fotografiet kan gi visuell dokumentasjon av miljø og bruk",
+          "answerIndex": 2,
+          "knowledge": "Museets foto- og gjenstandssamlinger utfyller hverandre som kilder.",
+          "difficulty": 2,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "norsk_folkemuseum-learning-25",
+          "claim_basis": "Museets foto- og gjenstandssamlinger utfyller hverandre som kilder.",
+          "id": "norsk_folkemuseum_quiz_41",
+          "quiz_id": "historie_norsk_folkemuseum_set_6_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Digitale ressurser; DigitaltMuseum",
+          "explanation": "Museets foto- og gjenstandssamlinger utfyller hverandre som kilder.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Museets foto- og gjenstandssamlinger utfyller hverandre som kilder.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_visuell_kildekritikk",
+          "primary_knowledge_unit_id": "ku_historie_museets_foto_og_gjenstan_0c092eef5a",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_foto_og_gjenstan_0c092eef5a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva bidrar prosjektet Minner.no med i museets virksomhet?",
+          "options": [
+            "En digital kanal for innsamling av immateriell kulturarv",
+            "Et verktøy for å bygge kopier av alle historiske hus",
+            "Et arkiv for kun maritime fartøysertifikater",
+            "Et adgangssystem for reserverte fysiske besøk"
+          ],
+          "answer": "En digital kanal for innsamling av immateriell kulturarv",
+          "answerIndex": 0,
+          "knowledge": "Minner.no er et digitalt innsamlingsinitiativ for fortellinger og annet kulturarvsmateriale.",
+          "difficulty": 3,
+          "emne_id": "em_his_kildekritikk_arkiv_spor",
+          "claim_id": "norsk_folkemuseum-learning-50",
+          "claim_basis": "Minner.no er et digitalt innsamlingsinitiativ for fortellinger og annet kulturarvsmateriale.",
+          "id": "norsk_folkemuseum_quiz_42",
+          "quiz_id": "historie_norsk_folkemuseum_set_6_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Om samlingene; Norsk Etnologisk Granskning",
+          "explanation": "Minner.no er et digitalt innsamlingsinitiativ for fortellinger og annet kulturarvsmateriale.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Minner.no er et digitalt innsamlingsinitiativ for fortellinger og annet kulturarvsmateriale.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_minner_no_er_et_digitalt_e21ae29ead",
+          "knowledge_unit_ids": [
+            "ku_historie_minner_no_er_et_digitalt_e21ae29ead"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_7",
+      "level": 7,
+      "order": 7,
+      "xp": 50,
+      "title": "Utstillingsvalg, samlingshistorie og kildekritikk",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hva er den viktigste kildemessige forskjellen mellom museumsgate og historisk gatefoto?",
+          "options": [
+            "Museumsgaten er en nyere sammenstilling av historiske miljøer",
+            "Historiske gatefoto må alltid være av en rekonstruert utstilling",
+            "Museumsfotografiet dokumenterer nødvendigvis husenes opprinnelige bruk",
+            "Museumsgaten viser alle hus på opprinnelig adresse"
+          ],
+          "answer": "Museumsgaten er en nyere sammenstilling av historiske miljøer",
+          "answerIndex": 0,
+          "knowledge": "Bilder av en museal sammenstilling dokumenterer også museets egne valg.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-09",
+          "claim_basis": "Bilder av en museal sammenstilling dokumenterer også museets egne valg.",
+          "id": "norsk_folkemuseum_quiz_43",
+          "quiz_id": "historie_norsk_folkemuseum_set_7_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "Plan for museumsområdet 1898",
+          "explanation": "Bilder av en museal sammenstilling dokumenterer også museets egne valg.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Bilder av en museal sammenstilling dokumenterer også museets egne valg.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_museums_og_samlingsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_bilder_av_en_museal_samm_8af5b5420c",
+          "knowledge_unit_ids": [
+            "ku_historie_bilder_av_en_museal_samm_8af5b5420c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva var et formål med Aalls årlige særutstillinger?",
+          "options": [
+            "Avslutte samarbeidet med eksterne samlere",
+            "Undersøke et bestemt kulturhistorisk spørsmål og fornye tilbudet",
+            "Vise bare gjenstander som museet allerede eide",
+            "Erstatte all fast samlingsforvaltning"
+          ],
+          "answer": "Undersøke et bestemt kulturhistorisk spørsmål og fornye tilbudet",
+          "answerIndex": 1,
+          "knowledge": "Målrettede utstillinger kunne både gi faglig oversikt og variasjon for besøkende.",
+          "difficulty": 2,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-40",
+          "claim_basis": "Målrettede utstillinger kunne både gi faglig oversikt og variasjon for besøkende.",
+          "id": "norsk_folkemuseum_quiz_44",
+          "quiz_id": "historie_norsk_folkemuseum_set_7_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "En særutstilling hvert år",
+          "explanation": "Målrettede utstillinger kunne både gi faglig oversikt og variasjon for besøkende.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Målrettede utstillinger kunne både gi faglig oversikt og variasjon for besøkende.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_malrettede_utstillinger__d0711a4cb4",
+          "knowledge_unit_ids": [
+            "ku_historie_malrettede_utstillinger__d0711a4cb4"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvem skrev katalogene til museets første særutstillinger?",
+          "options": [
+            "Asbjørn Nesheim",
+            "Harry Fett",
+            "Edvard Bull d.y.",
+            "Gustav Storm"
+          ],
+          "answer": "Harry Fett",
+          "answerIndex": 1,
+          "knowledge": "Fett ble tidlig ansatt som amanuensis og bidro til dokumentasjonen av utstillingene.",
+          "difficulty": 2,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-41",
+          "claim_basis": "Fett ble tidlig ansatt som amanuensis og bidro til dokumentasjonen av utstillingene.",
+          "id": "norsk_folkemuseum_quiz_45",
+          "quiz_id": "historie_norsk_folkemuseum_set_7_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "Amanuensis Harry Fett skrev de første katalogene",
+          "explanation": "Fett ble tidlig ansatt som amanuensis og bidro til dokumentasjonen av utstillingene.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Fett ble tidlig ansatt som amanuensis og bidro til dokumentasjonen av utstillingene.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fett_ble_tidlig_ansatt_s_143e0fcc95",
+          "knowledge_unit_ids": [
+            "ku_historie_fett_ble_tidlig_ansatt_s_143e0fcc95"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva illustrerer de tidlige demonstrasjonene av søm og folkeminne på museet?",
+          "options": [
+            "At museet ikke tilbød demonstrasjoner før etterkrigstiden",
+            "Presentasjon av tradisjonell kultur utelukkende gjennom tekst",
+            "Formidling av både gjenstander og ferdigheter",
+            "At bygningene bare var magasiner uten bruksmiljø"
+          ],
+          "answer": "Formidling av både gjenstander og ferdigheter",
+          "answerIndex": 2,
+          "knowledge": "Museets historikk dokumenterer tidlige demonstrasjoner av håndverk og levende tradisjoner.",
+          "difficulty": 2,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-42",
+          "claim_basis": "Museets historikk dokumenterer tidlige demonstrasjoner av håndverk og levende tradisjoner.",
+          "id": "norsk_folkemuseum_quiz_46",
+          "quiz_id": "historie_norsk_folkemuseum_set_7_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "En dag på museet i 1902",
+          "explanation": "Museets historikk dokumenterer tidlige demonstrasjoner av håndverk og levende tradisjoner.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Museets historikk dokumenterer tidlige demonstrasjoner av håndverk og levende tradisjoner.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_sporlesning",
+          "primary_knowledge_unit_id": "ku_historie_museets_historikk_dokume_6ef57305fb",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_historikk_dokume_6ef57305fb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva viser Halvard Bjørkviks periode i museets nyere historie?",
+          "options": [
+            "Utvikling av digitale kataloger for kulturhistoriske museer",
+            "Den første utstillingen på Bygdøy i 1902",
+            "Stiftelsen av museet i 1894",
+            "Opprettelsen av den første tårnkiosken i Kristiania"
+          ],
+          "answer": "Utvikling av digitale kataloger for kulturhistoriske museer",
+          "answerIndex": 0,
+          "knowledge": "Museets historiske oversikt knytter perioden 1975–1989 til digitalisering og nye utstillinger.",
+          "difficulty": 3,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-49",
+          "claim_basis": "Museets historiske oversikt knytter perioden 1975–1989 til digitalisering og nye utstillinger.",
+          "id": "norsk_folkemuseum_quiz_47",
+          "quiz_id": "historie_norsk_folkemuseum_set_7_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-digital"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger"
+          ],
+          "source_origin": "external",
+          "source_location": "Utviklingen av digitale kataloger",
+          "explanation": "Museets historiske oversikt knytter perioden 1975–1989 til digitalisering og nye utstillinger.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-digital",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Digitalisering og nye utstillinger",
+              "url": "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger",
+              "claim_basis": "Museets historiske oversikt knytter perioden 1975–1989 til digitalisering og nye utstillinger.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museets_historiske_overs_13859477bf",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_historiske_overs_13859477bf"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva kan OBOS’ tilbud til museet om å bevare Wessels gate-gården belyse?",
+          "options": [
+            "At Wessels gate alltid befant seg i friluftsmuseet",
+            "Samarbeid om å bevare og formidle en del av byens boligmiljø",
+            "At gården aldri ble brukt som bolig",
+            "At OBOS eide alle historiske hus på Bygdøy"
+          ],
+          "answer": "Samarbeid om å bevare og formidle en del av byens boligmiljø",
+          "answerIndex": 1,
+          "knowledge": "Tilbudet viser hvordan byens bygninger kan inngå i en ny kulturhistorisk sammenheng.",
+          "difficulty": 3,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-53",
+          "claim_basis": "Tilbudet viser hvordan byens bygninger kan inngå i en ny kulturhistorisk sammenheng.",
+          "id": "norsk_folkemuseum_quiz_48",
+          "quiz_id": "historie_norsk_folkemuseum_set_7_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-wessels"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en/the-apartment-building"
+          ],
+          "source_origin": "external",
+          "source_location": "The Apartment Building; The Apartments",
+          "explanation": "Tilbudet viser hvordan byens bygninger kan inngå i en ny kulturhistorisk sammenheng.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-wessels",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – The Apartment Building",
+              "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+              "claim_basis": "Tilbudet viser hvordan byens bygninger kan inngå i en ny kulturhistorisk sammenheng.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_museums_og_samlingsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_tilbudet_viser_hvordan_b_aa5d667d1f",
+          "knowledge_unit_ids": [
+            "ku_historie_tilbudet_viser_hvordan_b_aa5d667d1f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva skjedde med Kjellebergstua ved omorganiseringen av museumstunene?",
+          "options": [
+            "Den ble revet for å gi plass til Båthallen",
+            "Den ble flyttet fra Wessels gate til Torget",
+            "Den ble flyttet fra Oscar IIs Samling til Setesdalstunet",
+            "Den ble ombygd til aviskiosk i Gamlebyen"
+          ],
+          "answer": "Den ble flyttet fra Oscar IIs Samling til Setesdalstunet",
+          "answerIndex": 2,
+          "knowledge": "Museets historikk dokumenterer intern flytting i 1913; plasseringen av et museumshus kan endres også etter at det er bevart.",
+          "difficulty": 3,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_folkemuseum-learning-55",
+          "claim_basis": "Museets historikk dokumenterer intern flytting i 1913; plasseringen av et museumshus kan endres også etter at det er bevart.",
+          "id": "norsk_folkemuseum_quiz_49",
+          "quiz_id": "historie_norsk_folkemuseum_set_7_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-national"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet"
+          ],
+          "source_origin": "external",
+          "source_location": "Utvikling av Friluftsmuseet (Kjellebergstua, 1913)",
+          "explanation": "Museets historikk dokumenterer intern flytting i 1913; plasseringen av et museumshus kan endres også etter at det er bevart.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-national",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – En viktig aktør i det nasjonale prosjektet",
+              "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+              "claim_basis": "Museets historikk dokumenterer intern flytting i 1913; plasseringen av et museumshus kan endres også etter at det er bevart.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museets_historikk_dokume_c32801d97a",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_historikk_dokume_c32801d97a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_8",
+      "level": 8,
+      "order": 8,
+      "xp": 50,
+      "title": "Digital dokumentasjon, samlingsarbeid og forskning",
+      "phase": "bridge",
+      "questions": [
+        {
+          "question": "Hvilket databaseprogram brukte museet til å digitalisere gjenstands- og billedkatalogene på 1990-tallet?",
+          "options": [
+            "PRIMUS",
+            "Asta",
+            "BIBSYS",
+            "MARC"
+          ],
+          "answer": "PRIMUS",
+          "answerIndex": 0,
+          "knowledge": "Museet utviklet PRIMUS til arbeidet med egne samlingskataloger.",
+          "difficulty": 2,
+          "emne_id": "em_his_vitenskap_teknologi_digitalisering_og_datamakt",
+          "claim_id": "norsk_folkemuseum-learning-57",
+          "claim_basis": "Museet utviklet PRIMUS til arbeidet med egne samlingskataloger.",
+          "id": "norsk_folkemuseum_quiz_50",
+          "quiz_id": "historie_norsk_folkemuseum_set_8_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-90s"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Samlingsforvaltning",
+          "explanation": "Museet utviklet PRIMUS til arbeidet med egne samlingskataloger.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-90s",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Norges fremste kulturhistoriske museum",
+              "url": "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum",
+              "claim_basis": "Museet utviklet PRIMUS til arbeidet med egne samlingskataloger.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_utviklet_primus_t_7e0f6bd937",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_utviklet_primus_t_7e0f6bd937"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvordan var den første datamaskinen ved museet organisert for flere brukere?",
+          "options": [
+            "Fire terminaler delte en harddisk",
+            "En datamaskin med tilgang via moderne mobiltelefoner",
+            "En terminal til hver museumsbygning",
+            "Fire separate maskiner uten felles lagring"
+          ],
+          "answer": "Fire terminaler delte en harddisk",
+          "answerIndex": 0,
+          "knowledge": "Tidlig digitalisering brukte flere terminaler knyttet til felles lagring.",
+          "difficulty": 2,
+          "emne_id": "em_his_vitenskap_teknologi_digitalisering_og_datamakt",
+          "claim_id": "norsk_folkemuseum-learning-58",
+          "claim_basis": "Tidlig digitalisering brukte flere terminaler knyttet til felles lagring.",
+          "id": "norsk_folkemuseum_quiz_51",
+          "quiz_id": "historie_norsk_folkemuseum_set_8_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-digital"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger"
+          ],
+          "source_origin": "external",
+          "source_location": "Utviklingen av digitale kataloger",
+          "explanation": "Tidlig digitalisering brukte flere terminaler knyttet til felles lagring.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-digital",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Digitalisering og nye utstillinger",
+              "url": "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger",
+              "claim_basis": "Tidlig digitalisering brukte flere terminaler knyttet til felles lagring.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_tidlig_digitalisering_br_8f2ff66cfa",
+          "knowledge_unit_ids": [
+            "ku_historie_tidlig_digitalisering_br_8f2ff66cfa"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva skjedde med store deler av gjenstandssamlingen da sentralmagasinet ble tatt i bruk?",
+          "options": [
+            "Den ble hovedsakelig flyttet inn i friluftsmuseets boliger",
+            "Den ble erstattet av rekonstruksjoner",
+            "Den ble gjennomgått, fotografert og magasinert på nytt",
+            "Den ble fordelt mellom private antikvitetshandlere"
+          ],
+          "answer": "Den ble gjennomgått, fotografert og magasinert på nytt",
+          "answerIndex": 2,
+          "knowledge": "Ny magasinering ble kombinert med en faglig gjennomgang og visuell dokumentasjon.",
+          "difficulty": 2,
+          "emne_id": "em_his_vitenskap_teknologi_digitalisering_og_datamakt",
+          "claim_id": "norsk_folkemuseum-learning-59",
+          "claim_basis": "Ny magasinering ble kombinert med en faglig gjennomgang og visuell dokumentasjon.",
+          "id": "norsk_folkemuseum_quiz_52",
+          "quiz_id": "historie_norsk_folkemuseum_set_8_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-90s"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Samlingsforvaltning",
+          "explanation": "Ny magasinering ble kombinert med en faglig gjennomgang og visuell dokumentasjon.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-90s",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Norges fremste kulturhistoriske museum",
+              "url": "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum",
+              "claim_basis": "Ny magasinering ble kombinert med en faglig gjennomgang og visuell dokumentasjon.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_ny_magasinering_ble_komb_145ca308a7",
+          "knowledge_unit_ids": [
+            "ku_historie_ny_magasinering_ble_komb_145ca308a7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var hensikten med å sende flere museumsansatte sammen til Budalen?",
+          "options": [
+            "Å flytte hele tunet uten dokumentasjon",
+            "Å bygge et fast museumsbygg i Budalen",
+            "Å kartlegge kun eiendomsgrenser",
+            "Samarbeid om feltarbeid og bearbeiding"
+          ],
+          "answer": "Samarbeid om feltarbeid og bearbeiding",
+          "answerIndex": 3,
+          "knowledge": "Felles feltarbeid gjorde det lettere å diskutere observasjoner underveis.",
+          "difficulty": 2,
+          "emne_id": "em_his_vitenskap_teknologi_digitalisering_og_datamakt",
+          "claim_id": "norsk_folkemuseum-learning-60",
+          "claim_basis": "Felles feltarbeid gjorde det lettere å diskutere observasjoner underveis.",
+          "id": "norsk_folkemuseum_quiz_53",
+          "quiz_id": "historie_norsk_folkemuseum_set_8_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-digital"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger"
+          ],
+          "source_origin": "external",
+          "source_location": "Feltarbeid i Budalen",
+          "explanation": "Felles feltarbeid gjorde det lettere å diskutere observasjoner underveis.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-digital",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Digitalisering og nye utstillinger",
+              "url": "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger",
+              "claim_basis": "Felles feltarbeid gjorde det lettere å diskutere observasjoner underveis.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_felles_feltarbeid_gjorde_8b9e00a11e",
+          "knowledge_unit_ids": [
+            "ku_historie_felles_feltarbeid_gjorde_8b9e00a11e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva viste tekstilredskapsutstillingen i C-bygget utover selve redskapene?",
+          "options": [
+            "Tekstilhandelens tollsatser alene",
+            "Boksamlingens innbindingsteknikk",
+            "Bare ferdige kjøpsplagg fra nyere tid",
+            "Arbeidsprosessen fra fiber til vevd stoff"
+          ],
+          "answer": "Arbeidsprosessen fra fiber til vevd stoff",
+          "answerIndex": 3,
+          "knowledge": "Bilder av arbeid og vevredskaper knyttet råvarer, håndverk og produkter sammen.",
+          "difficulty": 2,
+          "emne_id": "em_his_vitenskap_teknologi_digitalisering_og_datamakt",
+          "claim_id": "norsk_folkemuseum-learning-61",
+          "claim_basis": "Bilder av arbeid og vevredskaper knyttet råvarer, håndverk og produkter sammen.",
+          "id": "norsk_folkemuseum_quiz_54",
+          "quiz_id": "historie_norsk_folkemuseum_set_8_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-digital"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger"
+          ],
+          "source_origin": "external",
+          "source_location": "Nye basisutstillinger",
+          "explanation": "Bilder av arbeid og vevredskaper knyttet råvarer, håndverk og produkter sammen.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-digital",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Digitalisering og nye utstillinger",
+              "url": "https://norskfolkemuseum.no/digitalisering-og-nye-utstillinger",
+              "claim_basis": "Bilder av arbeid og vevredskaper knyttet råvarer, håndverk og produkter sammen.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_bilder_av_arbeid_og_vevr_4d1cac3479",
+          "knowledge_unit_ids": [
+            "ku_historie_bilder_av_arbeid_og_vevr_4d1cac3479"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva undersøkte forskningsnettverket Menneske og bomiljø?",
+          "options": [
+            "Utviklingen av norske skipsverft",
+            "Sammenhenger mellom mennesker og deres boligmiljø",
+            "Norsk middelaldermynt som betalingsmiddel",
+            "Kartlegging av vekster i norske nasjonalparker"
+          ],
+          "answer": "Sammenhenger mellom mennesker og deres boligmiljø",
+          "answerIndex": 1,
+          "knowledge": "Museer og universitetsinstitutter deltok i et felles forskningsprogram om boligmiljø.",
+          "difficulty": 2,
+          "emne_id": "em_his_vitenskap_teknologi_digitalisering_og_datamakt",
+          "claim_id": "norsk_folkemuseum-learning-62",
+          "claim_basis": "Museer og universitetsinstitutter deltok i et felles forskningsprogram om boligmiljø.",
+          "id": "norsk_folkemuseum_quiz_55",
+          "quiz_id": "historie_norsk_folkemuseum_set_8_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-90s"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Forskning: Menneske og bomiljø",
+          "explanation": "Museer og universitetsinstitutter deltok i et felles forskningsprogram om boligmiljø.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-90s",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Norges fremste kulturhistoriske museum",
+              "url": "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum",
+              "claim_basis": "Museer og universitetsinstitutter deltok i et felles forskningsprogram om boligmiljø.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museer_og_universitetsin_08d330318a",
+          "knowledge_unit_ids": [
+            "ku_historie_museer_og_universitetsin_08d330318a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor er bilder og samlingskataloger særlig nyttige sammen når en gjenstand flyttes til magasin?",
+          "options": [
+            "Bilder hjelper med identifikasjon, mens katalogen bevarer sammenheng og opplysninger",
+            "Katalogen kan bare brukes mens gjenstanden er utstilt",
+            "Bildet gjør opplysninger om gjenstanden overflødige",
+            "Fotografiet erstatter fysisk tilstandskontroll"
+          ],
+          "answer": "Bilder hjelper med identifikasjon, mens katalogen bevarer sammenheng og opplysninger",
+          "answerIndex": 0,
+          "knowledge": "Den samtidige fotograferingen, katalogiseringen og magasineringen illustrerer hvordan dokumentasjon følger samlingen.",
+          "difficulty": 2,
+          "emne_id": "em_his_vitenskap_teknologi_digitalisering_og_datamakt",
+          "claim_id": "norsk_folkemuseum-learning-63",
+          "claim_basis": "Den samtidige fotograferingen, katalogiseringen og magasineringen illustrerer hvordan dokumentasjon følger samlingen.",
+          "id": "norsk_folkemuseum_quiz_56",
+          "quiz_id": "historie_norsk_folkemuseum_set_8_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-90s"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Samlingsforvaltning",
+          "explanation": "Den samtidige fotograferingen, katalogiseringen og magasineringen illustrerer hvordan dokumentasjon følger samlingen.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-90s",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Norges fremste kulturhistoriske museum",
+              "url": "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum",
+              "claim_basis": "Den samtidige fotograferingen, katalogiseringen og magasineringen illustrerer hvordan dokumentasjon følger samlingen.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_digital_kildekritikk",
+          "primary_knowledge_unit_id": "ku_historie_den_samtidige_fotografer_af6a2e7740",
+          "knowledge_unit_ids": [
+            "ku_historie_den_samtidige_fotografer_af6a2e7740"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_9",
+      "level": 9,
+      "order": 9,
+      "xp": 50,
+      "title": "Nyere miljøer, vern og levende formidling",
+      "phase": "bridge",
+      "questions": [
+        {
+          "question": "Hvorfor ga kopien Sagastua andre formidlingsmuligheter enn en antikvarisk stue?",
+          "options": [
+            "Kopien kunne brukes mer aktivt uten samme vern av originalmaterialet",
+            "Originalbygningen måtte alltid være åpen for samme aktiviteter",
+            "Kopien var en kopi av en bensinstasjon",
+            "Kopien ble automatisk eldre enn originalen"
+          ],
+          "answer": "Kopien kunne brukes mer aktivt uten samme vern av originalmaterialet",
+          "answerIndex": 0,
+          "knowledge": "En rekonstruert bygning kunne brukes i levende formidling uten å slite på det historiske huset.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-64",
+          "claim_basis": "En rekonstruert bygning kunne brukes i levende formidling uten å slite på det historiske huset.",
+          "id": "norsk_folkemuseum_quiz_57",
+          "quiz_id": "historie_norsk_folkemuseum_set_9_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-90s"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Sagastua",
+          "explanation": "En rekonstruert bygning kunne brukes i levende formidling uten å slite på det historiske huset.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-90s",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Norges fremste kulturhistoriske museum",
+              "url": "https://norskfolkemuseum.no/norges-fremste-kulturhistoriske-museum",
+              "claim_basis": "En rekonstruert bygning kunne brukes i levende formidling uten å slite på det historiske huset.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_restaurerings_autentisitetsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_en_rekonstruert_bygning__fb9a88ef31",
+          "knowledge_unit_ids": [
+            "ku_historie_en_rekonstruert_bygning__fb9a88ef31"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva var et konkret tiltak da Gol stavkirke ble istandsatt i 2011–2012?",
+          "options": [
+            "Hele kirkerommet ble innredet som en byleilighet",
+            "Kirken fikk nytt spontak og ble tjæret",
+            "Spontaket ble erstattet av moderne glass",
+            "Kirken ble overført permanent tilbake til Gol"
+          ],
+          "answer": "Kirken fikk nytt spontak og ble tjæret",
+          "answerIndex": 1,
+          "knowledge": "Arbeidet omfattet tak, takutsmykning, tjære og sikring.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-65",
+          "claim_basis": "Arbeidet omfattet tak, takutsmykning, tjære og sikring.",
+          "id": "norsk_folkemuseum_quiz_58",
+          "quiz_id": "historie_norsk_folkemuseum_set_9_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-21c"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen"
+          ],
+          "source_origin": "external",
+          "source_location": "Istandsettelse av Gol stavkirke",
+          "explanation": "Arbeidet omfattet tak, takutsmykning, tjære og sikring.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-21c",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Folkemuseet i et nytt årtusen",
+              "url": "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen",
+              "claim_basis": "Arbeidet omfattet tak, takutsmykning, tjære og sikring.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_arbeidet_omfattet_tak_ta_555de5f6d5",
+          "knowledge_unit_ids": [
+            "ku_historie_arbeidet_omfattet_tak_ta_555de5f6d5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva illustrerer Trøndelag 1959 gjennom ny innredning og bygninger?",
+          "options": [
+            "Et jernbanemiljø fra slutten av 1800-tallet",
+            "Et bygdemiljø fra midten av 1900-tallet",
+            "Et byborgerskap fra tidlig 1700-tall",
+            "En rekonstruksjon av en middelalderfestning"
+          ],
+          "answer": "Et bygdemiljø fra midten av 1900-tallet",
+          "answerIndex": 1,
+          "knowledge": "Det fornyede Trøndelagstunet brakte nyere bygdehistorie inn i friluftsmuseet.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-66",
+          "claim_basis": "Det fornyede Trøndelagstunet brakte nyere bygdehistorie inn i friluftsmuseet.",
+          "id": "norsk_folkemuseum_quiz_59",
+          "quiz_id": "historie_norsk_folkemuseum_set_9_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-21c"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen"
+          ],
+          "source_origin": "external",
+          "source_location": "Friluftsmuseet",
+          "explanation": "Det fornyede Trøndelagstunet brakte nyere bygdehistorie inn i friluftsmuseet.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-21c",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Folkemuseet i et nytt årtusen",
+              "url": "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen",
+              "claim_basis": "Det fornyede Trøndelagstunet brakte nyere bygdehistorie inn i friluftsmuseet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_det_fornyede_tr_ndelagst_c08eb8a1c8",
+          "knowledge_unit_ids": [
+            "ku_historie_det_fornyede_tr_ndelagst_c08eb8a1c8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken tidligere bruk hadde Hovinkoia før den kom til museet?",
+          "options": [
+            "Ubetjent turisthytte",
+            "Arbeiderbolig ved et skipsverft",
+            "Kommunal brannstasjon",
+            "Sjøbod for fiskeeksport"
+          ],
+          "answer": "Ubetjent turisthytte",
+          "answerIndex": 0,
+          "knowledge": "Hovinkoia er et tidlig eksempel på DNTs ubetjente hytter.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-67",
+          "claim_basis": "Hovinkoia er et tidlig eksempel på DNTs ubetjente hytter.",
+          "id": "norsk_folkemuseum_quiz_60",
+          "quiz_id": "historie_norsk_folkemuseum_set_9_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-21c"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen"
+          ],
+          "source_origin": "external",
+          "source_location": "2016 - 2019",
+          "explanation": "Hovinkoia er et tidlig eksempel på DNTs ubetjente hytter.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-21c",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Folkemuseet i et nytt årtusen",
+              "url": "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen",
+              "claim_basis": "Hovinkoia er et tidlig eksempel på DNTs ubetjente hytter.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_hovinkoia_er_et_tidlig_e_683e73a28d",
+          "knowledge_unit_ids": [
+            "ku_historie_hovinkoia_er_et_tidlig_e_683e73a28d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva undersøkte utstillingen om pakistanske bryllupsskikker?",
+          "options": [
+            "Norske teaterplakater fra mellomkrigstiden",
+            "Kun uniformer fra norsk sjøforsvar",
+            "Jordbruksredskaper fra Setesdal",
+            "Ritualer og kultur i samarbeid med en pakistansk kulturarvinstitusjon"
+          ],
+          "answer": "Ritualer og kultur i samarbeid med en pakistansk kulturarvinstitusjon",
+          "answerIndex": 3,
+          "knowledge": "Samarbeidet med Lok Virsa åpnet for formidling av pakistansk kulturarv.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-68",
+          "claim_basis": "Samarbeidet med Lok Virsa åpnet for formidling av pakistansk kulturarv.",
+          "id": "norsk_folkemuseum_quiz_61",
+          "quiz_id": "historie_norsk_folkemuseum_set_9_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-21c"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen"
+          ],
+          "source_origin": "external",
+          "source_location": "Utstillinger",
+          "explanation": "Samarbeidet med Lok Virsa åpnet for formidling av pakistansk kulturarv.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-21c",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Folkemuseet i et nytt årtusen",
+              "url": "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen",
+              "claim_basis": "Samarbeidet med Lok Virsa åpnet for formidling av pakistansk kulturarv.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_samarbeidet_med_lok_virs_08a4b577c0",
+          "knowledge_unit_ids": [
+            "ku_historie_samarbeidet_med_lok_virs_08a4b577c0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var særpreget ved den historiske ferieskolen?",
+          "options": [
+            "Undervisning foregikk bare som foredrag om museets ledelse",
+            "Barn fikk erfare både skolehverdag og husarbeid i historiske miljøer",
+            "Barna arbeidet bare med digital registrering i magasinet",
+            "Aktivitetene var begrenset til utendørs idrettskonkurranser"
+          ],
+          "answer": "Barn fikk erfare både skolehverdag og husarbeid i historiske miljøer",
+          "answerIndex": 1,
+          "knowledge": "Levde erfaringer og praktiske gjøremål ble en del av læringstilbudet.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-69",
+          "claim_basis": "Levde erfaringer og praktiske gjøremål ble en del av læringstilbudet.",
+          "id": "norsk_folkemuseum_quiz_62",
+          "quiz_id": "historie_norsk_folkemuseum_set_9_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-21c"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen"
+          ],
+          "source_origin": "external",
+          "source_location": "Den historiske ferieskolen",
+          "explanation": "Levde erfaringer og praktiske gjøremål ble en del av læringstilbudet.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-21c",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Folkemuseet i et nytt årtusen",
+              "url": "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen",
+              "claim_basis": "Levde erfaringer og praktiske gjøremål ble en del av læringstilbudet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_levde_erfaringer_og_prak_5bd9484ca8",
+          "knowledge_unit_ids": [
+            "ku_historie_levde_erfaringer_og_prak_5bd9484ca8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken utfordring blir særlig synlig når et spontak må fornyes på en historisk stavkirke?",
+          "options": [
+            "Å beholde skadede deler uansett tilstand",
+            "Å erstatte hele bygningen når én del slites",
+            "Å unngå all fysisk dokumentasjon før arbeidet",
+            "Å bevare byggverkets karakter samtidig som utsatte materialer fornyes"
+          ],
+          "answer": "Å bevare byggverkets karakter samtidig som utsatte materialer fornyes",
+          "answerIndex": 3,
+          "knowledge": "Tak og utsmykning viser at vern omfatter både bevaring og faglig begrunnet utskifting.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-70",
+          "claim_basis": "Tak og utsmykning viser at vern omfatter både bevaring og faglig begrunnet utskifting.",
+          "id": "norsk_folkemuseum_quiz_63",
+          "quiz_id": "historie_norsk_folkemuseum_set_9_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-21c"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen"
+          ],
+          "source_origin": "external",
+          "source_location": "Istandsettelse av Gol stavkirke",
+          "explanation": "Tak og utsmykning viser at vern omfatter både bevaring og faglig begrunnet utskifting.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-21c",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Folkemuseet i et nytt årtusen",
+              "url": "https://norskfolkemuseum.no/folkemuseet-i-et-nytt-artusen",
+              "claim_basis": "Tak og utsmykning viser at vern omfatter både bevaring og faglig begrunnet utskifting.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_restaurerings_autentisitetsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_tak_og_utsmykning_viser__9ec792123b",
+          "knowledge_unit_ids": [
+            "ku_historie_tak_og_utsmykning_viser__9ec792123b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_folkemuseum_set_10",
+      "level": 10,
+      "order": 10,
+      "xp": 50,
+      "title": "Samisk kulturarv, råderett og tilbakeføring",
+      "phase": "final",
+      "questions": [
+        {
+          "question": "Hva var målet med samarbeidet Bååstede?",
+          "options": [
+            "Utskifting av gjenstander med nye kopier uten tilbakeføring",
+            "Mer samisk råderett over egen kulturarv",
+            "En ordning for å overføre samlingene til private eiere",
+            "Permanent samling av alle de samiske gjenstandene på Bygdøy"
+          ],
+          "answer": "Mer samisk råderett over egen kulturarv",
+          "answerIndex": 1,
+          "knowledge": "Tilbakeføringen handlet om hvem som skal forvalte og tolke samisk kulturarv.",
+          "difficulty": 1,
+          "emne_id": "em_his_samisk_urfolkshistorie_kunst_kulturarv_og_revitalisering_som_historisk_praksis",
+          "claim_id": "norsk_folkemuseum-learning-07",
+          "claim_basis": "Tilbakeføringen handlet om hvem som skal forvalte og tolke samisk kulturarv.",
+          "id": "norsk_folkemuseum_quiz_64",
+          "quiz_id": "historie_norsk_folkemuseum_set_10_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-baastede"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/baastede"
+          ],
+          "source_origin": "external",
+          "source_location": "Tilbakeføringen av samisk kulturarv",
+          "explanation": "Tilbakeføringen handlet om hvem som skal forvalte og tolke samisk kulturarv.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-baastede",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Bååstede",
+              "url": "https://norskfolkemuseum.no/baastede",
+              "claim_basis": "Tilbakeføringen handlet om hvem som skal forvalte og tolke samisk kulturarv.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_tilbakef_ringen_handlet__82919685a7",
+          "knowledge_unit_ids": [
+            "ku_historie_tilbakef_ringen_handlet__82919685a7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken relasjon er riktig når man undersøker den samiske samlingen?",
+          "options": [
+            "Samisk kulturhistorie kan utelates fra norsk historie",
+            "Gjenstander trenger aldri dokumentert proveniens",
+            "Innsamling gir alltid museet evig eiendomsrett",
+            "Dokumentasjon av kultur må sees i lys av forvaltning og eierskap"
+          ],
+          "answer": "Dokumentasjon av kultur må sees i lys av forvaltning og eierskap",
+          "answerIndex": 3,
+          "knowledge": "Bååstede synliggjør forholdet mellom samlinger, kulturelle rettigheter og råderett.",
+          "difficulty": 2,
+          "emne_id": "em_his_samisk_urfolkshistorie_kunst_kulturarv_og_revitalisering_som_historisk_praksis",
+          "claim_id": "norsk_folkemuseum-learning-16",
+          "claim_basis": "Bååstede synliggjør forholdet mellom samlinger, kulturelle rettigheter og råderett.",
+          "id": "norsk_folkemuseum_quiz_65",
+          "quiz_id": "historie_norsk_folkemuseum_set_10_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-baastede"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/baastede"
+          ],
+          "source_origin": "external",
+          "source_location": "Tilbakeføringen av samisk kulturarv",
+          "explanation": "Bååstede synliggjør forholdet mellom samlinger, kulturelle rettigheter og råderett.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-baastede",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Bååstede",
+              "url": "https://norskfolkemuseum.no/baastede",
+              "claim_basis": "Bååstede synliggjør forholdet mellom samlinger, kulturelle rettigheter og råderett.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_baastede_synliggj_r_forh_5956c9ca67",
+          "knowledge_unit_ids": [
+            "ku_historie_baastede_synliggj_r_forh_5956c9ca67"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilket trepartssamarbeid lå til grunn for Bååstede-avtalen?",
+          "options": [
+            "Kulturhistorisk museum, Frammuseet og Oslo havn",
+            "Norsk Folkemuseum, Byarkivet og Stortinget",
+            "Norsk Folkemuseum, Kulturhistorisk museum og Sametinget",
+            "Sametinget, Norsk Sjøfartsmuseum og Nasjonalmuseet"
+          ],
+          "answer": "Norsk Folkemuseum, Kulturhistorisk museum og Sametinget",
+          "answerIndex": 2,
+          "knowledge": "De tre partene inngikk i 2012 avtalen om tilbakeføring til samiske museer.",
+          "difficulty": 2,
+          "emne_id": "em_his_samisk_urfolkshistorie_kunst_kulturarv_og_revitalisering_som_historisk_praksis",
+          "claim_id": "norsk_folkemuseum-learning-32",
+          "claim_basis": "De tre partene inngikk i 2012 avtalen om tilbakeføring til samiske museer.",
+          "id": "norsk_folkemuseum_quiz_66",
+          "quiz_id": "historie_norsk_folkemuseum_set_10_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-baastede"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/baastede"
+          ],
+          "source_origin": "external",
+          "source_location": "Tilbakeføringen av samisk kulturarv",
+          "explanation": "De tre partene inngikk i 2012 avtalen om tilbakeføring til samiske museer.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-baastede",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Bååstede",
+              "url": "https://norskfolkemuseum.no/baastede",
+              "claim_basis": "De tre partene inngikk i 2012 avtalen om tilbakeføring til samiske museer.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_de_tre_partene_inngikk_i_3a5ffd5d3e",
+          "knowledge_unit_ids": [
+            "ku_historie_de_tre_partene_inngikk_i_3a5ffd5d3e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var en viktig konsekvens av tilbakeføringen som ble sluttført i 2019?",
+          "options": [
+            "Eierskap til over 1600 gjenstander ble overført til samiske museer",
+            "Gjenstandene ble flyttet fra samiske museer til Bygdøy",
+            "All dokumentasjon av gjenstandene ble slettet",
+            "Alle tidligere bevarte samiske gjenstander ble erstattet av replikaer"
+          ],
+          "answer": "Eierskap til over 1600 gjenstander ble overført til samiske museer",
+          "answerIndex": 0,
+          "knowledge": "Museet oppgir overføring av eierskap til 1639 gjenstander; antallet sier ikke at hele samlingen forsvant.",
+          "difficulty": 2,
+          "emne_id": "em_his_samisk_urfolkshistorie_kunst_kulturarv_og_revitalisering_som_historisk_praksis",
+          "claim_id": "norsk_folkemuseum-learning-33",
+          "claim_basis": "Museet oppgir overføring av eierskap til 1639 gjenstander; antallet sier ikke at hele samlingen forsvant.",
+          "id": "norsk_folkemuseum_quiz_67",
+          "quiz_id": "historie_norsk_folkemuseum_set_10_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "folk-collections"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/Samlingene"
+          ],
+          "source_origin": "external",
+          "source_location": "Om samlingene",
+          "explanation": "Museet oppgir overføring av eierskap til 1639 gjenstander; antallet sier ikke at hele samlingen forsvant.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-collections",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Våre samlinger",
+              "url": "https://norskfolkemuseum.no/Samlingene",
+              "claim_basis": "Museet oppgir overføring av eierskap til 1639 gjenstander; antallet sier ikke at hele samlingen forsvant.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_oppgir_overf_ring_4ab4a591b5",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_oppgir_overf_ring_4ab4a591b5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken avdelingsfase begynte i 1951?",
+          "options": [
+            "Norsk Etnologisk Granskning ble avviklet",
+            "Tilbakeføringen gjennom Bååstede var ferdigstilt",
+            "Opprettelsen av Samisk avdeling og gradvis samlingsoverføring",
+            "Den samiske basisutstillingen hadde allerede åpnet flere år før"
+          ],
+          "answer": "Opprettelsen av Samisk avdeling og gradvis samlingsoverføring",
+          "answerIndex": 2,
+          "knowledge": "Museets egen historikk skiller opprettelse i 1951 fra fullført overføring og senere utstilling.",
+          "difficulty": 2,
+          "emne_id": "em_his_samisk_urfolkshistorie_kunst_kulturarv_og_revitalisering_som_historisk_praksis",
+          "claim_id": "norsk_folkemuseum-learning-46",
+          "claim_basis": "Museets egen historikk skiller opprettelse i 1951 fra fullført overføring og senere utstilling.",
+          "id": "norsk_folkemuseum_quiz_68",
+          "quiz_id": "historie_norsk_folkemuseum_set_10_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Samisk avdeling",
+          "explanation": "Museets egen historikk skiller opprettelse i 1951 fra fullført overføring og senere utstilling.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "Museets egen historikk skiller opprettelse i 1951 fra fullført overføring og senere utstilling.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museets_egen_historikk_s_7695f3d711",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_egen_historikk_s_7695f3d711"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva skjedde i 1958 i formidlingen av den samiske samlingen?",
+          "options": [
+            "Bååstede overførte eierskap til samiske museer",
+            "En ny basisutstilling om samisk kultur åpnet",
+            "Den samiske avdelingen ble opprettet for første gang",
+            "Alle samlingsobjektene ble tatt bort fra museet"
+          ],
+          "answer": "En ny basisutstilling om samisk kultur åpnet",
+          "answerIndex": 1,
+          "knowledge": "Basisutstillingen kom etter den gradvise overføringen av samlingsmateriale.",
+          "difficulty": 2,
+          "emne_id": "em_his_samisk_urfolkshistorie_kunst_kulturarv_og_revitalisering_som_historisk_praksis",
+          "claim_id": "norsk_folkemuseum-learning-47",
+          "claim_basis": "Basisutstillingen kom etter den gradvise overføringen av samlingsmateriale.",
+          "id": "norsk_folkemuseum_quiz_69",
+          "quiz_id": "historie_norsk_folkemuseum_set_10_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "folk-social"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie"
+          ],
+          "source_origin": "external",
+          "source_location": "Samisk avdeling",
+          "explanation": "Basisutstillingen kom etter den gradvise overføringen av samlingsmateriale.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-social",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Formidling, forskning og sosial historie",
+              "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+              "claim_basis": "Basisutstillingen kom etter den gradvise overføringen av samlingsmateriale.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_basisutstillingen_kom_et_7c8efaeb46",
+          "knowledge_unit_ids": [
+            "ku_historie_basisutstillingen_kom_et_7c8efaeb46"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "En forsker bruker museums- og samlingsanalyse på tilbakeførte gjenstander. Hva bør forskeren undersøke ut fra Smiths syn på kulturarv som praksis?",
+          "options": [
+            "Om gjenstandene har lik oppbevaringstemperatur som før",
+            "Om museene kan identifisere alle opprinnelige produsenter uten kilder",
+            "Om alle gjenstandene ble fremstilt med samme teknikk",
+            "Hvordan samiske miljøer selv får definere og formidle gjenstandenes betydning"
+          ],
+          "answer": "Hvordan samiske miljøer selv får definere og formidle gjenstandenes betydning",
+          "answerIndex": 3,
+          "knowledge": "Bååstede flyttet råderett. Smiths kulturarvperspektiv gjør det relevant også å undersøke hvordan gjenstandenes betydning blir skapt og formidlet i samiske miljøer.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_folkemuseum-learning-56",
+          "claim_basis": "Bååstede flyttet råderett. Smiths kulturarvperspektiv gjør det relevant også å undersøke hvordan gjenstandenes betydning blir skapt og formidlet i samiske miljøer.",
+          "id": "norsk_folkemuseum_quiz_70",
+          "quiz_id": "historie_norsk_folkemuseum_set_10_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_folkemuseum",
+          "placeId": "norsk_folkemuseum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "folk-baastede",
+            "smith-anu",
+            "smith-routledge"
+          ],
+          "source_urls": [
+            "https://norskfolkemuseum.no/baastede",
+            "https://chms.cass.anu.edu.au/research/publications/uses-heritage",
+            "https://www.routledge.com/Uses-of-Heritage/Smith/p/book/9780415318303"
+          ],
+          "source_origin": "external",
+          "source_location": "Tilbakeføringen av samisk kulturarv",
+          "explanation": "Bååstede flyttet råderett. Smiths kulturarvperspektiv gjør det relevant også å undersøke hvordan gjenstandenes betydning blir skapt og formidlet i samiske miljøer.",
+          "tags": [
+            "norsk_folkemuseum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "folk-baastede",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Folkemuseum – Bååstede",
+              "url": "https://norskfolkemuseum.no/baastede",
+              "claim_basis": "Bååstede flyttet råderett. Smiths kulturarvperspektiv gjør det relevant også å undersøke hvordan gjenstandenes betydning blir skapt og formidlet i samiske miljøer.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "smith-anu",
+              "source_type": "author_institution_or_publisher_description",
+              "title": "ANU Centre for Heritage and Museum Studies – Uses of Heritage",
+              "url": "https://chms.cass.anu.edu.au/research/publications/uses-heritage",
+              "claim_basis": "Bååstede flyttet råderett. Smiths kulturarvperspektiv gjør det relevant også å undersøke hvordan gjenstandenes betydning blir skapt og formidlet i samiske miljøer.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "smith-routledge",
+              "source_type": "author_institution_or_publisher_description",
+              "title": "Laurajane Smith – Uses of Heritage (Routledge)",
+              "url": "https://www.routledge.com/Uses-of-Heritage/Smith/p/book/9780415318303",
+              "claim_basis": "Bååstede flyttet råderett. Smiths kulturarvperspektiv gjør det relevant også å undersøke hvordan gjenstandenes betydning blir skapt og formidlet i samiske miljøer.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "topic_hook_id": "his_kulturminneutvelgelse_verdi",
+          "thinker_id": "laurajane_smith",
+          "theory_ref": {
+            "topic_hook_id": "his_kulturminneutvelgelse_verdi",
+            "thinker_id": "laurajane_smith",
+            "work": "Uses of Heritage",
+            "why_it_helps": "Skiller eierskap til tingen fra rett til og praksis omkring fortolkningen."
+          },
+          "work": "Uses of Heritage",
+          "thinker_name": "Laurajane Smith",
+          "primary_knowledge_unit_id": "ku_historie_baastede_flyttet_raderet_58ee74d4e8",
+          "knowledge_unit_ids": [
+            "ku_historie_baastede_flyttet_raderet_58ee74d4e8",
+            "ku_historie_smiths_kulturarvperspekt_bf4b08c50b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "method_id": "met_museums_og_samlingsanalyse",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

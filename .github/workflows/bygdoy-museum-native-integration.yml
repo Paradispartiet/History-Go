@@ -1,0 +1,63 @@
+name: Bygdøy museum isolated native generation
+on:
+  push:
+    branches:
+      - dot/oslo-bygdoy-two-museum-major-20270102-native
+    paths:
+      - '.github/workflows/bygdoy-museum-native-integration.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bygdoy-museum-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  generate:
+    if: github.ref == 'refs/heads/dot/oslo-bygdoy-two-museum-major-20270102-native'
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: dot/oslo-bygdoy-two-museum-major-20270102-native
+          persist-credentials: true
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Build existing canonical outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm run places:index:build
+          npm run knowledge:canonical:write
+          npm run place-open:build
+          npm run epoker:places:build
+          node scripts/build-fagverk-release-manifest.mjs
+          npm run knowledge:canonical:check
+          npm run place-open:check
+          npm run epoker:places:check
+          node scripts/build-fagverk-release-manifest.mjs --check
+          node --test tests/bygdoy-museum-brands-contract.test.mjs tests/bygdoy-museum-relations.test.mjs
+      - name: Verify exact locally reviewed outputs and commit only allowlisted paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PYTHON'
+          import hashlib, json, pathlib, subprocess
+          expected = {'data/epoker/epoke-place-index.json': '5ca2c6f747c9af70c38b929ea24c95e888a1794748274815b3dfd57fd7270c45', 'data/fagverk/fagverk_release.json': '63eb7a107343efc9b7cbe244ac256897b7684c8d11ddd33e6bb25c10f96c794b', 'data/knowledge/knowledge_units.generated.json': 'c7f900264e23f4cd97164e8ca09a31cfcda39e0ddba1e04eae718a7f20d0bc1a', 'data/places/places_index.json': '7d9208b033690201e83398673f1aa46657c815eb87a81d294dfa3b1d651f6ec6', 'data/runtime/leksikon-all/part-011.json': 'f2c9a2649cb3782c6412d3c9f50460d780070021e993206830c69b2b86682566', 'data/runtime/lesespor-all.json': 'c3bf6cd29347e9738f3a9943719646a730566b52494cf8f69bbe59880a6f6a67', 'data/runtime/people-all/part-008.json': '77490bc0667f73783c2d876711d06fe521717b809be86d9d682f786a80715c1f', 'data/runtime/place-open/hammersborg_torg.json': '7804b7fbca8cdd1d91d6c76e6c319b4ba4536e9ab7762c9796ac99b16634e324', 'data/runtime/place-open/minneparken_gamlebyen.json': '5778cbd71fe5837ecf28a600bcae66db8a880ee4894d22c80207428476f9b5e4', 'data/runtime/place-open/norsk_folkemuseum.json': 'c4d847816fd0d8d329bccb6e9b2aa02efec2aba8d93ce5fadae428d1a2821bbe', 'data/runtime/place-open/norsk_maritimt_museum.json': '07217383ff261acb03f325211fb4f2c5d53c9414df5a6206c47ecd09deaf596b', 'data/runtime/place-open/oslo_s.json': '3d86e81edc344242415375b20c3103038cf646554ed46f7996e7b19d9e1c0194', 'data/runtime/place-open/romsaås.json': '7ba3a9c16514cc6625ad853b127e2a963496dea36657046aa24d0ff7d386eb9c', 'data/runtime/place-open/spikersuppa.json': 'f4fbb065daaaaa714a412138fc5c7379ce6b0bd45ce30723ca238f6caee30d32', 'reports/knowledge-id-backfill.json': 'ba1985d0aee3092b929755cf8d74b5f18c0e093a409004790bfb7a2ef3d886b5'}
+          changed = set(subprocess.check_output(['git','diff','--name-only','-z']).decode().strip('\0').split('\0'))
+          changed.discard('')
+          assert changed == set(expected), (sorted(changed-set(expected)),sorted(set(expected)-changed))
+          for name, sha in expected.items():
+              actual = hashlib.sha256(pathlib.Path(name).read_bytes()).hexdigest()
+              assert actual == sha, (name, actual, sha)
+              print(name, actual)
+          subprocess.run(['git','add','--',*expected],check=True)
+          PYTHON
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Generate exact canonical Bygdøy museum data'
+          git push origin HEAD:refs/heads/dot/oslo-bygdoy-two-museum-major-20270102-native

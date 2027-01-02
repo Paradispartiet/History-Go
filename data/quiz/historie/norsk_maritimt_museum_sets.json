@@ -1,0 +1,4178 @@
+{
+  "targetId": "norsk_maritimt_museum",
+  "categoryId": "historie",
+  "generator_version": "historygo_source_review_bygdoy_major_20270102",
+  "production_context": {
+    "manifest_category": "historie",
+    "source_brief": "data/quiz/production_briefs/historie/norsk_maritimt_museum.json",
+    "context_artifact": "data/quiz/production_context/historie/norsk_maritimt_museum.json",
+    "standard_version": "3.5",
+    "profile": "major_10x7",
+    "pensum_module_ids": [
+      "his_kilder_arkiv_spor",
+      "his_minne_kulturarv_historiebruk",
+      "his_okonomi_handel_materielle_systemer"
+    ],
+    "emne_ids": [
+      "em_his_kulturminner_bevaring",
+      "em_his_minnesteder_historiebruk",
+      "em_his_museum_samling_kanon",
+      "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+      "em_his_spor_materialitet"
+    ],
+    "topic_hook_ids": [
+      "his_spor_materialitet"
+    ],
+    "method_ids": [
+      "met_kildekritikk",
+      "met_museums_og_samlingsanalyse",
+      "met_restaurerings_autentisitetsanalyse",
+      "met_sporlesning"
+    ],
+    "thinker_ids": [
+      "carlo_ginzburg"
+    ],
+    "works": [
+      "Clues, Myths, and the Historical Method"
+    ],
+    "source_review_status": "reviewed",
+    "existing_quiz_audit": {
+      "searched_paths": [
+        "git ls-tree -r HEAD",
+        "data/quiz/**",
+        "data/quizcards/**",
+        "data/knowledge/**",
+        "data/stories/**",
+        "data/runtime/place-open/norsk_maritimt_museum.json"
+      ],
+      "active_before": [],
+      "decisions": [
+        "Full exact checkout 98679a301d: no matching learning target ID or direct alias in quiz, QuizCard, Knowledge; full tree covers 37 190 entries. 144/145 active aggregate/legacy and card source files individually fetched with matching Git blobs; the missing pre-existing unrelated card file is preserved, not invented. Two existing museum Stories retained byte-identically. Existing place quiz_profile preserved."
+      ],
+      "knowledge_migration": [
+        "Create new canonical question IDs and run existing Knowledge generator, not manual invented IDs."
+      ]
+    },
+    "profile_decision": {
+      "profile": "major",
+      "set_count": 10,
+      "questions_per_set": 7,
+      "justification": "Ti ulike, dokumenterte læringsløp: Museets opprinnelse og nasjonale ansvar, Båtsamlingen, kystens miljøer og håndverk, Arkitekturen og anlegget på Bygdøynes, Marinarkeologi og Vaaghals, Utstyr, modeller, sjømannskap og teknologi, I rute og DS Sandnæs, Svanen gjennom fartøyets faser, Tolkning, bevaring og formidling, Konservering, materialer og bevaringsvalg, Havnearkeologi og hverdagsobjekter. Major-profilen 10x7 er begrunnet i de uavhengige kildesporene, ikke i et antallsmål."
+    },
+    "held_back_candidates": [
+      {
+        "track": "Physical visit, entrance and GPS",
+        "reason": "Not part of digital learning revision; preserve existing canonical state."
+      },
+      {
+        "track": "Current attendance, exact maritime county count",
+        "reason": "Not reliably stable or sources reflect different periods."
+      }
+    ],
+    "theory_start_phase": "final",
+    "method_start_phase": "middle",
+    "resolved_files": {
+      "pensum": "data/fag/historie/historiepensum_canonical_v4_5.json",
+      "emner": "data/fag/historie/emner_historie_canonical_v4_5.json",
+      "fagkart": "data/fag/historie/fagkart_historie_canonical_v4_5.json",
+      "methods": "data/fag/historie/methods_historie_canonical_v4_5.json",
+      "supersetQuizMal": "data/fag/historie/supersetQUIZMAL_historie.json",
+      "quizStandard": "data/quiz/regler/QUIZ_PRODUCTION_CANONICAL.md",
+      "quizQuestionSchema": "data/quiz/regler/QUIZ_QUESTION_SCHEMA_V2.json"
+    },
+    "required_inputs_loaded": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "profile_snapshot": {
+    "place_type": "museum",
+    "subtype": "nasjonalt_maritimt_kulturhistorisk_museum",
+    "signature_features": [
+      "grunnlagt i 1914 med samlinger fra jubileumsutstillingen i Kristiania",
+      "nasjonalt ansvar for norsk maritim kulturarv",
+      "eget museumsanlegg på Bygdøynes",
+      "første byggetrinn på Bygdøynes stod ferdig i 1958",
+      "arkitektur av Trond Eliassen og Birger Lambertz-Nilssen"
+    ],
+    "primary_angles": [
+      "maritim_historie",
+      "museumshistorie",
+      "sjoefart",
+      "arkitektur",
+      "kulturarv"
+    ],
+    "question_families": [
+      "historisk_endring",
+      "institusjonshistorie",
+      "maritim_kultur",
+      "arkitektur",
+      "kontrast"
+    ],
+    "avoid_angles": [
+      "generisk_sjofartsmuseum",
+      "slå_sammen_med_fram_eller_kon_tiki"
+    ],
+    "must_include": [
+      "grunnleggelsen i 1914",
+      "rollen som nasjonalt museum for maritim kulturarv",
+      "det selvstendige museumsanlegget på Bygdøynes"
+    ],
+    "contrast_targets": [
+      "frammuseet",
+      "kon_tiki_museet",
+      "norsk_folkemuseum"
+    ],
+    "notes": "Spør stedet gjennom norsk maritim kulturarv og museumsanleggets egen historie. Nærhet til Fram- og Kon-Tiki-museene betyr ikke at de er samme place."
+  },
+  "sources": {
+    "maritime-en": "https://marmuseum.no/en/about-the-museum",
+    "maritime-boat": "https://marmuseum.no/sjoveien",
+    "maritime-collection": "https://marmuseum.no/samling",
+    "maritime-about": "https://marmuseum.no/om-norsk-maritimt-museum",
+    "maritime-grounds": "https://marmuseum.no/uteomradet",
+    "maritime-vaaghals": "https://marmuseum.no/vaaghals",
+    "mar-boatlab": "https://marmuseum.no/en/the-boat-lab",
+    "mar-conservation": "https://marmuseum.no/konservering",
+    "maritime-route": "https://marmuseum.no/i-rute",
+    "maritime-svanen": "https://marmuseum.no/om-svanen",
+    "mar-maritime-oslo": "https://marmuseum.no/maritime-oslo",
+    "mar-wooden-bowls": "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne",
+    "ginzburg-jhu": "https://www.press.jhu.edu/books/title/10644/clues-myths-and-historical-method",
+    "mar-underwater": "https://marmuseum.no/vart-samfunnsoppdrag-under-vann"
+  },
+  "sets": [
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_1",
+      "level": 1,
+      "order": 1,
+      "xp": 50,
+      "title": "Museets opprinnelse og nasjonale ansvar",
+      "phase": "opening",
+      "questions": [
+        {
+          "question": "Hva var det tidlige utgangspunktet for Norsk Maritimt Museums samlinger?",
+          "options": [
+            "Materiale fra jubileumsutstillingen i Kristiania",
+            "Båtsamlingen som først ble utstilt da Båthallen åpnet",
+            "Den norske handelsflåtens jubileumssamlinger fra mellomkrigstiden",
+            "En enkelt samling etter Fram-ekspedisjonen"
+          ],
+          "answer": "Materiale fra jubileumsutstillingen i Kristiania",
+          "answerIndex": 0,
+          "knowledge": "Utstillingen i 1914 bidro til å danne grunnlaget for Norsk Sjøfartsmuseum.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_maritimt_museum-learning-01",
+          "claim_basis": "Utstillingen i 1914 bidro til å danne grunnlaget for Norsk Sjøfartsmuseum.",
+          "id": "norsk_maritimt_museum_quiz_01",
+          "quiz_id": "historie_norsk_maritimt_museum_set_1_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-en"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/en/about-the-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "About the Norwegian Maritime Museum",
+          "explanation": "Utstillingen i 1914 bidro til å danne grunnlaget for Norsk Sjøfartsmuseum.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-en",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – About the Norwegian Maritime Museum",
+              "url": "https://marmuseum.no/en/about-the-museum",
+              "claim_basis": "Utstillingen i 1914 bidro til å danne grunnlaget for Norsk Sjøfartsmuseum.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_utstillingen_i_1914_bidr_b31b920872",
+          "knowledge_unit_ids": [
+            "ku_historie_utstillingen_i_1914_bidr_b31b920872"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken var Norsk Maritimt Museums første utstillingsbygning på Bygdøynes?",
+          "options": [
+            "Båthallen",
+            "En paviljong fra Bergensutstillingen",
+            "Triangelbygget",
+            "Hovedbygget"
+          ],
+          "answer": "Båthallen",
+          "answerIndex": 0,
+          "knowledge": "Båthallen ble åpnet i 1958 som museets første permanente bygning her.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_maritimt_museum-learning-02",
+          "claim_basis": "Båthallen ble åpnet i 1958 som museets første permanente bygning her.",
+          "id": "norsk_maritimt_museum_quiz_02",
+          "quiz_id": "historie_norsk_maritimt_museum_set_1_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Båthallen",
+          "explanation": "Båthallen ble åpnet i 1958 som museets første permanente bygning her.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Båthallen ble åpnet i 1958 som museets første permanente bygning her.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_bathallen_ble_apnet_i_19_e4debf18d5",
+          "knowledge_unit_ids": [
+            "ku_historie_bathallen_ble_apnet_i_19_e4debf18d5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilke to museer ligger ved siden av Norsk Maritimt Museum på Bygdøynes?",
+          "options": [
+            "Nasjonalmuseet og MUNCH",
+            "Norsk Folkemuseum og Eidsvoll 1814",
+            "Vigelandmuseet og Teknisk museum",
+            "Frammuseet og Kon-Tiki Museet"
+          ],
+          "answer": "Frammuseet og Kon-Tiki Museet",
+          "answerIndex": 3,
+          "knowledge": "De tre museene ligger ved Bygdøynes, med forskjellige samlingsområder.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_maritimt_museum-learning-10",
+          "claim_basis": "De tre museene ligger ved Bygdøynes, med forskjellige samlingsområder.",
+          "id": "norsk_maritimt_museum_quiz_03",
+          "quiz_id": "historie_norsk_maritimt_museum_set_1_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-en"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/en/about-the-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "About the Norwegian Maritime Museum",
+          "explanation": "De tre museene ligger ved Bygdøynes, med forskjellige samlingsområder.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-en",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – About the Norwegian Maritime Museum",
+              "url": "https://marmuseum.no/en/about-the-museum",
+              "claim_basis": "De tre museene ligger ved Bygdøynes, med forskjellige samlingsområder.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_de_tre_museene_ligger_ve_24eb25b32d",
+          "knowledge_unit_ids": [
+            "ku_historie_de_tre_museene_ligger_ve_24eb25b32d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken stiftelse har Norsk Maritimt Museum vært del av siden 2015?",
+          "options": [
+            "Stiftelsen Oslo Museum",
+            "Stiftelsen Norsk Folkemuseum",
+            "Stiftelsen Norsk Teknisk Museum",
+            "Stiftelsen Nasjonalmuseet"
+          ],
+          "answer": "Stiftelsen Norsk Folkemuseum",
+          "answerIndex": 1,
+          "knowledge": "Museet ble del av samme museumsstiftelse som Folkemuseet.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_maritimt_museum-learning-20",
+          "claim_basis": "Museet ble del av samme museumsstiftelse som Folkemuseet.",
+          "id": "norsk_maritimt_museum_quiz_04",
+          "quiz_id": "historie_norsk_maritimt_museum_set_1_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-en"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/en/about-the-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "About the Norwegian Maritime Museum",
+          "explanation": "Museet ble del av samme museumsstiftelse som Folkemuseet.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-en",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – About the Norwegian Maritime Museum",
+              "url": "https://marmuseum.no/en/about-the-museum",
+              "claim_basis": "Museet ble del av samme museumsstiftelse som Folkemuseet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_ble_del_av_samme__ebe647971a",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_ble_del_av_samme__ebe647971a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva ønsket jubileumsutstillingen i Kristiania blant annet å vise?",
+          "options": [
+            "Et permanent museumsanlegg på Bygdøynes",
+            "Bare rekonstruksjonen av ett arkeologisk fartøy",
+            "En historiesamling begrenset til Oslo før 1814",
+            "Norges økonomiske og teknologiske utvikling siden grunnlovsåret"
+          ],
+          "answer": "Norges økonomiske og teknologiske utvikling siden grunnlovsåret",
+          "answerIndex": 3,
+          "knowledge": "Sjøfart hadde en viktig plass i jubileumsutstillingens fremstilling av utviklingen siden 1814.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_maritimt_museum-learning-25",
+          "claim_basis": "Sjøfart hadde en viktig plass i jubileumsutstillingens fremstilling av utviklingen siden 1814.",
+          "id": "norsk_maritimt_museum_quiz_05",
+          "quiz_id": "historie_norsk_maritimt_museum_set_1_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-collection"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Gjenstandssamlinger",
+          "explanation": "Sjøfart hadde en viktig plass i jubileumsutstillingens fremstilling av utviklingen siden 1814.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-collection",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Samlinger",
+              "url": "https://marmuseum.no/samling",
+              "claim_basis": "Sjøfart hadde en viktig plass i jubileumsutstillingens fremstilling av utviklingen siden 1814.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_sj_fart_hadde_en_viktig__82f7c8a0a0",
+          "knowledge_unit_ids": [
+            "ku_historie_sj_fart_hadde_en_viktig__82f7c8a0a0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva er en viktig oppgave for museets marinarkeologiske virksomhet?",
+          "options": [
+            "Vedlikehold av alle norske veier langs kysten",
+            "Registrering av kun nye fritidsbåter i Oslo havn",
+            "Forvaltning av maritime kulturminner i et større geografisk område",
+            "Forvaltning av alle middelalderkirker på land"
+          ],
+          "answer": "Forvaltning av maritime kulturminner i et større geografisk område",
+          "answerIndex": 2,
+          "knowledge": "Museet har i tillegg til utstillingene et omfattende geografisk kulturminneansvar.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_maritimt_museum-learning-26",
+          "claim_basis": "Museet har i tillegg til utstillingene et omfattende geografisk kulturminneansvar.",
+          "id": "norsk_maritimt_museum_quiz_06",
+          "quiz_id": "historie_norsk_maritimt_museum_set_1_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-en"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/en/about-the-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "About the Norwegian Maritime Museum",
+          "explanation": "Museet har i tillegg til utstillingene et omfattende geografisk kulturminneansvar.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-en",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – About the Norwegian Maritime Museum",
+              "url": "https://marmuseum.no/en/about-the-museum",
+              "claim_basis": "Museet har i tillegg til utstillingene et omfattende geografisk kulturminneansvar.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_har_i_tillegg_til_6fa19cae36",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_har_i_tillegg_til_6fa19cae36"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken utstilling om norsk sjøfart åpnet Båthallen med ved siden av tradisjonsbåtene?",
+          "options": [
+            "Passasjerflyenes historie",
+            "Sjøfart i seilskutetiden",
+            "Norske elektriske jernbaner",
+            "Moderne flytende oljeplattformer"
+          ],
+          "answer": "Sjøfart i seilskutetiden",
+          "answerIndex": 1,
+          "knowledge": "Ved åpningen presenterte Båthallen både kystbåter og sjøfart under seilskutetiden.",
+          "difficulty": 1,
+          "emne_id": "em_his_museum_samling_kanon",
+          "claim_id": "norsk_maritimt_museum-learning-45",
+          "claim_basis": "Ved åpningen presenterte Båthallen både kystbåter og sjøfart under seilskutetiden.",
+          "id": "norsk_maritimt_museum_quiz_07",
+          "quiz_id": "historie_norsk_maritimt_museum_set_1_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Båthallen",
+          "explanation": "Ved åpningen presenterte Båthallen både kystbåter og sjøfart under seilskutetiden.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Ved åpningen presenterte Båthallen både kystbåter og sjøfart under seilskutetiden.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_ved_apningen_presenterte_2d3ad21659",
+          "knowledge_unit_ids": [
+            "ku_historie_ved_apningen_presenterte_2d3ad21659"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_2",
+      "level": 2,
+      "order": 2,
+      "xp": 50,
+      "title": "Båtsamlingen, kystens miljøer og håndverk",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hva gjorde Bernhard Færøyvik særlig viktig for museet?",
+          "options": [
+            "Han ledet rekonstruksjonen av Barcode 6",
+            "Han bygde opp kjernen av tradisjonelle åpne båter",
+            "Han bygde den tremastede skonnerten Svanen",
+            "Han tegnet museets første bygg på Bygdøynes"
+          ],
+          "answer": "Han bygde opp kjernen av tradisjonelle åpne båter",
+          "answerIndex": 1,
+          "knowledge": "Færøyvik dokumenterte og samlet båtbyggertradisjoner fra kysten.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-03",
+          "claim_basis": "Færøyvik dokumenterte og samlet båtbyggertradisjoner fra kysten.",
+          "id": "norsk_maritimt_museum_quiz_08",
+          "quiz_id": "historie_norsk_maritimt_museum_set_2_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Båtsamlingen",
+          "explanation": "Færøyvik dokumenterte og samlet båtbyggertradisjoner fra kysten.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Færøyvik dokumenterte og samlet båtbyggertradisjoner fra kysten.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_f_r_yvik_dokumenterte_og_651ace4db3",
+          "knowledge_unit_ids": [
+            "ku_historie_f_r_yvik_dokumenterte_og_651ace4db3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilke geografiske hovedforskjeller i byggeskikk er synlige i tradisjonsbåtsamlingen?",
+          "options": [
+            "Kun forskjeller mellom byverft i Oslo",
+            "Forskjeller mellom Middelhavet og Stillehavet",
+            "Forskjeller mellom Øst-, Vest- og Nord-Norge",
+            "Kun forskjeller mellom norske innlandskommuner"
+          ],
+          "answer": "Forskjeller mellom Øst-, Vest- og Nord-Norge",
+          "answerIndex": 2,
+          "knowledge": "Båtene representerer ulike bruksområder og regional byggeskikk langs norskekysten.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-05",
+          "claim_basis": "Båtene representerer ulike bruksområder og regional byggeskikk langs norskekysten.",
+          "id": "norsk_maritimt_museum_quiz_09",
+          "quiz_id": "historie_norsk_maritimt_museum_set_2_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Båtsamlingen",
+          "explanation": "Båtene representerer ulike bruksområder og regional byggeskikk langs norskekysten.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Båtene representerer ulike bruksområder og regional byggeskikk langs norskekysten.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_batene_representerer_uli_ea0e88d4a6",
+          "knowledge_unit_ids": [
+            "ku_historie_batene_representerer_uli_ea0e88d4a6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken båttype er den største i tradisjonsbåtsamlingen i Båthallen?",
+          "options": [
+            "Fembøring",
+            "Oselvar",
+            "Færing",
+            "Pram"
+          ],
+          "answer": "Fembøring",
+          "answerIndex": 0,
+          "knowledge": "Museet omtaler fembøringen som den største båten i samlingen.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-06",
+          "claim_basis": "Museet omtaler fembøringen som den største båten i samlingen.",
+          "id": "norsk_maritimt_museum_quiz_10",
+          "quiz_id": "historie_norsk_maritimt_museum_set_2_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Båtsamlingen",
+          "explanation": "Museet omtaler fembøringen som den største båten i samlingen.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Museet omtaler fembøringen som den største båten i samlingen.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_omtaler_femb_ring_f8d2c6c83d",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_omtaler_femb_ring_f8d2c6c83d"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvor mange tradisjonsbåter fra 1800-tallet utgjør kjernen i Sjøveien-utstillingen ifølge museet?",
+          "options": [
+            "5",
+            "13",
+            "40",
+            "21"
+          ],
+          "answer": "13",
+          "answerIndex": 1,
+          "knowledge": "Museet oppgir tretten tradisjonsbåter som utstillingens kjerne.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-13",
+          "claim_basis": "Museet oppgir tretten tradisjonsbåter som utstillingens kjerne.",
+          "id": "norsk_maritimt_museum_quiz_11",
+          "quiz_id": "historie_norsk_maritimt_museum_set_2_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Båtsamlingen",
+          "explanation": "Museet oppgir tretten tradisjonsbåter som utstillingens kjerne.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Museet oppgir tretten tradisjonsbåter som utstillingens kjerne.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_oppgir_tretten_tr_d840d4dec8",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_oppgir_tretten_tr_d840d4dec8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var tyngdepunktet i alderen til museets tradisjonsbåtsamling?",
+          "options": [
+            "Senere del av 1800-tallet og tidlig 1900-tall",
+            "Tidlig og høy middelalder",
+            "Etterkrigstidens motoriserte fiskeflåte",
+            "Kun 1600-tallets renessansefartøy"
+          ],
+          "answer": "Senere del av 1800-tallet og tidlig 1900-tall",
+          "answerIndex": 0,
+          "knowledge": "Museet oppgir denne perioden som samlingens tyngdepunkt, selv om maritime samlinger for øvrig dekker et langt større tidsspenn.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-16",
+          "claim_basis": "Museet oppgir denne perioden som samlingens tyngdepunkt, selv om maritime samlinger for øvrig dekker et langt større tidsspenn.",
+          "id": "norsk_maritimt_museum_quiz_12",
+          "quiz_id": "historie_norsk_maritimt_museum_set_2_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Båtsamlingen",
+          "explanation": "Museet oppgir denne perioden som samlingens tyngdepunkt, selv om maritime samlinger for øvrig dekker et langt større tidsspenn.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Museet oppgir denne perioden som samlingens tyngdepunkt, selv om maritime samlinger for øvrig dekker et langt større tidsspenn.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_oppgir_denne_peri_da9dc3be91",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_oppgir_denne_peri_da9dc3be91"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken bygningsform er Båthallen i slekt med hos nabomuseet?",
+          "options": [
+            "Anleggets eget senere triangelbygg",
+            "Kon-Tiki-museets formidlingslokale for flåter",
+            "Naustformen i Frammuseet, gjentatt i mindre skala",
+            "En flyttet murgård fra Folkemuseet"
+          ],
+          "answer": "Naustformen i Frammuseet, gjentatt i mindre skala",
+          "answerIndex": 2,
+          "knowledge": "Museets historikk beskriver den mindre, tilsvarende naustformen som et konkret arkitektonisk fellestrekk; institusjonene er likevel separate.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-43",
+          "claim_basis": "Museets historikk beskriver den mindre, tilsvarende naustformen som et konkret arkitektonisk fellestrekk; institusjonene er likevel separate.",
+          "id": "norsk_maritimt_museum_quiz_13",
+          "quiz_id": "historie_norsk_maritimt_museum_set_2_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Båthallen",
+          "explanation": "Museets historikk beskriver den mindre, tilsvarende naustformen som et konkret arkitektonisk fellestrekk; institusjonene er likevel separate.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Museets historikk beskriver den mindre, tilsvarende naustformen som et konkret arkitektonisk fellestrekk; institusjonene er likevel separate.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museets_historikk_beskri_1a06aa6690",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_historikk_beskri_1a06aa6690"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva fremhever Sjøveien-utstillingen i tillegg til historiske båter?",
+          "options": [
+            "En fullstendig historie om Oslo trikk",
+            "Forholdet mellom mennesker, hav, ressurser og miljø",
+            "Bare kunstneriske portretter av sjømenn",
+            "Utviklingen av boligsosiale reformer på land alene"
+          ],
+          "answer": "Forholdet mellom mennesker, hav, ressurser og miljø",
+          "answerIndex": 1,
+          "knowledge": "Utstillingen setter kulturhistorien i sammenheng med natur, teknologi og miljøspørsmål.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-44",
+          "claim_basis": "Utstillingen setter kulturhistorien i sammenheng med natur, teknologi og miljøspørsmål.",
+          "id": "norsk_maritimt_museum_quiz_14",
+          "quiz_id": "historie_norsk_maritimt_museum_set_2_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Sjøveien",
+          "explanation": "Utstillingen setter kulturhistorien i sammenheng med natur, teknologi og miljøspørsmål.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Utstillingen setter kulturhistorien i sammenheng med natur, teknologi og miljøspørsmål.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_utstillingen_setter_kult_440d784596",
+          "knowledge_unit_ids": [
+            "ku_historie_utstillingen_setter_kult_440d784596"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_3",
+      "level": 3,
+      "order": 3,
+      "xp": 50,
+      "title": "Arkitekturen og anlegget på Bygdøynes",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hvilket materialgrep kjennetegner museumsanleggets arkitektur?",
+          "options": [
+            "Tegl, kobber og tre i samspill med terrenget",
+            "En stål- og glassfasade uten murte terrasser",
+            "En lukket, ensartet betongkasse med liten terrengtilpasning",
+            "Gjenreiste laftehus fra ulike bygder som hovedbygg"
+          ],
+          "answer": "Tegl, kobber og tre i samspill med terrenget",
+          "answerIndex": 0,
+          "knowledge": "Arkitektene la vekt på materialer, håndverk og tilpasningen til landskapet.",
+          "difficulty": 1,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-07",
+          "claim_basis": "Arkitektene la vekt på materialer, håndverk og tilpasningen til landskapet.",
+          "id": "norsk_maritimt_museum_quiz_15",
+          "quiz_id": "historie_norsk_maritimt_museum_set_3_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-about"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-norsk-maritimt-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Museumsanlegget og arkitekturen",
+          "explanation": "Arkitektene la vekt på materialer, håndverk og tilpasningen til landskapet.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-about",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Norsk Maritimt Museum",
+              "url": "https://marmuseum.no/om-norsk-maritimt-museum",
+              "claim_basis": "Arkitektene la vekt på materialer, håndverk og tilpasningen til landskapet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_arkitektene_la_vekt_pa_m_40e8b59a9a",
+          "knowledge_unit_ids": [
+            "ku_historie_arkitektene_la_vekt_pa_m_40e8b59a9a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilke arkitekter samarbeidet om museumsanlegget?",
+          "options": [
+            "Hans Aall og Moltke Moe",
+            "Fridtjof Nansen og Thor Heyerdahl",
+            "Gustav Storm og Reidar Kjellberg",
+            "Trond Eliassen og Birger Lambertz-Nilssen"
+          ],
+          "answer": "Trond Eliassen og Birger Lambertz-Nilssen",
+          "answerIndex": 3,
+          "knowledge": "De to arkitektene utformet et anlegg som ble videreført gjennom flere byggetrinn.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-14",
+          "claim_basis": "De to arkitektene utformet et anlegg som ble videreført gjennom flere byggetrinn.",
+          "id": "norsk_maritimt_museum_quiz_16",
+          "quiz_id": "historie_norsk_maritimt_museum_set_3_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-about"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-norsk-maritimt-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Museumsanlegget og arkitekturen",
+          "explanation": "De to arkitektene utformet et anlegg som ble videreført gjennom flere byggetrinn.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-about",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Norsk Maritimt Museum",
+              "url": "https://marmuseum.no/om-norsk-maritimt-museum",
+              "claim_basis": "De to arkitektene utformet et anlegg som ble videreført gjennom flere byggetrinn.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_de_to_arkitektene_utform_4eacea50b8",
+          "knowledge_unit_ids": [
+            "ku_historie_de_to_arkitektene_utform_4eacea50b8"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva er et særlig viktig trekk ved museumsanleggets utbygging?",
+          "options": [
+            "Samtlige bygninger ble flyttet fra samme fiskerlandsby",
+            "Anlegget består bare av et gammelt skip",
+            "Alle bygninger ble reist samtidig i middelalderen",
+            "Utstillingsbehov og andre museumsfunksjoner ble løst i flere etapper"
+          ],
+          "answer": "Utstillingsbehov og andre museumsfunksjoner ble løst i flere etapper",
+          "answerIndex": 3,
+          "knowledge": "Båthallen ble etterfulgt av flere trinn som rommet større utstillinger og andre funksjoner.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-15",
+          "claim_basis": "Båthallen ble etterfulgt av flere trinn som rommet større utstillinger og andre funksjoner.",
+          "id": "norsk_maritimt_museum_quiz_17",
+          "quiz_id": "historie_norsk_maritimt_museum_set_3_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-about"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-norsk-maritimt-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Museumsanlegget og arkitekturen",
+          "explanation": "Båthallen ble etterfulgt av flere trinn som rommet større utstillinger og andre funksjoner.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-about",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Norsk Maritimt Museum",
+              "url": "https://marmuseum.no/om-norsk-maritimt-museum",
+              "claim_basis": "Båthallen ble etterfulgt av flere trinn som rommet større utstillinger og andre funksjoner.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_bathallen_ble_etterfulgt_d2ec3fac1b",
+          "knowledge_unit_ids": [
+            "ku_historie_bathallen_ble_etterfulgt_d2ec3fac1b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva kan området ved museumshavna bidra med i en tolkning av museet?",
+          "options": [
+            "Det finnes ingen sammenheng mellom bygg og fjord",
+            "Det beviser at alle båter alltid ligger i havna",
+            "Det gjør gjenstandenes proveniens uvesentlig",
+            "Det viser forbindelsen mellom samlingen, sjøen og levende maritime miljøer"
+          ],
+          "answer": "Det viser forbindelsen mellom samlingen, sjøen og levende maritime miljøer",
+          "answerIndex": 3,
+          "knowledge": "Museets uteområde og havn gir et stedlig forhold til sjøen, uten å garantere hvert fartøys plassering.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-18",
+          "claim_basis": "Museets uteområde og havn gir et stedlig forhold til sjøen, uten å garantere hvert fartøys plassering.",
+          "id": "norsk_maritimt_museum_quiz_18",
+          "quiz_id": "historie_norsk_maritimt_museum_set_3_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-grounds"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/uteomradet"
+          ],
+          "source_origin": "external",
+          "source_location": "Uteområdet; Skonnerten Svanen",
+          "explanation": "Museets uteområde og havn gir et stedlig forhold til sjøen, uten å garantere hvert fartøys plassering.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-grounds",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Uteområdet",
+              "url": "https://marmuseum.no/uteomradet",
+              "claim_basis": "Museets uteområde og havn gir et stedlig forhold til sjøen, uten å garantere hvert fartøys plassering.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museets_uteomrade_og_hav_29fe5ff5cb",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_uteomrade_og_hav_29fe5ff5cb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilket bygg kom etter Båthallen i utviklingen av museumsanlegget?",
+          "options": [
+            "En separat stavkirke fra Gol",
+            "Et nytt bygg for Kon-Tiki-museet",
+            "En permanent utendørs utstilling uten museumsrom",
+            "Hovedbyggets første trinn med Sentralhallen og museumsfunksjoner"
+          ],
+          "answer": "Hovedbyggets første trinn med Sentralhallen og museumsfunksjoner",
+          "answerIndex": 3,
+          "knowledge": "Museet beskriver hovedbyggets første trinn fra 1964 med blant annet arkiv og bibliotek.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-27",
+          "claim_basis": "Museet beskriver hovedbyggets første trinn fra 1964 med blant annet arkiv og bibliotek.",
+          "id": "norsk_maritimt_museum_quiz_19",
+          "quiz_id": "historie_norsk_maritimt_museum_set_3_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-about"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-norsk-maritimt-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Museumsanlegget og arkitekturen",
+          "explanation": "Museet beskriver hovedbyggets første trinn fra 1964 med blant annet arkiv og bibliotek.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-about",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Norsk Maritimt Museum",
+              "url": "https://marmuseum.no/om-norsk-maritimt-museum",
+              "claim_basis": "Museet beskriver hovedbyggets første trinn fra 1964 med blant annet arkiv og bibliotek.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_beskriver_hovedby_4887edf881",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_beskriver_hovedby_4887edf881"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva markerte Triangelbygget i museumsanleggets historie?",
+          "options": [
+            "Grunnleggelsen av institusjonen i 1914",
+            "Gjenreisningen av en eldre byleilighet på Bygdøy",
+            "Åpningen av den opprinnelige Båthallen i 1958",
+            "Et senere byggetrinn med store utstillingssaler"
+          ],
+          "answer": "Et senere byggetrinn med store utstillingssaler",
+          "answerIndex": 3,
+          "knowledge": "Triangelbygget stod ferdig i 1974 som en utvidelse av anlegget.",
+          "difficulty": 2,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-28",
+          "claim_basis": "Triangelbygget stod ferdig i 1974 som en utvidelse av anlegget.",
+          "id": "norsk_maritimt_museum_quiz_20",
+          "quiz_id": "historie_norsk_maritimt_museum_set_3_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-about"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-norsk-maritimt-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Museumsanlegget og arkitekturen",
+          "explanation": "Triangelbygget stod ferdig i 1974 som en utvidelse av anlegget.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-about",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Norsk Maritimt Museum",
+              "url": "https://marmuseum.no/om-norsk-maritimt-museum",
+              "claim_basis": "Triangelbygget stod ferdig i 1974 som en utvidelse av anlegget.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_triangelbygget_stod_ferd_a150f2ed23",
+          "knowledge_unit_ids": [
+            "ku_historie_triangelbygget_stod_ferd_a150f2ed23"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva viser det at museumsbygningen har dykkergarasjer og faglokaler i senere byggetrinn?",
+          "options": [
+            "Museet er bare et friluftsområde uten forskning",
+            "Alle museumsrom er åpne for besøkende hele tiden",
+            "Anlegget ble kun bygget for oppbevaring av skipsmodeller",
+            "Museet har funksjoner utover publikumsutstillinger"
+          ],
+          "answer": "Museet har funksjoner utover publikumsutstillinger",
+          "answerIndex": 3,
+          "knowledge": "Byggetrinnene rommer infrastruktur og faglige arbeidsfunksjoner i tillegg til utstillingsareal.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-55",
+          "claim_basis": "Byggetrinnene rommer infrastruktur og faglige arbeidsfunksjoner i tillegg til utstillingsareal.",
+          "id": "norsk_maritimt_museum_quiz_21",
+          "quiz_id": "historie_norsk_maritimt_museum_set_3_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-about"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-norsk-maritimt-museum"
+          ],
+          "source_origin": "external",
+          "source_location": "Museumsanlegget og arkitekturen",
+          "explanation": "Byggetrinnene rommer infrastruktur og faglige arbeidsfunksjoner i tillegg til utstillingsareal.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-about",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Norsk Maritimt Museum",
+              "url": "https://marmuseum.no/om-norsk-maritimt-museum",
+              "claim_basis": "Byggetrinnene rommer infrastruktur og faglige arbeidsfunksjoner i tillegg til utstillingsareal.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_byggetrinnene_rommer_inf_3324a3e511",
+          "knowledge_unit_ids": [
+            "ku_historie_byggetrinnene_rommer_inf_3324a3e511"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_4",
+      "level": 4,
+      "order": 4,
+      "xp": 50,
+      "title": "Marinarkeologi og Vaaghals",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hva er forskjellen på Barcode 6 og Vaaghals?",
+          "options": [
+            "Begge er moderne rekonstruksjoner av to separate funn",
+            "Begge er arkeologiske originalfunn fra Bjørvika",
+            "Barcode 6 er et arkeologisk funn, Vaaghals en rekonstruksjon",
+            "Barcode 6 er rekonstruksjonen, Vaaghals det utgravde fartøyet"
+          ],
+          "answer": "Barcode 6 er et arkeologisk funn, Vaaghals en rekonstruksjon",
+          "answerIndex": 2,
+          "knowledge": "Rekonstruksjonen bygger på funnet fra Bjørvika, men er et nyere fartøy.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-04",
+          "claim_basis": "Rekonstruksjonen bygger på funnet fra Bjørvika, men er et nyere fartøy.",
+          "id": "norsk_maritimt_museum_quiz_22",
+          "quiz_id": "historie_norsk_maritimt_museum_set_4_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-vaaghals"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/vaaghals"
+          ],
+          "source_origin": "external",
+          "source_location": "Vaaghals; Barcode 6",
+          "explanation": "Rekonstruksjonen bygger på funnet fra Bjørvika, men er et nyere fartøy.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-vaaghals",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Vaaghals",
+              "url": "https://marmuseum.no/vaaghals",
+              "claim_basis": "Rekonstruksjonen bygger på funnet fra Bjørvika, men er et nyere fartøy.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_rekonstruksjonen_bygger__0f5f61c38c",
+          "knowledge_unit_ids": [
+            "ku_historie_rekonstruksjonen_bygger__0f5f61c38c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva kan praktisk bruk av en rekonstruert båt hjelpe forskere med?",
+          "options": [
+            "Erstatte dokumentasjonen av det arkeologiske originalfunnet",
+            "Bevise hvilken konkret eier båten hadde uten samtidige kilder",
+            "Prøve ut hypoteser om form og funksjon",
+            "Fastslå alle opprinnelige dimensjoner uten å sammenligne funnet"
+          ],
+          "answer": "Prøve ut hypoteser om form og funksjon",
+          "answerIndex": 2,
+          "knowledge": "Rekonstruksjon kan være et forskningsredskap, men må skilles fra originalt materiale.",
+          "difficulty": 1,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-08",
+          "claim_basis": "Rekonstruksjon kan være et forskningsredskap, men må skilles fra originalt materiale.",
+          "id": "norsk_maritimt_museum_quiz_23",
+          "quiz_id": "historie_norsk_maritimt_museum_set_4_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "mar-boatlab"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/en/the-boat-lab"
+          ],
+          "source_origin": "external",
+          "source_location": "Reconstruction process",
+          "explanation": "Rekonstruksjon kan være et forskningsredskap, men må skilles fra originalt materiale.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-boatlab",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – The Boat Lab",
+              "url": "https://marmuseum.no/en/the-boat-lab",
+              "claim_basis": "Rekonstruksjon kan være et forskningsredskap, men må skilles fra originalt materiale.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_sporlesning",
+          "primary_knowledge_unit_id": "ku_historie_rekonstruksjon_kan_v_re__8d505ad867",
+          "knowledge_unit_ids": [
+            "ku_historie_rekonstruksjon_kan_v_re__8d505ad867"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva gjør et arkeologisk båtfragment til en viktig historisk kilde?",
+          "options": [
+            "Fragmentet må alltid være komplett",
+            "Et fragment har ingen verdi uten å bli malt på nytt",
+            "Et fragment kan rent automatisk identifisere alle eiere",
+            "Materiale og sammenheng kan vise konstruksjon og bruk"
+          ],
+          "answer": "Materiale og sammenheng kan vise konstruksjon og bruk",
+          "answerIndex": 3,
+          "knowledge": "Funnkontekst og bevarte detaljer kan gi kunnskap selv når fartøyet ikke er helt.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-11",
+          "claim_basis": "Funnkontekst og bevarte detaljer kan gi kunnskap selv når fartøyet ikke er helt.",
+          "id": "norsk_maritimt_museum_quiz_24",
+          "quiz_id": "historie_norsk_maritimt_museum_set_4_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "mar-conservation"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/konservering"
+          ],
+          "source_origin": "external",
+          "source_location": "Båtvrak og marine funn av tre",
+          "explanation": "Funnkontekst og bevarte detaljer kan gi kunnskap selv når fartøyet ikke er helt.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-conservation",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Konservering",
+              "url": "https://marmuseum.no/konservering",
+              "claim_basis": "Funnkontekst og bevarte detaljer kan gi kunnskap selv når fartøyet ikke er helt.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_sporlesning",
+          "primary_knowledge_unit_id": "ku_historie_funnkontekst_og_bevarte__71339b3057",
+          "knowledge_unit_ids": [
+            "ku_historie_funnkontekst_og_bevarte__71339b3057"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva bør dokumenteres når en museumsbåt er rekonstruert?",
+          "options": [
+            "At rekonstruksjonen er den samme gamle gjenstanden",
+            "Hvilke deler som bygger på funn, og hva som er faglig tolkning",
+            "At alle nye materialer er arkeologiske",
+            "At dokumentasjon ikke er nødvendig"
+          ],
+          "answer": "Hvilke deler som bygger på funn, og hva som er faglig tolkning",
+          "answerIndex": 1,
+          "knowledge": "En faglig rekonstruksjon må synliggjøre grunnlaget og usikkerheten.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-12",
+          "claim_basis": "En faglig rekonstruksjon må synliggjøre grunnlaget og usikkerheten.",
+          "id": "norsk_maritimt_museum_quiz_25",
+          "quiz_id": "historie_norsk_maritimt_museum_set_4_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "mar-boatlab"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/en/the-boat-lab"
+          ],
+          "source_origin": "external",
+          "source_location": "Reconstruction process",
+          "explanation": "En faglig rekonstruksjon må synliggjøre grunnlaget og usikkerheten.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-boatlab",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – The Boat Lab",
+              "url": "https://marmuseum.no/en/the-boat-lab",
+              "claim_basis": "En faglig rekonstruksjon må synliggjøre grunnlaget og usikkerheten.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kildekritikk",
+          "primary_knowledge_unit_id": "ku_historie_en_faglig_rekonstruksjon_74f62267b6",
+          "knowledge_unit_ids": [
+            "ku_historie_en_faglig_rekonstruksjon_74f62267b6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hvilken kombinasjon av seil bruker rekonstruksjonen Vaaghals?",
+          "options": [
+            "Et storseil og en moderne spinnaker som eneste historiske rigg",
+            "To råseil, hovedseil og fokk",
+            "Tre latinerseil",
+            "Ett gaffelseil uten fokk"
+          ],
+          "answer": "To råseil, hovedseil og fokk",
+          "answerIndex": 1,
+          "knowledge": "Museet oppgir at rekonstruksjonen er rigget med hovedseil og fokk, begge råseil.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-29",
+          "claim_basis": "Museet oppgir at rekonstruksjonen er rigget med hovedseil og fokk, begge råseil.",
+          "id": "norsk_maritimt_museum_quiz_26",
+          "quiz_id": "historie_norsk_maritimt_museum_set_4_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-vaaghals"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/vaaghals"
+          ],
+          "source_origin": "external",
+          "source_location": "Vaaghals; Barcode 6",
+          "explanation": "Museet oppgir at rekonstruksjonen er rigget med hovedseil og fokk, begge råseil.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-vaaghals",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Vaaghals",
+              "url": "https://marmuseum.no/vaaghals",
+              "claim_basis": "Museet oppgir at rekonstruksjonen er rigget med hovedseil og fokk, begge råseil.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_oppgir_at_rekonst_b2bb9dbc3f",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_oppgir_at_rekonst_b2bb9dbc3f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva forteller at Barcode 6s originale båt var senket før bybrannen i 1624?",
+          "options": [
+            "Rekonstruksjonen må være bevart fra tiden før brannen",
+            "Fartøyet seilte nødvendigvis på polarekspedisjon",
+            "Funnet kan settes inn i et historisk bymiljø før brannen",
+            "Båtens eier er sikkert kjent kun fra årstallet"
+          ],
+          "answer": "Funnet kan settes inn i et historisk bymiljø før brannen",
+          "answerIndex": 2,
+          "knowledge": "Datering og funnkontekst gir et historisk tidsspenn uten å identifisere hver bruker av båten.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-30",
+          "claim_basis": "Datering og funnkontekst gir et historisk tidsspenn uten å identifisere hver bruker av båten.",
+          "id": "norsk_maritimt_museum_quiz_27",
+          "quiz_id": "historie_norsk_maritimt_museum_set_4_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-vaaghals"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/vaaghals"
+          ],
+          "source_origin": "external",
+          "source_location": "Vaaghals; Barcode 6",
+          "explanation": "Datering og funnkontekst gir et historisk tidsspenn uten å identifisere hver bruker av båten.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-vaaghals",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Vaaghals",
+              "url": "https://marmuseum.no/vaaghals",
+              "claim_basis": "Datering og funnkontekst gir et historisk tidsspenn uten å identifisere hver bruker av båten.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_datering_og_funnkontekst_e7f7d99e7a",
+          "knowledge_unit_ids": [
+            "ku_historie_datering_og_funnkontekst_e7f7d99e7a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva er særpreget ved Vaaghals’ fokkemast ifølge museets dokumentasjon?",
+          "options": [
+            "Den er plassert langt framme",
+            "Den er en av tre like master på en slettoppet skonnert",
+            "Den er plassert helt akter",
+            "Den er fjernet fra rekonstruksjonen"
+          ],
+          "answer": "Den er plassert langt framme",
+          "answerIndex": 0,
+          "knowledge": "Museet knytter plasseringen til historiske avbildninger av båter fra 1600-tallet.",
+          "difficulty": 3,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-53",
+          "claim_basis": "Museet knytter plasseringen til historiske avbildninger av båter fra 1600-tallet.",
+          "id": "norsk_maritimt_museum_quiz_28",
+          "quiz_id": "historie_norsk_maritimt_museum_set_4_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-vaaghals"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/vaaghals"
+          ],
+          "source_origin": "external",
+          "source_location": "Vaaghals; Barcode 6",
+          "explanation": "Museet knytter plasseringen til historiske avbildninger av båter fra 1600-tallet.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-vaaghals",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Vaaghals",
+              "url": "https://marmuseum.no/vaaghals",
+              "claim_basis": "Museet knytter plasseringen til historiske avbildninger av båter fra 1600-tallet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_knytter_plasserin_d0dd240593",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_knytter_plasserin_d0dd240593"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_5",
+      "level": 5,
+      "order": 5,
+      "xp": 50,
+      "title": "Utstyr, modeller, sjømannskap og teknologi",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hvilken samlingsgruppe kan belyse hvordan sjøfolk fant og kontrollerte kursen?",
+          "options": [
+            "Tegninger av teglsteinsfasader",
+            "Møbler og boliginteriører fra Wessels gate",
+            "Navigasjonsinstrumenter og navigasjonsverktøy",
+            "Tekstiler fra et nasjonalt draktmagasin"
+          ],
+          "answer": "Navigasjonsinstrumenter og navigasjonsverktøy",
+          "answerIndex": 2,
+          "knowledge": "Navigasjonsinstrumenter er en egen samlingsgruppe ved museet.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-21",
+          "claim_basis": "Navigasjonsinstrumenter er en egen samlingsgruppe ved museet.",
+          "id": "norsk_maritimt_museum_quiz_29",
+          "quiz_id": "historie_norsk_maritimt_museum_set_5_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-collection"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Noen gjenstandsgrupper",
+          "explanation": "Navigasjonsinstrumenter er en egen samlingsgruppe ved museet.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-collection",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Samlinger",
+              "url": "https://marmuseum.no/samling",
+              "claim_basis": "Navigasjonsinstrumenter er en egen samlingsgruppe ved museet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_navigasjonsinstrumenter__0fb6b5c36f",
+          "knowledge_unit_ids": [
+            "ku_historie_navigasjonsinstrumenter__0fb6b5c36f"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor er lykter og lanterner med i den maritime gjenstandssamlingen?",
+          "options": [
+            "De var først og fremst museumsbelysning",
+            "De var viktige for synlighet til sjøs",
+            "De var laget for å måle dypet i havna",
+            "De var utelukkende pynt på skipsmodeller"
+          ],
+          "answer": "De var viktige for synlighet til sjøs",
+          "answerIndex": 1,
+          "knowledge": "Lyskilder viser en konkret sikkerhets- og bruksfunksjon om bord.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-22",
+          "claim_basis": "Lyskilder viser en konkret sikkerhets- og bruksfunksjon om bord.",
+          "id": "norsk_maritimt_museum_quiz_30",
+          "quiz_id": "historie_norsk_maritimt_museum_set_5_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-collection"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Noen gjenstandsgrupper",
+          "explanation": "Lyskilder viser en konkret sikkerhets- og bruksfunksjon om bord.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-collection",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Samlinger",
+              "url": "https://marmuseum.no/samling",
+              "claim_basis": "Lyskilder viser en konkret sikkerhets- og bruksfunksjon om bord.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_lyskilder_viser_en_konkr_69a70c34e0",
+          "knowledge_unit_ids": [
+            "ku_historie_lyskilder_viser_en_konkr_69a70c34e0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva omfatter spekteret av skipsmodeller ved museet?",
+          "options": [
+            "Bare store fartøy fra romertiden",
+            "Farkoster fra arkeologiske rekonstruksjoner til supertankere",
+            "Bare ekspedisjonsskip fra Frams tid",
+            "Kun åpne robåter fra én kystregion"
+          ],
+          "answer": "Farkoster fra arkeologiske rekonstruksjoner til supertankere",
+          "answerIndex": 1,
+          "knowledge": "Modellene belyser maritime farkoster i forskjellige historiske og teknologiske sammenhenger.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-23",
+          "claim_basis": "Modellene belyser maritime farkoster i forskjellige historiske og teknologiske sammenhenger.",
+          "id": "norsk_maritimt_museum_quiz_31",
+          "quiz_id": "historie_norsk_maritimt_museum_set_5_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-collection"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Noen gjenstandsgrupper",
+          "explanation": "Modellene belyser maritime farkoster i forskjellige historiske og teknologiske sammenhenger.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-collection",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Samlinger",
+              "url": "https://marmuseum.no/samling",
+              "claim_basis": "Modellene belyser maritime farkoster i forskjellige historiske og teknologiske sammenhenger.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_modellene_belyser_mariti_a9894cdb1b",
+          "knowledge_unit_ids": [
+            "ku_historie_modellene_belyser_mariti_a9894cdb1b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilket arkiv- og samlingsansvar er knyttet til Redningsselskapet?",
+          "options": [
+            "Dets historiske samling er deponert ved museet",
+            "Dets samling utgjør hele museets maritime arkiv",
+            "Samlingen ble laget for jubileumsutstillingen i 1914 alene",
+            "Museet overtok all redningstjeneste til sjøs"
+          ],
+          "answer": "Dets historiske samling er deponert ved museet",
+          "answerIndex": 0,
+          "knowledge": "Samlingen av redningsutstyr har dokumentert proveniens fra Redningsselskapet.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-24",
+          "claim_basis": "Samlingen av redningsutstyr har dokumentert proveniens fra Redningsselskapet.",
+          "id": "norsk_maritimt_museum_quiz_32",
+          "quiz_id": "historie_norsk_maritimt_museum_set_5_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-collection"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Noen gjenstandsgrupper",
+          "explanation": "Samlingen av redningsutstyr har dokumentert proveniens fra Redningsselskapet.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-collection",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Samlinger",
+              "url": "https://marmuseum.no/samling",
+              "claim_basis": "Samlingen av redningsutstyr har dokumentert proveniens fra Redningsselskapet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_samlingen_av_redningsuts_60f662141e",
+          "knowledge_unit_ids": [
+            "ku_historie_samlingen_av_redningsuts_60f662141e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvordan kan en skipsmodell og et originalt fartøy supplere hverandre?",
+          "options": [
+            "Modellen gir oversikt over form; fartøyet viser skala, konstruksjon og bruk",
+            "Fartøyets tekniske detaljer kan aldri undersøkes",
+            "Begge gir alltid nøyaktig samme type kunnskap",
+            "Modeller gjør all originaldokumentasjon overflødig"
+          ],
+          "answer": "Modellen gir oversikt over form; fartøyet viser skala, konstruksjon og bruk",
+          "answerIndex": 0,
+          "knowledge": "Museets forskjellige gjenstandstyper gir ulike innfallsvinkler til maritim teknologi.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-33",
+          "claim_basis": "Museets forskjellige gjenstandstyper gir ulike innfallsvinkler til maritim teknologi.",
+          "id": "norsk_maritimt_museum_quiz_33",
+          "quiz_id": "historie_norsk_maritimt_museum_set_5_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "maritime-collection"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Noen gjenstandsgrupper",
+          "explanation": "Museets forskjellige gjenstandstyper gir ulike innfallsvinkler til maritim teknologi.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-collection",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Samlinger",
+              "url": "https://marmuseum.no/samling",
+              "claim_basis": "Museets forskjellige gjenstandstyper gir ulike innfallsvinkler til maritim teknologi.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_museums_og_samlingsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_museets_forskjellige_gje_835e439a7e",
+          "knowledge_unit_ids": [
+            "ku_historie_museets_forskjellige_gje_835e439a7e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva viser navnene på samlingsgruppene navigasjon, redning og lyskilder?",
+          "options": [
+            "Maritim historie omfatter arbeid og sikkerhet, ikke bare fartøyenes form",
+            "Alle historiske navigasjonsinstrumenter var skipenes lanterner",
+            "Gruppene er bare tre navn på samme gjenstandstype",
+            "Museet driver selv all norsk navigasjon og redning"
+          ],
+          "answer": "Maritim historie omfatter arbeid og sikkerhet, ikke bare fartøyenes form",
+          "answerIndex": 0,
+          "knowledge": "Samlingene dokumenterer utstyr som inngikk i forskjellige deler av det maritime livet.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-46",
+          "claim_basis": "Samlingene dokumenterer utstyr som inngikk i forskjellige deler av det maritime livet.",
+          "id": "norsk_maritimt_museum_quiz_34",
+          "quiz_id": "historie_norsk_maritimt_museum_set_5_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-collection"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Noen gjenstandsgrupper",
+          "explanation": "Samlingene dokumenterer utstyr som inngikk i forskjellige deler av det maritime livet.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-collection",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Samlinger",
+              "url": "https://marmuseum.no/samling",
+              "claim_basis": "Samlingene dokumenterer utstyr som inngikk i forskjellige deler av det maritime livet.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_samlingene_dokumenterer__c9ac97f332",
+          "knowledge_unit_ids": [
+            "ku_historie_samlingene_dokumenterer__c9ac97f332"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor kan en skipsmodell av en supertanker være relevant ved siden av eldre båttyper?",
+          "options": [
+            "Den kan brukes til å sammenligne teknologiske og økonomiske endringer",
+            "Den viser at alle eldre båter fungerte som supertankere",
+            "Den gjør modeller av andre farkoster faglig unødvendige",
+            "Den er et arkeologisk originalfunn fra renessansen"
+          ],
+          "answer": "Den kan brukes til å sammenligne teknologiske og økonomiske endringer",
+          "answerIndex": 0,
+          "knowledge": "Modellutvalget gir perspektiv på langvarige endringer i sjøtransport og skipsbygging.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-47",
+          "claim_basis": "Modellutvalget gir perspektiv på langvarige endringer i sjøtransport og skipsbygging.",
+          "id": "norsk_maritimt_museum_quiz_35",
+          "quiz_id": "historie_norsk_maritimt_museum_set_5_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "maritime-collection"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/samling"
+          ],
+          "source_origin": "external",
+          "source_location": "Noen gjenstandsgrupper",
+          "explanation": "Modellutvalget gir perspektiv på langvarige endringer i sjøtransport og skipsbygging.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-collection",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Samlinger",
+              "url": "https://marmuseum.no/samling",
+              "claim_basis": "Modellutvalget gir perspektiv på langvarige endringer i sjøtransport og skipsbygging.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_museums_og_samlingsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_modellutvalget_gir_persp_4d637e064c",
+          "knowledge_unit_ids": [
+            "ku_historie_modellutvalget_gir_persp_4d637e064c"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_6",
+      "level": 6,
+      "order": 6,
+      "xp": 50,
+      "title": "I rute og DS Sandnæs",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hva er utstillingstemaet I rute?",
+          "options": [
+            "Formidling av utelukkende seilskutens rigg",
+            "Utviklingen av sjøbasert trafikk og ferdsel fra dampbåttiden til i dag",
+            "Oppbygging av et museum for polarekspedisjoner alene",
+            "Kartlegging av alle middelalderske byhus"
+          ],
+          "answer": "Utviklingen av sjøbasert trafikk og ferdsel fra dampbåttiden til i dag",
+          "answerIndex": 1,
+          "knowledge": "Utstillingen bruker blant annet modeller til å vise endringer i ferdsel langs kysten og videre ut.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-35",
+          "claim_basis": "Utstillingen bruker blant annet modeller til å vise endringer i ferdsel langs kysten og videre ut.",
+          "id": "norsk_maritimt_museum_quiz_36",
+          "quiz_id": "historie_norsk_maritimt_museum_set_6_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-route"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/i-rute"
+          ],
+          "source_origin": "external",
+          "source_location": "I rute",
+          "explanation": "Utstillingen bruker blant annet modeller til å vise endringer i ferdsel langs kysten og videre ut.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-route",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – I rute",
+              "url": "https://marmuseum.no/i-rute",
+              "claim_basis": "Utstillingen bruker blant annet modeller til å vise endringer i ferdsel langs kysten og videre ut.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_utstillingen_bruker_blan_67dc549cc7",
+          "knowledge_unit_ids": [
+            "ku_historie_utstillingen_bruker_blan_67dc549cc7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva endret dampmaskinen først og fremst ved rutefarten?",
+          "options": [
+            "Navigation ble unødvendig",
+            "Skipene måtte vente på medvind oftere",
+            "Alle sjøtransporter ble avløst av veitransport",
+            "Fremdrift ble mindre avhengig av vindforhold"
+          ],
+          "answer": "Fremdrift ble mindre avhengig av vindforhold",
+          "answerIndex": 3,
+          "knowledge": "Maskindrevne skip gjorde det lettere å holde faste rutetider.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-36",
+          "claim_basis": "Maskindrevne skip gjorde det lettere å holde faste rutetider.",
+          "id": "norsk_maritimt_museum_quiz_37",
+          "quiz_id": "historie_norsk_maritimt_museum_set_6_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-route"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/i-rute"
+          ],
+          "source_origin": "external",
+          "source_location": "I rute",
+          "explanation": "Maskindrevne skip gjorde det lettere å holde faste rutetider.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-route",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – I rute",
+              "url": "https://marmuseum.no/i-rute",
+              "claim_basis": "Maskindrevne skip gjorde det lettere å holde faste rutetider.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_maskindrevne_skip_gjorde_5009465ba3",
+          "knowledge_unit_ids": [
+            "ku_historie_maskindrevne_skip_gjorde_5009465ba3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor var utbyggingen av kystfyr viktig for rutefarten?",
+          "options": [
+            "Den gjorde navigasjon i mørke og gjennom året lettere",
+            "Den erstattet behovet for rutetider",
+            "Den gjorde alle skip overflødige",
+            "Den gjorde vindretningen lik på hele kysten"
+          ],
+          "answer": "Den gjorde navigasjon i mørke og gjennom året lettere",
+          "answerIndex": 0,
+          "knowledge": "Fyrvesenet økte muligheten til å seile sikkert på flere tider av døgnet og året.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-37",
+          "claim_basis": "Fyrvesenet økte muligheten til å seile sikkert på flere tider av døgnet og året.",
+          "id": "norsk_maritimt_museum_quiz_38",
+          "quiz_id": "historie_norsk_maritimt_museum_set_6_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-route"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/i-rute"
+          ],
+          "source_origin": "external",
+          "source_location": "I rute",
+          "explanation": "Fyrvesenet økte muligheten til å seile sikkert på flere tider av døgnet og året.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-route",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – I rute",
+              "url": "https://marmuseum.no/i-rute",
+              "claim_basis": "Fyrvesenet økte muligheten til å seile sikkert på flere tider av døgnet og året.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fyrvesenet_kte_mulighete_5966f17bff",
+          "knowledge_unit_ids": [
+            "ku_historie_fyrvesenet_kte_mulighete_5966f17bff"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva ble mulig i større grad da fartøyene fikk mer forutsigbar fremdrift?",
+          "options": [
+            "Faste ruter som var helt uavhengige av skipenes kapasitet",
+            "Seiling bare i dagslys om sommeren",
+            "Handel uten havner eller steder å losse",
+            "Planlagt linje- og rutefart med passasjerer og gods"
+          ],
+          "answer": "Planlagt linje- og rutefart med passasjerer og gods",
+          "answerIndex": 3,
+          "knowledge": "En mer pålitelig fremdrift la grunnlag for et planlagt transporttilbud.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-38",
+          "claim_basis": "En mer pålitelig fremdrift la grunnlag for et planlagt transporttilbud.",
+          "id": "norsk_maritimt_museum_quiz_39",
+          "quiz_id": "historie_norsk_maritimt_museum_set_6_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-route"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/i-rute"
+          ],
+          "source_origin": "external",
+          "source_location": "I rute",
+          "explanation": "En mer pålitelig fremdrift la grunnlag for et planlagt transporttilbud.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-route",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – I rute",
+              "url": "https://marmuseum.no/i-rute",
+              "claim_basis": "En mer pålitelig fremdrift la grunnlag for et planlagt transporttilbud.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_en_mer_palitelig_fremdri_77d3f05457",
+          "knowledge_unit_ids": [
+            "ku_historie_en_mer_palitelig_fremdri_77d3f05457"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken del av DS Sandnæs ble bygget inn i museet?",
+          "options": [
+            "Bare en nyprodusert pappmodell av baugen",
+            "Midtpartiet av skipet",
+            "Hele skipet med skrog, propell og alle dekk",
+            "Et annet museumsfartøy med samme navn"
+          ],
+          "answer": "Midtpartiet av skipet",
+          "answerIndex": 1,
+          "knowledge": "Museet dokumenterer at en bevart del av ruteskipet fikk et nytt utstillingsmiljø.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-39",
+          "claim_basis": "Museet dokumenterer at en bevart del av ruteskipet fikk et nytt utstillingsmiljø.",
+          "id": "norsk_maritimt_museum_quiz_40",
+          "quiz_id": "historie_norsk_maritimt_museum_set_6_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-route"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/i-rute"
+          ],
+          "source_origin": "external",
+          "source_location": "I rute",
+          "explanation": "Museet dokumenterer at en bevart del av ruteskipet fikk et nytt utstillingsmiljø.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-route",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – I rute",
+              "url": "https://marmuseum.no/i-rute",
+              "claim_basis": "Museet dokumenterer at en bevart del av ruteskipet fikk et nytt utstillingsmiljø.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_dokumenterer_at_e_949034b4bd",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_dokumenterer_at_e_949034b4bd"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken rute formidler DS Sandnæs-interiøret?",
+          "options": [
+            "Skonnertfart fra Svendborg til Arendal",
+            "Kystreisen mellom Oslo og København",
+            "Nattruten mellom Sandnes og Bergen",
+            "En polarekspedisjon gjennom Nordvestpassasjen"
+          ],
+          "answer": "Nattruten mellom Sandnes og Bergen",
+          "answerIndex": 2,
+          "knowledge": "Den bevarte delen formidler reiseopplevelsen på den historiske nattruten.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-40",
+          "claim_basis": "Den bevarte delen formidler reiseopplevelsen på den historiske nattruten.",
+          "id": "norsk_maritimt_museum_quiz_41",
+          "quiz_id": "historie_norsk_maritimt_museum_set_6_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-route"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/i-rute"
+          ],
+          "source_origin": "external",
+          "source_location": "I rute",
+          "explanation": "Den bevarte delen formidler reiseopplevelsen på den historiske nattruten.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-route",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – I rute",
+              "url": "https://marmuseum.no/i-rute",
+              "claim_basis": "Den bevarte delen formidler reiseopplevelsen på den historiske nattruten.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_den_bevarte_delen_formid_3a5f9083d0",
+          "knowledge_unit_ids": [
+            "ku_historie_den_bevarte_delen_formid_3a5f9083d0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor er det faglig viktig å opplyse at DS Sandnæs ble hugget opp?",
+          "options": [
+            "Det betyr at ingen historiske interiørdetaljer kan finnes igjen",
+            "Det beviser at båten aldri hadde vært i rutefart",
+            "Det forklarer at museet har en bevart del, ikke det komplette fartøyet",
+            "Det viser at utstillingen er en helt ny rekonstruksjon uten originalt materiale"
+          ],
+          "answer": "Det forklarer at museet har en bevart del, ikke det komplette fartøyet",
+          "answerIndex": 2,
+          "knowledge": "Et delvis bevart interiør må presenteres som et autentisk fragment, ikke som et helt skip.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-41",
+          "claim_basis": "Et delvis bevart interiør må presenteres som et autentisk fragment, ikke som et helt skip.",
+          "id": "norsk_maritimt_museum_quiz_42",
+          "quiz_id": "historie_norsk_maritimt_museum_set_6_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "maritime-route"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/i-rute"
+          ],
+          "source_origin": "external",
+          "source_location": "I rute",
+          "explanation": "Et delvis bevart interiør må presenteres som et autentisk fragment, ikke som et helt skip.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-route",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – I rute",
+              "url": "https://marmuseum.no/i-rute",
+              "claim_basis": "Et delvis bevart interiør må presenteres som et autentisk fragment, ikke som et helt skip.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_museums_og_samlingsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_et_delvis_bevart_interi__c5b47677a6",
+          "knowledge_unit_ids": [
+            "ku_historie_et_delvis_bevart_interi__c5b47677a6"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_7",
+      "level": 7,
+      "order": 7,
+      "xp": 50,
+      "title": "Svanen gjennom fartøyets faser",
+      "phase": "middle",
+      "questions": [
+        {
+          "question": "Hva gjør bevaring av Svanen annerledes enn bevaring av en statisk skipsmodell?",
+          "options": [
+            "En statisk modell bevarer praktisk sjømannskap bedre enn et fartøy i bruk",
+            "Et seilende kulturminne krever praktisk vedlikehold og mannskap",
+            "Et seilende fartøy krever samme vedlikehold som en tørrmontert modell",
+            "Et fartøy i bruk må alltid bygges om til en helt ny konstruksjon"
+          ],
+          "answer": "Et seilende kulturminne krever praktisk vedlikehold og mannskap",
+          "answerIndex": 1,
+          "knowledge": "Et fartøy i bruk bevarer også praktisk kunnskap om sjømannskap.",
+          "difficulty": 1,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-09",
+          "claim_basis": "Et fartøy i bruk bevarer også praktisk kunnskap om sjømannskap.",
+          "id": "norsk_maritimt_museum_quiz_43",
+          "quiz_id": "historie_norsk_maritimt_museum_set_7_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-svanen"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-svanen"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Svanen",
+          "explanation": "Et fartøy i bruk bevarer også praktisk kunnskap om sjømannskap.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-svanen",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Svanen",
+              "url": "https://marmuseum.no/om-svanen",
+              "claim_basis": "Et fartøy i bruk bevarer også praktisk kunnskap om sjømannskap.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_et_fart_y_i_bruk_bevarer_13d91687b1",
+          "knowledge_unit_ids": [
+            "ku_historie_et_fart_y_i_bruk_bevarer_13d91687b1"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor må en historiker skille Svanens opprinnelige bruk fra dagens rolle?",
+          "options": [
+            "Et fartøy har aldri skiftende funksjoner",
+            "Samme fartøy kan ha gått fra handelsfart til formidling og fartøyvern",
+            "Museet bygde fartøyet som en middelalderkirke",
+            "Dagens plassering beviser alle tidligere seilaser"
+          ],
+          "answer": "Samme fartøy kan ha gått fra handelsfart til formidling og fartøyvern",
+          "answerIndex": 1,
+          "knowledge": "Fartøyets ulike bruksfaser hører til den samlede historien.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-17",
+          "claim_basis": "Fartøyets ulike bruksfaser hører til den samlede historien.",
+          "id": "norsk_maritimt_museum_quiz_44",
+          "quiz_id": "historie_norsk_maritimt_museum_set_7_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-svanen"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-svanen"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Svanen",
+          "explanation": "Fartøyets ulike bruksfaser hører til den samlede historien.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-svanen",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Svanen",
+              "url": "https://marmuseum.no/om-svanen",
+              "claim_basis": "Fartøyets ulike bruksfaser hører til den samlede historien.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fart_yets_ulike_bruksfas_e2b185082e",
+          "knowledge_unit_ids": [
+            "ku_historie_fart_yets_ulike_bruksfas_e2b185082e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var Svanens opprinnelige navn ved sjøsettingen?",
+          "options": [
+            "Gjøa",
+            "Venus",
+            "Smart",
+            "Vaaghals"
+          ],
+          "answer": "Smart",
+          "answerIndex": 2,
+          "knowledge": "Museet oppgir at skuta ble døpt Smart ved sjøsettingen etter salg til en norsk reder.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-31",
+          "claim_basis": "Museet oppgir at skuta ble døpt Smart ved sjøsettingen etter salg til en norsk reder.",
+          "id": "norsk_maritimt_museum_quiz_45",
+          "quiz_id": "historie_norsk_maritimt_museum_set_7_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-grounds"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/uteomradet"
+          ],
+          "source_origin": "external",
+          "source_location": "Uteområdet; Skonnerten Svanen",
+          "explanation": "Museet oppgir at skuta ble døpt Smart ved sjøsettingen etter salg til en norsk reder.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-grounds",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Uteområdet",
+              "url": "https://marmuseum.no/uteomradet",
+              "claim_basis": "Museet oppgir at skuta ble døpt Smart ved sjøsettingen etter salg til en norsk reder.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_oppgir_at_skuta_b_ccf4b12092",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_oppgir_at_skuta_b_ccf4b12092"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor ble Svanen kjøpt tilbake til Norge i 1965?",
+          "options": [
+            "For å brukes som fast ferge mellom Sverige og Norge",
+            "Som et fartøyvernprosjekt med plan om bruk under seil",
+            "For å rekonstruere det arkeologiske funnet Barcode 6",
+            "For å bli demontert til skipsmodellmaterialer"
+          ],
+          "answer": "Som et fartøyvernprosjekt med plan om bruk under seil",
+          "answerIndex": 1,
+          "knowledge": "Fartøyet ble restaurert til tremastet skonnert for trening og formidling.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-32",
+          "claim_basis": "Fartøyet ble restaurert til tremastet skonnert for trening og formidling.",
+          "id": "norsk_maritimt_museum_quiz_46",
+          "quiz_id": "historie_norsk_maritimt_museum_set_7_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-grounds"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/uteomradet"
+          ],
+          "source_origin": "external",
+          "source_location": "Uteområdet; Skonnerten Svanen",
+          "explanation": "Fartøyet ble restaurert til tremastet skonnert for trening og formidling.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-grounds",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Uteområdet",
+              "url": "https://marmuseum.no/uteomradet",
+              "claim_basis": "Fartøyet ble restaurert til tremastet skonnert for trening og formidling.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_fart_yet_ble_restaurert__a01ba03286",
+          "knowledge_unit_ids": [
+            "ku_historie_fart_yet_ble_restaurert__a01ba03286"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken type skonnert er Svanen?",
+          "options": [
+            "Tomastet gaffelskonnert",
+            "Tremastet bark",
+            "Tremastet slettoppet skonnert",
+            "Fullrigget tremastet skip"
+          ],
+          "answer": "Tremastet slettoppet skonnert",
+          "answerIndex": 2,
+          "knowledge": "Museet dokumenterer Svanen som slettoppet skonnert, med tre master.",
+          "difficulty": 2,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-48",
+          "claim_basis": "Museet dokumenterer Svanen som slettoppet skonnert, med tre master.",
+          "id": "norsk_maritimt_museum_quiz_47",
+          "quiz_id": "historie_norsk_maritimt_museum_set_7_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-svanen"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-svanen"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Svanen",
+          "explanation": "Museet dokumenterer Svanen som slettoppet skonnert, med tre master.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-svanen",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Svanen",
+              "url": "https://marmuseum.no/om-svanen",
+              "claim_basis": "Museet dokumenterer Svanen som slettoppet skonnert, med tre master.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_dokumenterer_svan_cfc3c82035",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_dokumenterer_svan_cfc3c82035"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvor ble Svanen bygget før den ble solgt til et norsk rederi?",
+          "options": [
+            "En gård i Nord-Solund",
+            "Bjørvika i Oslo",
+            "Kristiania ved jubileumsutstillingen",
+            "Svendborg i Danmark"
+          ],
+          "answer": "Svendborg i Danmark",
+          "answerIndex": 3,
+          "knowledge": "Verftet lå i Svendborg; fartøyets norske historie begynte gjennom salget.",
+          "difficulty": 3,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-49",
+          "claim_basis": "Verftet lå i Svendborg; fartøyets norske historie begynte gjennom salget.",
+          "id": "norsk_maritimt_museum_quiz_48",
+          "quiz_id": "historie_norsk_maritimt_museum_set_7_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-svanen"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-svanen"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Svanen",
+          "explanation": "Verftet lå i Svendborg; fartøyets norske historie begynte gjennom salget.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-svanen",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Svanen",
+              "url": "https://marmuseum.no/om-svanen",
+              "claim_basis": "Verftet lå i Svendborg; fartøyets norske historie begynte gjennom salget.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_verftet_la_i_svendborg_f_905fb5e9a0",
+          "knowledge_unit_ids": [
+            "ku_historie_verftet_la_i_svendborg_f_905fb5e9a0"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken endring gjennomgikk Svanen etter salget til svensk reder?",
+          "options": [
+            "Den fikk navnet Svanen og motor for videre lastefart",
+            "Den ble demontert og erstattet av Barcode 6",
+            "Den ble en del av museets Båthall allerede i 1921",
+            "Den ble en åpen tradisjonsbåt uten dekk"
+          ],
+          "answer": "Den fikk navnet Svanen og motor for videre lastefart",
+          "answerIndex": 0,
+          "knowledge": "Navneendring, motorisering og lastefart var en fase i fartøyets historie.",
+          "difficulty": 3,
+          "emne_id": "em_his_okonomi_handel_handel_sjofart_og_kommersielle_nettverk",
+          "claim_id": "norsk_maritimt_museum-learning-50",
+          "claim_basis": "Navneendring, motorisering og lastefart var en fase i fartøyets historie.",
+          "id": "norsk_maritimt_museum_quiz_49",
+          "quiz_id": "historie_norsk_maritimt_museum_set_7_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-svanen"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-svanen"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Svanen",
+          "explanation": "Navneendring, motorisering og lastefart var en fase i fartøyets historie.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-svanen",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Svanen",
+              "url": "https://marmuseum.no/om-svanen",
+              "claim_basis": "Navneendring, motorisering og lastefart var en fase i fartøyets historie.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_navneendring_motoriserin_f07b2f67bd",
+          "knowledge_unit_ids": [
+            "ku_historie_navneendring_motoriserin_f07b2f67bd"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_8",
+      "level": 8,
+      "order": 8,
+      "xp": 50,
+      "title": "Tolkning, bevaring og formidling",
+      "phase": "bridge",
+      "questions": [
+        {
+          "question": "Hvor ble Barcode 6 funnet under de arkeologiske utgravningene?",
+          "options": [
+            "Ved et skipsverft i Svendborg",
+            "Bjørvika i Oslo",
+            "Under en gård i Hallingdal",
+            "Bygdøynes museumshavn"
+          ],
+          "answer": "Bjørvika i Oslo",
+          "answerIndex": 1,
+          "knowledge": "Funnet ble gravd ut i Bjørvika 2008–2009; rekonstruksjonen har en annen historie og plassering.",
+          "difficulty": 2,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "norsk_maritimt_museum-learning-19",
+          "claim_basis": "Funnet ble gravd ut i Bjørvika 2008–2009; rekonstruksjonen har en annen historie og plassering.",
+          "id": "norsk_maritimt_museum_quiz_50",
+          "quiz_id": "historie_norsk_maritimt_museum_set_8_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-vaaghals"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/vaaghals"
+          ],
+          "source_origin": "external",
+          "source_location": "Vaaghals; Barcode 6",
+          "explanation": "Funnet ble gravd ut i Bjørvika 2008–2009; rekonstruksjonen har en annen historie og plassering.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-vaaghals",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Vaaghals",
+              "url": "https://marmuseum.no/vaaghals",
+              "claim_basis": "Funnet ble gravd ut i Bjørvika 2008–2009; rekonstruksjonen har en annen historie og plassering.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_funnet_ble_gravd_ut_i_bj_ee208cc8ff",
+          "knowledge_unit_ids": [
+            "ku_historie_funnet_ble_gravd_ut_i_bj_ee208cc8ff"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva gir den dokumenterte plasseringen av Svanen i museumshavna oss ikke alene kunnskap om?",
+          "options": [
+            "At havna knyttes til museumsformidlingen",
+            "At skipet er tilgjengelig for ombordstigning på et gitt tidspunkt",
+            "At museet formidler maritim kulturarv",
+            "At fartøyet er et historisk bevaringsobjekt"
+          ],
+          "answer": "At skipet er tilgjengelig for ombordstigning på et gitt tidspunkt",
+          "answerIndex": 1,
+          "knowledge": "En kulturhistorisk oppføring er ikke det samme som en oppdatert drifts- eller besøksbekreftelse.",
+          "difficulty": 2,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "norsk_maritimt_museum-learning-34",
+          "claim_basis": "En kulturhistorisk oppføring er ikke det samme som en oppdatert drifts- eller besøksbekreftelse.",
+          "id": "norsk_maritimt_museum_quiz_51",
+          "quiz_id": "historie_norsk_maritimt_museum_set_8_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "maritime-grounds"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/uteomradet"
+          ],
+          "source_origin": "external",
+          "source_location": "Uteområdet; Skonnerten Svanen",
+          "explanation": "En kulturhistorisk oppføring er ikke det samme som en oppdatert drifts- eller besøksbekreftelse.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-grounds",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Uteområdet",
+              "url": "https://marmuseum.no/uteomradet",
+              "claim_basis": "En kulturhistorisk oppføring er ikke det samme som en oppdatert drifts- eller besøksbekreftelse.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kildekritikk",
+          "primary_knowledge_unit_id": "ku_historie_en_kulturhistorisk_oppf__4d25cdf776",
+          "knowledge_unit_ids": [
+            "ku_historie_en_kulturhistorisk_oppf__4d25cdf776"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hva viser utstillingens skift fra havgående fart til nattruten i DS Sandnæs?",
+          "options": [
+            "At sjøtransport også formet hverdagslige reiser mellom norske byer",
+            "At all sjøtrafikk i Norge var internasjonal",
+            "At ruteskip ikke fraktet passasjerer",
+            "At bruk av damp bare påvirket fiskeritrafikken"
+          ],
+          "answer": "At sjøtransport også formet hverdagslige reiser mellom norske byer",
+          "answerIndex": 0,
+          "knowledge": "Utstillingen sammenholder sjøtrafikk langs norskekysten og over større hav; det bevarte interiøret dokumenterer en konkret passasjerforbindelse.",
+          "difficulty": 2,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "norsk_maritimt_museum-learning-42",
+          "claim_basis": "Utstillingen sammenholder sjøtrafikk langs norskekysten og over større hav; det bevarte interiøret dokumenterer en konkret passasjerforbindelse.",
+          "id": "norsk_maritimt_museum_quiz_52",
+          "quiz_id": "historie_norsk_maritimt_museum_set_8_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "maritime-route"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/i-rute"
+          ],
+          "source_origin": "external",
+          "source_location": "I rute",
+          "explanation": "Utstillingen sammenholder sjøtrafikk langs norskekysten og over større hav; det bevarte interiøret dokumenterer en konkret passasjerforbindelse.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-route",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – I rute",
+              "url": "https://marmuseum.no/i-rute",
+              "claim_basis": "Utstillingen sammenholder sjøtrafikk langs norskekysten og over større hav; det bevarte interiøret dokumenterer en konkret passasjerforbindelse.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_utstillingen_sammenholde_21cab874a3",
+          "knowledge_unit_ids": [
+            "ku_historie_utstillingen_sammenholde_21cab874a3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilket formidlingsarbeid har Svanen vært brukt til etter at museet fikk skipet?",
+          "options": [
+            "Fast utendørs bygård i friluftsmuseet",
+            "Treningsarena for arkeologisk utgraving på land",
+            "Seilende leirskole i sommersesongen",
+            "Utstilling av fyrlykter uten skipsbruk"
+          ],
+          "answer": "Seilende leirskole i sommersesongen",
+          "answerIndex": 2,
+          "knowledge": "Museet beskriver skipets nyere rolle som seilende formidlingsarena.",
+          "difficulty": 3,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "norsk_maritimt_museum-learning-51",
+          "claim_basis": "Museet beskriver skipets nyere rolle som seilende formidlingsarena.",
+          "id": "norsk_maritimt_museum_quiz_53",
+          "quiz_id": "historie_norsk_maritimt_museum_set_8_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-svanen"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-svanen"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Svanen",
+          "explanation": "Museet beskriver skipets nyere rolle som seilende formidlingsarena.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-svanen",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Svanen",
+              "url": "https://marmuseum.no/om-svanen",
+              "claim_basis": "Museet beskriver skipets nyere rolle som seilende formidlingsarena.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_beskriver_skipets_a440265595",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_beskriver_skipets_a440265595"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken type fart representerer Svanen historisk?",
+          "options": [
+            "En norsk innenlands fergerute uten havgående fart",
+            "Hvalfangst i Antarktis som hovedoppgave",
+            "Ene og alene transatlantiske passasjerruter",
+            "Kystfart og lasteseiling i Nord- og Østersjøen"
+          ],
+          "answer": "Kystfart og lasteseiling i Nord- og Østersjøen",
+          "answerIndex": 3,
+          "knowledge": "Museet omtaler Svanen som en mellomstor seilførende lastedrager brukt i disse farvannene.",
+          "difficulty": 3,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "norsk_maritimt_museum-learning-52",
+          "claim_basis": "Museet omtaler Svanen som en mellomstor seilførende lastedrager brukt i disse farvannene.",
+          "id": "norsk_maritimt_museum_quiz_54",
+          "quiz_id": "historie_norsk_maritimt_museum_set_8_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-svanen"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/om-svanen"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Svanen",
+          "explanation": "Museet omtaler Svanen som en mellomstor seilførende lastedrager brukt i disse farvannene.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-svanen",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Om Svanen",
+              "url": "https://marmuseum.no/om-svanen",
+              "claim_basis": "Museet omtaler Svanen som en mellomstor seilførende lastedrager brukt i disse farvannene.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_museet_omtaler_svanen_so_bc7ec50343",
+          "knowledge_unit_ids": [
+            "ku_historie_museet_omtaler_svanen_so_bc7ec50343"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva skjedde med Båthallen i 2022 etter en lengre stengningsperiode?",
+          "options": [
+            "Den ble revet og erstattet av et helt annet museum",
+            "Den hadde sin første åpning som selvstendig museum siden 1914",
+            "Den ble overført til Kon-Tiki-museet",
+            "Den gjenåpnet med rehabiliterte lokaler og nye utstillinger"
+          ],
+          "answer": "Den gjenåpnet med rehabiliterte lokaler og nye utstillinger",
+          "answerIndex": 3,
+          "knowledge": "Den tidligere stengte Båthallen gjenåpnet etter rehabilitering; dette er forskjellig fra åpningen i 1958.",
+          "difficulty": 3,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "norsk_maritimt_museum-learning-54",
+          "claim_basis": "Den tidligere stengte Båthallen gjenåpnet etter rehabilitering; dette er forskjellig fra åpningen i 1958.",
+          "id": "norsk_maritimt_museum_quiz_55",
+          "quiz_id": "historie_norsk_maritimt_museum_set_8_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "maritime-boat"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/sjoveien"
+          ],
+          "source_origin": "external",
+          "source_location": "Om Båthallen",
+          "explanation": "Den tidligere stengte Båthallen gjenåpnet etter rehabilitering; dette er forskjellig fra åpningen i 1958.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-boat",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Sjøveien",
+              "url": "https://marmuseum.no/sjoveien",
+              "claim_basis": "Den tidligere stengte Båthallen gjenåpnet etter rehabilitering; dette er forskjellig fra åpningen i 1958.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_den_tidligere_stengte_ba_09ad443131",
+          "knowledge_unit_ids": [
+            "ku_historie_den_tidligere_stengte_ba_09ad443131"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva er en riktig måte å tolke minnesmerker på Bygdøynes som kilde?",
+          "options": [
+            "Skille hendelsen som minnes fra tidspunktet og formålet med selve monumentet",
+            "Behandle hver skulptur som et arkeologisk originalfunn fra hendelsen",
+            "Regne avdukingen som datoen for den historiske hendelsen",
+            "Anta at alle monumenter er oppført samtidig som museumsbygget"
+          ],
+          "answer": "Skille hendelsen som minnes fra tidspunktet og formålet med selve monumentet",
+          "answerIndex": 0,
+          "knowledge": "Uteområdet viser flere minnesmerker med ulike etterhistorier; de dokumenterer også minnekultur.",
+          "difficulty": 3,
+          "emne_id": "em_his_minnesteder_historiebruk",
+          "claim_id": "norsk_maritimt_museum-learning-56",
+          "claim_basis": "Uteområdet viser flere minnesmerker med ulike etterhistorier; de dokumenterer også minnekultur.",
+          "id": "norsk_maritimt_museum_quiz_56",
+          "quiz_id": "historie_norsk_maritimt_museum_set_8_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "maritime-grounds"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/uteomradet"
+          ],
+          "source_origin": "external",
+          "source_location": "Minnesmerker på Bygdøynes",
+          "explanation": "Uteområdet viser flere minnesmerker med ulike etterhistorier; de dokumenterer også minnekultur.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "maritime-grounds",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Uteområdet",
+              "url": "https://marmuseum.no/uteomradet",
+              "claim_basis": "Uteområdet viser flere minnesmerker med ulike etterhistorier; de dokumenterer også minnekultur.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kildekritikk",
+          "primary_knowledge_unit_id": "ku_historie_uteomradet_viser_flere_m_2b430d2714",
+          "knowledge_unit_ids": [
+            "ku_historie_uteomradet_viser_flere_m_2b430d2714"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_9",
+      "level": 9,
+      "order": 9,
+      "xp": 50,
+      "title": "Konservering, materialer og bevaringsvalg",
+      "phase": "bridge",
+      "questions": [
+        {
+          "question": "Hvilke forhold kan bidra til at gammelt organisk materiale overlever svært lenge i våte avsetninger?",
+          "options": [
+            "Mye oksygen og kontinuerlig oppvarming",
+            "Stabil eksponering for direkte sollys",
+            "Lav oksygentilgang i tette, våte masser",
+            "Gjennomgående tørr jord med hyppig uttørking"
+          ],
+          "answer": "Lav oksygentilgang i tette, våte masser",
+          "answerIndex": 2,
+          "knowledge": "Lite oksygen kan redusere flere nedbrytningsprosesser i vått tre og lær.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-64",
+          "claim_basis": "Lite oksygen kan redusere flere nedbrytningsprosesser i vått tre og lær.",
+          "id": "norsk_maritimt_museum_quiz_57",
+          "quiz_id": "historie_norsk_maritimt_museum_set_9_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "mar-conservation"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/konservering"
+          ],
+          "source_origin": "external",
+          "source_location": "Nedbryting av materialer",
+          "explanation": "Lite oksygen kan redusere flere nedbrytningsprosesser i vått tre og lær.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-conservation",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Konservering",
+              "url": "https://marmuseum.no/konservering",
+              "claim_basis": "Lite oksygen kan redusere flere nedbrytningsprosesser i vått tre og lær.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_lite_oksygen_kan_reduser_bdd1a2b711",
+          "knowledge_unit_ids": [
+            "ku_historie_lite_oksygen_kan_reduser_bdd1a2b711"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva kan skje med nedbrutte overflateceller når vått arkeologisk tre tørker ukontrollert?",
+          "options": [
+            "De kan kollapse og sprekke",
+            "De gjenvinner i seg selv alt tapt faststoff",
+            "De får automatisk samme egenskaper som metall",
+            "De blir alltid sterkere enn friskt tre"
+          ],
+          "answer": "De kan kollapse og sprekke",
+          "answerIndex": 0,
+          "knowledge": "Ukontrollert uttørking kan ødelegge både form og spor etter håndverk.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-65",
+          "claim_basis": "Ukontrollert uttørking kan ødelegge både form og spor etter håndverk.",
+          "id": "norsk_maritimt_museum_quiz_58",
+          "quiz_id": "historie_norsk_maritimt_museum_set_9_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "mar-conservation"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/konservering"
+          ],
+          "source_origin": "external",
+          "source_location": "Båtvrak og marine funn av tre",
+          "explanation": "Ukontrollert uttørking kan ødelegge både form og spor etter håndverk.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-conservation",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Konservering",
+              "url": "https://marmuseum.no/konservering",
+              "claim_basis": "Ukontrollert uttørking kan ødelegge både form og spor etter håndverk.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_ukontrollert_utt_rking_k_d7666e3f3b",
+          "knowledge_unit_ids": [
+            "ku_historie_ukontrollert_utt_rking_k_d7666e3f3b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor kan saltvannsfunnet keramikk skades ved tørking?",
+          "options": [
+            "Fuktighet fjerner alltid glasuren fullstendig",
+            "Salter kan krystallisere og skade materialet",
+            "Luft gir keramikk øyeblikkelig samme korrosjon som jern",
+            "Keramikk blir til organisk tre ved tørking"
+          ],
+          "answer": "Salter kan krystallisere og skade materialet",
+          "answerIndex": 1,
+          "knowledge": "Salter i porene kan gi skader når de krystalliserer ved uttørking.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-66",
+          "claim_basis": "Salter i porene kan gi skader når de krystalliserer ved uttørking.",
+          "id": "norsk_maritimt_museum_quiz_59",
+          "quiz_id": "historie_norsk_maritimt_museum_set_9_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "mar-conservation"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/konservering"
+          ],
+          "source_origin": "external",
+          "source_location": "Nedbryting av materialer",
+          "explanation": "Salter i porene kan gi skader når de krystalliserer ved uttørking.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-conservation",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Konservering",
+              "url": "https://marmuseum.no/konservering",
+              "claim_basis": "Salter i porene kan gi skader når de krystalliserer ved uttørking.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_salter_i_porene_kan_gi_s_1869faa9e7",
+          "knowledge_unit_ids": [
+            "ku_historie_salter_i_porene_kan_gi_s_1869faa9e7"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor brukes PEG i behandlingen av enkelte arkeologiske treobjekter?",
+          "options": [
+            "Det brukes for å avdekke metall ved å løse opp tre",
+            "Det fjerner behovet for dokumentasjon av funnet",
+            "Det kan støtte nedbrutte celler slik at formen bevares ved tørking",
+            "Det bygger automatiske kopier av gjenstandene"
+          ],
+          "answer": "Det kan støtte nedbrutte celler slik at formen bevares ved tørking",
+          "answerIndex": 2,
+          "knowledge": "Polyetylenglykol kan bidra til å stabilisere formen ved kontrollert behandling.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-67",
+          "claim_basis": "Polyetylenglykol kan bidra til å stabilisere formen ved kontrollert behandling.",
+          "id": "norsk_maritimt_museum_quiz_60",
+          "quiz_id": "historie_norsk_maritimt_museum_set_9_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "mar-conservation"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/konservering"
+          ],
+          "source_origin": "external",
+          "source_location": "PEG-impregnering av vått arkeologisk treverk",
+          "explanation": "Polyetylenglykol kan bidra til å stabilisere formen ved kontrollert behandling.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-conservation",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Konservering",
+              "url": "https://marmuseum.no/konservering",
+              "claim_basis": "Polyetylenglykol kan bidra til å stabilisere formen ved kontrollert behandling.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_polyetylenglykol_kan_bid_f53e8380a9",
+          "knowledge_unit_ids": [
+            "ku_historie_polyetylenglykol_kan_bid_f53e8380a9"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvilken fysisk prosess utnyttes ved vakuumfrysetørking av vått tre?",
+          "options": [
+            "Treets faste bestanddeler smelter ved romtemperatur",
+            "Salt går direkte over i flytende tre",
+            "Vanndamp blir direkte til levende treceller",
+            "Is går direkte over i vanndamp"
+          ],
+          "answer": "Is går direkte over i vanndamp",
+          "answerIndex": 3,
+          "knowledge": "Sublimasjon er faseovergangen direkte fra fast is til damp.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-68",
+          "claim_basis": "Sublimasjon er faseovergangen direkte fra fast is til damp.",
+          "id": "norsk_maritimt_museum_quiz_61",
+          "quiz_id": "historie_norsk_maritimt_museum_set_9_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "mar-conservation"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/konservering"
+          ],
+          "source_origin": "external",
+          "source_location": "Frysetørking av PEG-impregnert arkeologisk treverk",
+          "explanation": "Sublimasjon er faseovergangen direkte fra fast is til damp.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-conservation",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Konservering",
+              "url": "https://marmuseum.no/konservering",
+              "claim_basis": "Sublimasjon er faseovergangen direkte fra fast is til damp.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_sublimasjon_er_faseoverg_386b3490bb",
+          "knowledge_unit_ids": [
+            "ku_historie_sublimasjon_er_faseoverg_386b3490bb"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva er en begrunnelse for å bevare et ikke-truet skipsvrak der det ligger?",
+          "options": [
+            "Et skipsvrak må nødvendigvis forsvinne hvis det ikke heves",
+            "Funnstedets forhold har ingen betydning for materialet",
+            "Funnets miljø kan fortsatt gi gode bevaringsforhold",
+            "Et vrak gir alltid mer kunnskap når det flyttes uten dokumentasjon"
+          ],
+          "answer": "Funnets miljø kan fortsatt gi gode bevaringsforhold",
+          "answerIndex": 2,
+          "knowledge": "Bevaring på funnstedet kan begrense inngrep i et ellers stabilt miljø.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-69",
+          "claim_basis": "Bevaring på funnstedet kan begrense inngrep i et ellers stabilt miljø.",
+          "id": "norsk_maritimt_museum_quiz_62",
+          "quiz_id": "historie_norsk_maritimt_museum_set_9_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "mar-conservation"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/konservering"
+          ],
+          "source_origin": "external",
+          "source_location": "Marinarkeologiske funn",
+          "explanation": "Bevaring på funnstedet kan begrense inngrep i et ellers stabilt miljø.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-conservation",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Konservering",
+              "url": "https://marmuseum.no/konservering",
+              "claim_basis": "Bevaring på funnstedet kan begrense inngrep i et ellers stabilt miljø.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_restaurerings_autentisitetsanalyse",
+          "primary_knowledge_unit_id": "ku_historie_bevaring_pa_funnstedet_k_86e3043b78",
+          "knowledge_unit_ids": [
+            "ku_historie_bevaring_pa_funnstedet_k_86e3043b78"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hvilke klimatiske forhold er sentrale ved langsiktig oppbevaring av konserverte gjenstander?",
+          "options": [
+            "Lys, temperatur og luftfuktighet",
+            "Bare lufttrykk målt utenfor museet",
+            "Kun gjenstandens oppføringsnummer",
+            "Kun utstillingens billettpris"
+          ],
+          "answer": "Lys, temperatur og luftfuktighet",
+          "answerIndex": 0,
+          "knowledge": "Stabile, materialtilpassede forhold reduserer risiko for videre nedbrytning.",
+          "difficulty": 3,
+          "emne_id": "em_his_kulturminner_bevaring",
+          "claim_id": "norsk_maritimt_museum-learning-70",
+          "claim_basis": "Stabile, materialtilpassede forhold reduserer risiko for videre nedbrytning.",
+          "id": "norsk_maritimt_museum_quiz_63",
+          "quiz_id": "historie_norsk_maritimt_museum_set_9_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "mar-conservation"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/konservering"
+          ],
+          "source_origin": "external",
+          "source_location": "Bevaring av marinarkeologiske funn",
+          "explanation": "Stabile, materialtilpassede forhold reduserer risiko for videre nedbrytning.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-conservation",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Konservering",
+              "url": "https://marmuseum.no/konservering",
+              "claim_basis": "Stabile, materialtilpassede forhold reduserer risiko for videre nedbrytning.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_stabile_materialtilpasse_dbe8ed8e5e",
+          "knowledge_unit_ids": [
+            "ku_historie_stabile_materialtilpasse_dbe8ed8e5e"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        }
+      ]
+    },
+    {
+      "set_id": "historie_norsk_maritimt_museum_set_10",
+      "level": 10,
+      "order": 10,
+      "xp": 50,
+      "title": "Havnearkeologi og hverdagsobjekter",
+      "phase": "final",
+      "questions": [
+        {
+          "question": "Hva eksporterte kjøpmenn i det tidlige moderne Oslo særlig til Nord-Europa?",
+          "options": [
+            "Sukker fra lokale raffinerier",
+            "Bomull fra norske plantasjer",
+            "Dampskipsmaskiner fra Bygdøy",
+            "Trelast"
+          ],
+          "answer": "Trelast",
+          "answerIndex": 3,
+          "knowledge": "Trelast fra Oslo inngikk i den store europeiske sjøhandelens forsyningskjeder.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-57",
+          "claim_basis": "Trelast fra Oslo inngikk i den store europeiske sjøhandelens forsyningskjeder.",
+          "id": "norsk_maritimt_museum_quiz_64",
+          "quiz_id": "historie_norsk_maritimt_museum_set_10_q1",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "mar-maritime-oslo"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/maritime-oslo"
+          ],
+          "source_origin": "external",
+          "source_location": "Maritime Oslo",
+          "explanation": "Trelast fra Oslo inngikk i den store europeiske sjøhandelens forsyningskjeder.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-maritime-oslo",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Maritime Oslo",
+              "url": "https://marmuseum.no/maritime-oslo",
+              "claim_basis": "Trelast fra Oslo inngikk i den store europeiske sjøhandelens forsyningskjeder.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_trelast_fra_oslo_inngikk_4233600601",
+          "knowledge_unit_ids": [
+            "ku_historie_trelast_fra_oslo_inngikk_4233600601"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvordan har store skipsfunn kommet fram i dagens Bjørvika?",
+          "options": [
+            "De lå bevart i tørre loft i eksisterende kontorbygg",
+            "De ble funnet i fjellgruver ved Akerselva",
+            "Arkeologer fulgte utbyggingen i tidligere havneområder",
+            "Museet flyttet dem dit fra et verft på Bygdøy"
+          ],
+          "answer": "Arkeologer fulgte utbyggingen i tidligere havneområder",
+          "answerIndex": 2,
+          "knowledge": "Bjørvika er delvis bygd over et tidligere havnebasseng.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-58",
+          "claim_basis": "Bjørvika er delvis bygd over et tidligere havnebasseng.",
+          "id": "norsk_maritimt_museum_quiz_65",
+          "quiz_id": "historie_norsk_maritimt_museum_set_10_q2",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "context",
+          "source": [
+            "mar-maritime-oslo"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/maritime-oslo"
+          ],
+          "source_origin": "external",
+          "source_location": "Arkeologiske prosjekter i Oslo havn",
+          "explanation": "Bjørvika er delvis bygd over et tidligere havnebasseng.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-maritime-oslo",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Maritime Oslo",
+              "url": "https://marmuseum.no/maritime-oslo",
+              "claim_basis": "Bjørvika er delvis bygd over et tidligere havnebasseng.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_bj_rvika_er_delvis_bygd__7407a9f91a",
+          "knowledge_unit_ids": [
+            "ku_historie_bj_rvika_er_delvis_bygd__7407a9f91a"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva forteller funnene av treboller og trefat under skoletomten i Bjørvika særlig om?",
+          "options": [
+            "1850-årenes skipsmaskinindustri",
+            "Hverdagsliv og måltider i eldre Oslo",
+            "Formgivning av moderne skolebygg",
+            "Steinbrudd og teglproduksjon på Bygdøy"
+          ],
+          "answer": "Hverdagsliv og måltider i eldre Oslo",
+          "answerIndex": 1,
+          "knowledge": "Vanlig kjøkkenutstyr gir kilder til dagligliv og håndverk.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-59",
+          "claim_basis": "Vanlig kjøkkenutstyr gir kilder til dagligliv og håndverk.",
+          "id": "norsk_maritimt_museum_quiz_66",
+          "quiz_id": "historie_norsk_maritimt_museum_set_10_q3",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "mar-wooden-bowls"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne"
+          ],
+          "source_origin": "external",
+          "source_location": "Treboller og fat",
+          "explanation": "Vanlig kjøkkenutstyr gir kilder til dagligliv og håndverk.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-wooden-bowls",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Treboller og trefat: hverdagsliv i middelalderens Oslo",
+              "url": "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne",
+              "claim_basis": "Vanlig kjøkkenutstyr gir kilder til dagligliv og håndverk.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_vanlig_kj_kkenutstyr_gir_acd282c35b",
+          "knowledge_unit_ids": [
+            "ku_historie_vanlig_kj_kkenutstyr_gir_acd282c35b"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "En trebolle fra Bjørvika har et lite innrisset bumerke. Hva kan et slikt spor gi historikeren når det ses sammen med andre funn?",
+          "options": [
+            "Et indisium om eierskap eller håndverk, som må undersøkes mot andre kilder",
+            "En sikker identifikasjon av eieren uten andre opplysninger",
+            "En nøyaktig datering av alle gjenstandene i havna",
+            "En konklusjon om hele byens sosiale struktur uten sammenligningsmateriale"
+          ],
+          "answer": "Et indisium om eierskap eller håndverk, som må undersøkes mot andre kilder",
+          "answerIndex": 0,
+          "knowledge": "Bumerket kan gi en ledetråd, men identifiserer ikke alene en bestemt person. Ginzburgs arbeid om historiske indisier viser verdien av å tolke små spor i sammenheng.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-60",
+          "claim_basis": "Bumerket kan gi en ledetråd, men identifiserer ikke alene en bestemt person. Ginzburgs arbeid om historiske indisier viser verdien av å tolke små spor i sammenheng.",
+          "id": "norsk_maritimt_museum_quiz_67",
+          "quiz_id": "historie_norsk_maritimt_museum_set_10_q4",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "mar-wooden-bowls",
+            "ginzburg-jhu"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne",
+            "https://www.press.jhu.edu/books/title/10644/clues-myths-and-historical-method"
+          ],
+          "source_origin": "external",
+          "source_location": "Treboller og fat",
+          "explanation": "Bumerket kan gi en ledetråd, men identifiserer ikke alene en bestemt person. Ginzburgs arbeid om historiske indisier viser verdien av å tolke små spor i sammenheng.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-wooden-bowls",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Treboller og trefat: hverdagsliv i middelalderens Oslo",
+              "url": "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne",
+              "claim_basis": "Bumerket kan gi en ledetråd, men identifiserer ikke alene en bestemt person. Ginzburgs arbeid om historiske indisier viser verdien av å tolke små spor i sammenheng.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            },
+            {
+              "source_id": "ginzburg-jhu",
+              "source_type": "author_institution_or_publisher_description",
+              "title": "Carlo Ginzburg – Clues, Myths, and the Historical Method (Johns Hopkins University Press)",
+              "url": "https://www.press.jhu.edu/books/title/10644/clues-myths-and-historical-method",
+              "claim_basis": "Bumerket kan gi en ledetråd, men identifiserer ikke alene en bestemt person. Ginzburgs arbeid om historiske indisier viser verdien av å tolke små spor i sammenheng.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "topic_hook_id": "his_spor_materialitet",
+          "thinker_id": "carlo_ginzburg",
+          "theory_ref": {
+            "topic_hook_id": "his_spor_materialitet",
+            "thinker_id": "carlo_ginzburg",
+            "work": "Clues, Myths, and the Historical Method",
+            "why_it_helps": "Gjør forskjellen mellom spor, fortolkning og sikkert belegg tydelig."
+          },
+          "work": "Clues, Myths, and the Historical Method",
+          "thinker_name": "Carlo Ginzburg",
+          "primary_knowledge_unit_id": "ku_historie_bumerket_kan_gi_en_ledet_1c4b9250c2",
+          "knowledge_unit_ids": [
+            "ku_historie_bumerket_kan_gi_en_ledet_1c4b9250c2",
+            "ku_historie_ginzburgs_arbeid_om_hist_9153afde48"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hva var en mulig bruk for den lille låsepinnen av tre fra Bjørvika?",
+          "options": [
+            "Å sikre en dør eller et kistelokk",
+            "Å skjære ut tallerkener av stein",
+            "Å drive et skipsanker ned i sjøbunnen",
+            "Å måle vindretningen ved seilas"
+          ],
+          "answer": "Å sikre en dør eller et kistelokk",
+          "answerIndex": 0,
+          "knowledge": "En liten trepinne kunne inngå i en enkel lukkemekanisme.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-61",
+          "claim_basis": "En liten trepinne kunne inngå i en enkel lukkemekanisme.",
+          "id": "norsk_maritimt_museum_quiz_68",
+          "quiz_id": "historie_norsk_maritimt_museum_set_10_q5",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "fact",
+          "source": [
+            "mar-wooden-bowls"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne"
+          ],
+          "source_origin": "external",
+          "source_location": "Låsepinnen",
+          "explanation": "En liten trepinne kunne inngå i en enkel lukkemekanisme.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-wooden-bowls",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Treboller og trefat: hverdagsliv i middelalderens Oslo",
+              "url": "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne",
+              "claim_basis": "En liten trepinne kunne inngå i en enkel lukkemekanisme.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "primary_knowledge_unit_id": "ku_historie_en_liten_trepinne_kunne__838a7502d5",
+          "knowledge_unit_ids": [
+            "ku_historie_en_liten_trepinne_kunne__838a7502d5"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked"
+        },
+        {
+          "question": "Hvorfor kan eldre gjenstander finnes i yngre sedimentlag ved Alnaelvas tidligere utløp?",
+          "options": [
+            "Havnebunnen ble utelukkende fylt med gjenstander fra museets magasiner",
+            "Organisk materiale får automatisk ny alder når det blir vått",
+            "Elvestrøm kan ha flyttet dem etter den opprinnelige deponeringen",
+            "Alle gjenstander har samme alder som laget de ligger i"
+          ],
+          "answer": "Elvestrøm kan ha flyttet dem etter den opprinnelige deponeringen",
+          "answerIndex": 2,
+          "knowledge": "Omleiring gjør at et funns alder og tidspunktet for avsetning ikke nødvendigvis er identiske.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-62",
+          "claim_basis": "Omleiring gjør at et funns alder og tidspunktet for avsetning ikke nødvendigvis er identiske.",
+          "id": "norsk_maritimt_museum_quiz_69",
+          "quiz_id": "historie_norsk_maritimt_museum_set_10_q6",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "mar-wooden-bowls"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne"
+          ],
+          "source_origin": "external",
+          "source_location": "Mistet, skylt ut eller kastet?",
+          "explanation": "Omleiring gjør at et funns alder og tidspunktet for avsetning ikke nødvendigvis er identiske.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-wooden-bowls",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Treboller og trefat: hverdagsliv i middelalderens Oslo",
+              "url": "https://marmuseum.no/skjulte-skatter-fra-bjorvika-treboller-trefat-og-en-lasepinne",
+              "claim_basis": "Omleiring gjør at et funns alder og tidspunktet for avsetning ikke nødvendigvis er identiske.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_kildekritikk",
+          "primary_knowledge_unit_id": "ku_historie_omleiring_gj_r_at_et_fun_e11a0ff2e3",
+          "knowledge_unit_ids": [
+            "ku_historie_omleiring_gj_r_at_et_fun_e11a0ff2e3"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        },
+        {
+          "question": "Hvorfor registreres funnstedets sammenheng i tillegg til selve gjenstanden under marinarkeologisk arbeid?",
+          "options": [
+            "Stedsdata gjør laboratorieanalyse umulig",
+            "Dokumentasjonen har bare betydning ved salg av gjenstander",
+            "Et registrert funnsted garanterer sikker identifikasjon av eieren",
+            "Plasseringen og omgivelsene gir spor om hvordan funnet ble avsatt og bevart"
+          ],
+          "answer": "Plasseringen og omgivelsene gir spor om hvordan funnet ble avsatt og bevart",
+          "answerIndex": 3,
+          "knowledge": "God dokumentasjon omfatter både funnet og stedet det lå.",
+          "difficulty": 2,
+          "emne_id": "em_his_spor_materialitet",
+          "claim_id": "norsk_maritimt_museum-learning-63",
+          "claim_basis": "God dokumentasjon omfatter både funnet og stedet det lå.",
+          "id": "norsk_maritimt_museum_quiz_70",
+          "quiz_id": "historie_norsk_maritimt_museum_set_10_q7",
+          "categoryId": "historie",
+          "targetId": "norsk_maritimt_museum",
+          "placeId": "norsk_maritimt_museum",
+          "question_scope": "place",
+          "question_type": "analysis",
+          "source": [
+            "mar-underwater"
+          ],
+          "source_urls": [
+            "https://marmuseum.no/vart-samfunnsoppdrag-under-vann"
+          ],
+          "source_origin": "external",
+          "source_location": "Forvaltningsansvar for kulturminner under vann",
+          "explanation": "God dokumentasjon omfatter både funnet og stedet det lå.",
+          "tags": [
+            "norsk_maritimt_museum",
+            "historie"
+          ],
+          "sources": [
+            {
+              "source_id": "mar-underwater",
+              "source_type": "official_museum_primary_source",
+              "title": "Norsk Maritimt Museum – Vårt samfunnsoppdrag under vann",
+              "url": "https://marmuseum.no/vart-samfunnsoppdrag-under-vann",
+              "claim_basis": "God dokumentasjon omfatter både funnet og stedet det lå.",
+              "reviewed_at": "2027-01-02",
+              "review_status": "reviewed"
+            }
+          ],
+          "method_id": "met_sporlesning",
+          "primary_knowledge_unit_id": "ku_historie_god_dokumentasjon_omfatt_468d4db094",
+          "knowledge_unit_ids": [
+            "ku_historie_god_dokumentasjon_omfatt_468d4db094"
+          ],
+          "concept_ids": [],
+          "term_ids": [],
+          "knowledge_contract_version": 1,
+          "knowledge_link_status": "linked",
+          "guidance_basis": [
+            "data/fag/historie/methods_historie_canonical_v4_5.json",
+            "data/fag/historie/emner_historie_canonical_v4_5.json"
+          ]
+        }
+      ]
+    }
+  ]
+}

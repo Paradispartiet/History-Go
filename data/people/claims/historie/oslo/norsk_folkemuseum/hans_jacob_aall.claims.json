@@ -1,0 +1,160 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "hans_jacob_aall",
+  "profile_file": "data/people/historie/oslo/norsk_folkemuseum/hans_jacob_aall.json",
+  "identity": {
+    "canonical_identity": "Hans Jacob Aall, museumsgrunnlegger og direktør med dokumentert virke ved Norsk Folkemuseum.",
+    "name_variants": [
+      "Hans Jacob Aall"
+    ],
+    "not": [
+      "navnelike personer",
+      "fiktiv rollefigur"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "c01",
+      "claim": "Hans Aall tok initiativ til Norsk Folkemuseum i 1894.",
+      "source_url": "https://nbl.snl.no/Hans_Aall",
+      "source_location": "Biografi, stiftelsen",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "c02",
+      "claim": "På innsamlingsreise samme år fikk han ideen om å bevare ting som viste alminnelig dagligliv, inspirert av Nordiska museet i Stockholm.",
+      "source_url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+      "source_location": "En ung mann får en idé",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "c03",
+      "claim": "På Bygdøy kunne museet fra 1898 samle hele bygninger og tun, ikke bare enkeltgjenstander.",
+      "source_url": "https://nbl.snl.no/Hans_Aall",
+      "source_location": "Biografi, museets etablering",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "c04",
+      "claim": "I 1914 satt Aall også i styret i det nye Norsk Sjøfartsmuseum og stilte Folkemuseets lokaler til rådighet.",
+      "source_url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+      "source_location": "Norsk Sjøfartsmuseum",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "image_source",
+      "claim": "Historisk fotografi av Hans Jacob Aall; identitet, opphav og rettighetsmetadata fremgår av kildesiden, originalfilen er bevart uten ny beskjæring eller komprimering.",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hans_Jacob_Aall_NFB.18374.jpg",
+      "source_location": "Summary; Licensing; Original file",
+      "source_type": "archive",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "director",
+      "claim": "Hans Aall ble museumsdirektør i 1904 og ledet Norsk Folkemuseum til sin død i 1946.",
+      "source_url": "https://nbl.snl.no/Hans_Aall",
+      "source_location": "Biografi; museumsdirektør",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "c01"
+    ],
+    "kindLabel": [
+      "c01",
+      "director"
+    ],
+    "placeId": [
+      "c01"
+    ],
+    "places[norsk_folkemuseum]": [
+      "c01"
+    ],
+    "year": [
+      "c01"
+    ],
+    "places[norsk_maritimt_museum]": [
+      "c04"
+    ],
+    "image": [
+      "image_source"
+    ],
+    "cardImage": [
+      "image_source"
+    ],
+    "imageMeta": [
+      "image_source"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "c01"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "c03"
+        ]
+      },
+      {
+        "sentence": 4,
+        "claim_ids": [
+          "c04"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "6/6",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2027-01-02",
+    "validator_version": "1.0.0",
+    "current_status": "ready_people_v1"
+  }
+}

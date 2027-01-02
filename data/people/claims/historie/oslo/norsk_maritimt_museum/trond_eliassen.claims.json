@@ -1,0 +1,105 @@
+{
+  "schema": "history_go_people_claims_v1",
+  "version": "1.0.0",
+  "person_id": "trond_eliassen",
+  "profile_file": "data/people/historie/oslo/norsk_maritimt_museum/trond_eliassen.json",
+  "identity": {
+    "canonical_identity": "Trond Eliassen, arkitekt med dokumentert virke ved Norsk Maritimt Museum (tidligere Norsk Sjøfartsmuseum).",
+    "name_variants": [
+      "Trond Eliassen"
+    ],
+    "not": [
+      "navnelike personer",
+      "fiktiv rollefigur"
+    ],
+    "identity_status": "verified"
+  },
+  "claims": [
+    {
+      "id": "c01",
+      "claim": "Trond Eliassen tegnet Båthallen og museets øvrige bygg sammen med Birger Lambertz-Nilssen.",
+      "source_url": "https://marmuseum.no/sjoveien",
+      "source_location": "Om Båthallen",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "c02",
+      "claim": "De to arkitektene startet felles praksis i Oslo i 1947.",
+      "source_url": "https://nbl.snl.no/Trond_Eliassen",
+      "source_location": "Biografi, arkitektpraksis",
+      "source_type": "recognized_reference",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    },
+    {
+      "id": "c03",
+      "claim": "På Bygdøynes ble tegl, kobber, oljet furu og murte terrasser brukt for å gi bygningene karakter.",
+      "source_url": "https://marmuseum.no/om-norsk-maritimt-museum",
+      "source_location": "Prisbelønnet museum ved fjorden",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
+    }
+  ],
+  "field_claim_map": {
+    "name": [
+      "c01"
+    ],
+    "kindLabel": [
+      "c01"
+    ],
+    "placeId": [
+      "c01"
+    ],
+    "places[norsk_maritimt_museum]": [
+      "c01"
+    ]
+  },
+  "sentence_claim_map": {
+    "desc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "c01"
+        ]
+      }
+    ],
+    "popupDesc": [
+      {
+        "sentence": 1,
+        "claim_ids": [
+          "c01"
+        ]
+      },
+      {
+        "sentence": 2,
+        "claim_ids": [
+          "c02"
+        ]
+      },
+      {
+        "sentence": 3,
+        "claim_ids": [
+          "c03"
+        ]
+      }
+    ]
+  },
+  "completion": {
+    "completed_under": "people_profile_v1.0",
+    "claims_verified": "3/3",
+    "fact_review": "passed",
+    "editorial_review": "passed",
+    "source_verified_at": "2027-01-02",
+    "validator_version": "1.0.0",
+    "current_status": "ready_people_v1"
+  }
+}

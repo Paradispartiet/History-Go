@@ -1,0 +1,412 @@
+{
+  "schemaVersion": "historie_place_production_v1",
+  "validatorVersion": "1.0.0",
+  "placeId": "norsk_folkemuseum",
+  "placeFile": "data/places/historie/oslo/places_historie/norsk_folkemuseum.json",
+  "status": "ready",
+  "historicalIdentity": {
+    "statement": "Kulturhistorisk museum stiftet 1894, med frilufts- og utstillingsanlegg på Bygdøy fra 1902.",
+    "placeRelationType": "institution_site",
+    "placeRelationStatement": "Stedet er museets eget anlegg; flyttede hus dokumenterer andre opprinnelsessteder. Gol stavkirke er et eget kulturminne.",
+    "temporalScope": {
+      "start": "1894",
+      "end": "2027-01-02",
+      "precision": "period",
+      "rationale": "Fra stiftelsen til kontroll av dokumentert museumsanlegg."
+    },
+    "sourceIds": [
+      "source_folk_national",
+      "source_folk_oscar",
+      "source_folk_archive"
+    ]
+  },
+  "historyTopics": [
+    {
+      "emneId": "em_his_spor_materialitet",
+      "siteSpecificRationale": "Gjenreiste bygninger, bruksgjenstander og historiske interiører er ulike materielle spor.",
+      "caseIds": [
+        "case_folk_anlegg"
+      ]
+    },
+    {
+      "emneId": "em_his_historiske_lag_i_byrom",
+      "siteSpecificRationale": "Hus fra ulike steder og perioder ble innlemmet i et nytt museumslandskap.",
+      "caseIds": [
+        "case_folk_anlegg"
+      ]
+    },
+    {
+      "emneId": "em_his_kulturminner_bevaring",
+      "siteSpecificRationale": "Museet forvalter både flyttede bygninger og samlinger som får nye eierforhold.",
+      "caseIds": [
+        "case_folk_anlegg",
+        "case_folk_tilbakeforing"
+      ]
+    },
+    {
+      "emneId": "em_his_samtid_ettertid_fortelling",
+      "siteSpecificRationale": "Historiske spor og museets senere utvalg, tolkning og eierskap holdes atskilt.",
+      "caseIds": [
+        "case_folk_anlegg",
+        "case_folk_tilbakeforing"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "source_folk_national",
+      "url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+      "sourceLocation": "Stiftelse, tomteerverv og åpning på Bygdøy",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_folk_oscar",
+      "url": "https://norskfolkemuseum.no/kong-oscar-iis-samling",
+      "sourceLocation": "Innlemmelse av bygningssamlingen",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_folk_collections",
+      "url": "https://norskfolkemuseum.no/Samlingene",
+      "sourceLocation": "Nåværende samlinger og tilbakeføring",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "current",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_folk_wessels",
+      "url": "https://norskfolkemuseum.no/en/the-apartment-building",
+      "sourceLocation": "Wessels gate 15, flytting og åtte innredninger",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "mixed",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_folk_social",
+      "url": "https://norskfolkemuseum.no/formidling-forskning-og-sosial-historie",
+      "sourceLocation": "Reidar Kjellberg, samisk avdeling og publikumsarbeid",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "retrospective",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_folk_baastede",
+      "url": "https://norskfolkemuseum.no/baastede",
+      "sourceLocation": "Tilbakeføring og samarbeid",
+      "sourceType": "official",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "mixed",
+      "provenance": "Museets egen dokumentasjon av samling, institusjon eller utstilling.",
+      "limitations": "Institusjonens fremstilling; ikke komplett samtidig saksarkiv eller fysisk adgangsbevis."
+    },
+    {
+      "id": "source_folk_archive",
+      "url": "https://commons.wikimedia.org/wiki/File:Norsk_Folkemuseum_Bygd%C3%B8_1903_-_no-nb_digifoto_20160113_00347_NB_NS_000038F.jpg",
+      "sourceLocation": "Arkivfoto 1902–1903, arkivpåskrift 1903",
+      "sourceType": "archive",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "contemporary_to_event",
+      "provenance": "Narve Skarpmoens arkivfoto, Nasjonalbiblioteket, fotografert på Bygdøy.",
+      "limitations": "Utsnitt av anlegget etter åpningen, ikke bevis for stiftelse eller åpningsdag."
+    },
+    {
+      "id": "source_folk_theory",
+      "url": "https://chms.cass.anu.edu.au/research/publications/uses-heritage",
+      "sourceLocation": "Uses of Heritage, faglig publikasjon",
+      "sourceType": "scholarly",
+      "verifiedAt": "2027-01-02",
+      "temporalCoverage": "retrospective",
+      "provenance": "Laurajane Smiths faglige verk om kulturarv som praksis.",
+      "limitations": "Teoretisk tolkningsramme, ikke primærbevis for denne institusjonens handlinger."
+    }
+  ],
+  "caseRealizations": [
+    {
+      "id": "case_folk_anlegg",
+      "claim": "Flytting av bygninger og ny museumsorganisering gjorde gjenstander og dagligliv til grunnlag for et frilufts- og utstillingsanlegg.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1894",
+          "end": "1907",
+          "precision": "period",
+          "rationale": "Stiftelse, flytting og konsolidering av samlingen."
+        },
+        "startPoint": "Aall får ideen under innsamlingsreisen og foreningen etableres.",
+        "endPoint": "Kong Oscar IIs bygningssamling innlemmes i 1907.",
+        "breaks": [
+          "Kjøp av tomt på Bygdøy i 1898",
+          "Museumsanlegget åpner 1902"
+        ],
+        "continuities": [
+          "Innsamling av materielle spor etter dagligliv"
+        ],
+        "sourceIds": [
+          "source_folk_national",
+          "source_folk_oscar",
+          "source_folk_archive"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Hans Aall",
+          "roleOrInterest": "Initiativtaker og samlingsansvarlig",
+          "powerPosition": "Faglig og organisatorisk initiativ",
+          "sourceIds": [
+            "source_folk_national"
+          ]
+        },
+        {
+          "name": "Moltke Moe",
+          "roleOrInterest": "Faglig støttespiller for etablering",
+          "powerPosition": "Kunnskap om folkeminneinnsamling",
+          "sourceIds": [
+            "source_folk_national"
+          ]
+        },
+        {
+          "name": "Gustav Storm",
+          "roleOrInterest": "Første formann i foreningen",
+          "powerPosition": "Formell foreningsledelse",
+          "sourceIds": [
+            "source_folk_national"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Bygg som flyttes kan bevares, men mister deler av sin opprinnelige stedssammenheng; samlingens nye miljø er en redaksjonell og materiell rekonstruksjon.",
+        "sourceIds": [
+          "source_folk_national",
+          "source_folk_oscar",
+          "source_folk_archive"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_folk_national",
+          "source_folk_archive"
+        ],
+        "comparison": "Institusjonshistorikken daterer åpningen; arkivfotoet viser det nye anlegget i perioden 1902–1903.",
+        "contradictionsOrSilences": [
+          "Fotografiet viser ikke stiftelsen eller selve åpningsdagen."
+        ],
+        "conclusionLimits": "Ingen påstand om opprinnelig tomt for hvert enkelt gjenreist hus."
+      },
+      "comparativeScale": {
+        "localFinding": "Anlegg, utstillingsbygninger og rekonstruerte tun på Bygdøy.",
+        "widerContext": "Nasjonal kulturhistorie settes sammen av ulike lokale bygg og bruksmiljøer.",
+        "scale": "national",
+        "sourceIds": [
+          "source_folk_national",
+          "source_folk_oscar",
+          "source_folk_archive"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Bygdøy-tomten ga rom for et friluftsanlegg som kunne forene flyttede bygg med faste samlinger.",
+        "alternativeExplanations": [
+          "Ekstern finansiering og organisatorisk arbeid påvirket hvilke hus som ble bevart."
+        ],
+        "uncertainty": "Eksakt vekting av økonomi, nasjonale idealer og samlingsutvalg krever samtidige beslutningsdokumenter.",
+        "sourceIds": [
+          "source_folk_national",
+          "source_folk_oscar",
+          "source_folk_archive"
+        ]
+      }
+    },
+    {
+      "id": "case_folk_tilbakeforing",
+      "claim": "Samlingsarbeidet fikk nye faglige og rettslige rammer gjennom samisk avdeling og Bååstede.",
+      "temporalSequence": {
+        "scope": {
+          "start": "1951",
+          "end": "2019",
+          "precision": "period",
+          "rationale": "Samisk avdeling fram til overføring av eierskap."
+        },
+        "startPoint": "Samisk avdeling opprettes i 1951.",
+        "endPoint": "Juridisk eierskap til 1 639 gjenstander overføres i 2019.",
+        "breaks": [
+          "Basisutstilling i 1958",
+          "Tilbakeføringsprosjektet Bååstede"
+        ],
+        "continuities": [
+          "Dokumentasjon og faglig arbeid med samiske gjenstander"
+        ],
+        "sourceIds": [
+          "source_folk_social",
+          "source_folk_collections",
+          "source_folk_baastede",
+          "source_folk_theory"
+        ]
+      },
+      "actors": [
+        {
+          "name": "Asbjørn Nesheim",
+          "roleOrInterest": "Faglig leder for den samiske avdelingen",
+          "powerPosition": "Faglig innflytelse over samlings- og utstillingsarbeid",
+          "sourceIds": [
+            "source_folk_social"
+          ]
+        },
+        {
+          "name": "Samiske museer",
+          "roleOrInterest": "Mottakere og deltakere i tilbakeføringen",
+          "powerPosition": "Nytt rettslig eierskap og forvaltningsansvar",
+          "sourceIds": [
+            "source_folk_baastede",
+            "source_folk_collections"
+          ]
+        }
+      ],
+      "conflictOrNegotiation": {
+        "statement": "Tilbakeføringen endret hvem som kunne eie og forvalte samisk kulturarv. Overføring av eierskap og fysisk flytting må holdes atskilt.",
+        "sourceIds": [
+          "source_folk_social",
+          "source_folk_collections",
+          "source_folk_baastede",
+          "source_folk_theory"
+        ]
+      },
+      "sourceComparison": {
+        "sourceIds": [
+          "source_folk_baastede",
+          "source_folk_theory"
+        ],
+        "comparison": "Museets samlingsomtale og Bååstede dokumenterer institusjonell endring; Smith gir et faglig perspektiv på kulturarv og praktisering.",
+        "contradictionsOrSilences": [
+          "Teoripublikasjonen nevner ikke nødvendigvis Bååstede; samlingsmaterialet gir ikke alle individuelle flyttedatoer."
+        ],
+        "conclusionLimits": "Teorien er analyseverktøy, ikke selvstendig dokumentasjon for gjenstandsantallet."
+      },
+      "comparativeScale": {
+        "localFinding": "Folkemuseets samling er knyttet til samiske institusjoner gjennom tilbakeføring.",
+        "widerContext": "Eierskapsendring berører nasjonale og samiske institusjoners forvaltning av kulturarv.",
+        "scale": "national",
+        "sourceIds": [
+          "source_folk_social",
+          "source_folk_collections",
+          "source_folk_baastede",
+          "source_folk_theory"
+        ]
+      },
+      "causationAndUncertainty": {
+        "causalAssessment": "Samarbeidet gjennom Bååstede ga en konkret mekanisme for å overføre juridisk eierskap.",
+        "alternativeExplanations": [
+          "Samlingsforvaltning, formidlingsbehov og rettslige vurderinger kan påvirke individuelle forløp."
+        ],
+        "uncertainty": "Fysisk flytting for hver enkelt gjenstand må undersøkes separat.",
+        "sourceIds": [
+          "source_folk_social",
+          "source_folk_collections",
+          "source_folk_baastede",
+          "source_folk_theory"
+        ]
+      }
+    }
+  ],
+  "presentTrace": {
+    "objectStatus": "altered",
+    "statement": "Det stående anlegget er dokumentert gjennom arkivfoto og museets nåværende samlingsomtaler.",
+    "originalSiteRelationship": "Stedet er museets eget anlegg; flyttede hus dokumenterer andre opprinnelsessteder. Gol stavkirke er et eget kulturminne. Ingen fysisk besøks- eller GPS-verifisering.",
+    "sourceIds": [
+      "source_folk_collections",
+      "source_folk_archive",
+      "source_folk_wessels"
+    ]
+  },
+  "quizOpening": {
+    "status": "PASS",
+    "quizTargetId": "norsk_folkemuseum",
+    "firstTwoSetsQuestionCount": 14,
+    "sourceBrief": "data/quiz/production_briefs/historie/norsk_folkemuseum.json",
+    "productionContext": "data/quiz/production_context/historie/norsk_folkemuseum.json",
+    "requiredInputs": [
+      "pensum",
+      "emner",
+      "fagkart",
+      "methods",
+      "supersetQuizMal",
+      "quizStandard",
+      "quizQuestionSchema"
+    ]
+  },
+  "chronologyStories": {
+    "status": "PASS",
+    "chronologyReviewed": true,
+    "storiesReviewed": true,
+    "rationale": "8 dokumenterte stedlige tidsankere kontrollert mot kildene. Eksisterende Story er bevart uendret; ikke en kalender- eller GPS-endring."
+  },
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historicalIdentity"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "historyTopics"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.temporalSequence"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.actors",
+        "caseRealizations.conflictOrNegotiation"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.sourceComparison"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "caseRealizations.comparativeScale",
+        "caseRealizations.causationAndUncertainty",
+        "presentTrace"
+      ]
+    },
+    "G": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "quizOpening"
+      ]
+    },
+    "H": {
+      "status": "PASS",
+      "evidenceRefs": [
+        "chronologyStories"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "History Go redaksjonell kildekontroll",
+    "reviewedAt": "2027-01-02",
+    "notes": "Konkret museumsidentitet, to selvstendige historiske case, kildegrenser og stedlige tidsankere. Quizåpning kontrollert i lokal kanonisk pakke; produksjonspublisering og separat kart-/besøkskontroll gjenstår."
+  }
+}

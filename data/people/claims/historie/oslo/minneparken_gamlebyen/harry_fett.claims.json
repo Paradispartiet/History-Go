@@ -57,6 +57,17 @@
       "verified_at": "2026-11-11",
       "status": "verified",
       "evidence_level": "direct"
+    },
+    {
+      "id": "folkemuseum_catalogues",
+      "claim": "Harry Fett skrev katalogene til Folkemuseets fire tidlige særutstillinger.",
+      "source_url": "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
+      "source_location": "Amanuensis Harry Fett skrev de første katalogene",
+      "source_type": "institutional",
+      "temporal_status": "historical",
+      "verified_at": "2027-01-02",
+      "status": "verified",
+      "evidence_level": "direct"
     }
   ],
   "field_claim_map": {
@@ -74,6 +85,10 @@
     ],
     "places[minneparken_gamlebyen]": [
       "opening"
+    ],
+    "places[norsk_folkemuseum]": [
+      "background",
+      "folkemuseum_catalogues"
     ]
   },
   "sentence_claim_map": {
@@ -111,15 +126,21 @@
         "claim_ids": [
           "background"
         ]
+      },
+      {
+        "sentence": 5,
+        "claim_ids": [
+          "folkemuseum_catalogues"
+        ]
       }
     ]
   },
   "completion": {
     "completed_under": "people_profile_v1.0",
-    "claims_verified": "4/4",
+    "claims_verified": "5/5",
     "fact_review": "passed",
     "editorial_review": "passed",
-    "source_verified_at": "2026-11-11",
+    "source_verified_at": "2027-01-02",
     "validator_version": "1.0.0",
     "current_status": "ready_people_v1"
   }
