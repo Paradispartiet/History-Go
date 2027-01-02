@@ -317,6 +317,7 @@
         year: String(button.querySelector(".pc-person-year")?.textContent || "").trim(),
         image: image?.getAttribute("src") || "",
         alt: image?.alt || name,
+        credit: String(button.querySelector(".pc-person-photo-credit")?.textContent || "").trim(),
         illustration: Boolean(button.querySelector(".pc-person-image-kind"))
       }];
     });
@@ -360,6 +361,7 @@
     return {
       name: row?.name || String(view?.name || "").trim(),
       description: row?.description || String(view?.desc || "").trim() || fallback,
+      credit: row?.credit || (record?.imageMeta?.adjacentCredit === true ? [record.imageMeta.credit,record.imageMeta.license].filter(Boolean).join(" · ") : ""),
       illustration: Boolean(row?.illustration || record?.imageKind === "illustration" ||
         record?.imageMeta?.assetKind === "illustration" || record?.imageMeta?.source === "history_go_editorial_illustration")
     };
@@ -430,6 +432,14 @@
     return circle;
   }
 
+  function appendPhotoCredit(parent, credit) {
+    if (!credit) return;
+    const note = document.createElement("small");
+    note.className = "pc-person-photo-credit";
+    note.textContent = credit;
+    parent.appendChild(note);
+  }
+
   function renderPeopleGroup(group, placeId) {
     const details = document.createElement("details");
     details.className = "pc-people-context-group";
@@ -447,6 +457,7 @@
       note.textContent = "Illustrasjon";
       title.appendChild(note);
     }
+    appendPhotoCredit(title, representative.credit);
     summary.appendChild(title);
     const members = document.createElement("div");
     members.className = "pc-people-context-members";
@@ -464,6 +475,7 @@
         note.textContent = "Illustrasjon";
         button.appendChild(note);
       }
+      appendPhotoCredit(button, row.credit);
       button.onclick = event => {
         event.stopPropagation();
         if (card.dataset.currentPlaceId !== placeId || !button.isConnected) return;
@@ -614,8 +626,11 @@
       const count = Number(source.dataset.collectionItemCount || source.querySelector(".pc-round-count")?.textContent);
       const caption = label + (count > 0 ? " · " + count : "");
       const image = source.querySelector(":scope > img");
-      const src = image?.getAttribute("src") || "";
-      const alt = image?.getAttribute("alt") || label;
+      // A portrait requiring adjacent credit cannot fit in the tiny corner.
+      // The contextual People action can still show the exact credited row.
+      const creditedRow = id === "pcPeopleIcon" && !image ? peopleRows().find(row => row.image && row.credit) : null;
+      const src = image?.getAttribute("src") || creditedRow?.image || "";
+      const alt = image?.getAttribute("alt") || creditedRow?.alt || label;
       const emoji = source.querySelector(".pc-round-emoji")?.textContent || "";
       const disclosure = source.querySelector(".pc-object-preview-disclosure")?.textContent || "";
       const peopleContext = id === "pcPeopleIcon" ? editorialPeopleContext(placeId, src, alt) : null;
@@ -671,6 +686,7 @@
           description.textContent = peopleContext.description;
           text.append(description);
           button.setAttribute("aria-describedby", description.id);
+          appendPhotoCredit(text, peopleContext.credit);
           if (peopleContext.illustration) {
             const note = document.createElement("small");
             note.textContent = "Illustrasjon";

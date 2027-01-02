@@ -27,6 +27,7 @@ on:
       - 'tests/person-popup-v2.test.js'
       - 'tests/oslo-radhus-political-people-profiles.test.js'
       - 'tests/fixtures/people/**'
+      - 'tests/person-portrait-credited-viewer-browser.test.mjs'
       - 'tests/person-popup-placecard-layout-browser.test.mjs'
       - 'tests/placecard-people-hero-browser.test.mjs'
       - 'tests/placecard-hero-meta-position-browser.test.mjs'
@@ -108,6 +109,10 @@ jobs:
         run: node tests/christiania-torv-placecard-collections-v2-browser-audit.test.mjs
       - name: Verify complete person popup and canonical political profiles (includes layout contract)
         run: node --test tests/person-popup-v2.test.js tests/oslo-radhus-political-people-profiles.test.js
+      - name: Verify rights-sensitive portrait attribution and direct photo tap
+        run: |
+          node --test --test-name-pattern="rights-sensitive|compact uncaptioned|credit-required People" tests/person-popup-v2.test.js tests/place-rounds-visual-collections.test.mjs tests/place-card-round-gallery.test.mjs
+          node --test tests/person-portrait-credited-viewer-browser.test.mjs
       - name: Audit People popup map and footer framing at all widths
         run: node tests/person-popup-placecard-layout-browser.test.mjs
       - name: Verify all sixteen Oslo v1 candidate QuizCards and real image compositions

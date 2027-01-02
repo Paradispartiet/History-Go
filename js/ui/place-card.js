@@ -468,6 +468,10 @@ function forcePlaceCardOpenState(card, placeId, preserveCollapsed = false) {
 
   delete card.dataset.userCollapsedPlaceId;
   document.body.classList.remove("pc-collapsed");
+  // Map-mode hiding leaves the global collapsed preference set. A real
+  // open is the new live state, including for late background reinitialization.
+  // The explicit same-place collapse branch above intentionally keeps its flag.
+  try { localStorage.setItem("hg_placecard_collapsed_v1", "0"); } catch {}
   setPlaceCardMiniVisible(false);
   card.classList.remove("is-hidden", "is-collapsed");
   card.classList.add("is-open");
@@ -2022,6 +2026,8 @@ if (peopleEl) {
       const personImage = String(p.cardImage || p.imageCard || p.image || "").trim();
       const isIllustration = Boolean(personImage) && (p?.imageMeta?.assetKind === "illustration" || p?.imageKind === "illustration" || p?.imageMeta?.mediaType === "editorial_illustration" || p?.imageMeta?.source === "history_go_editorial_illustration");
       const imageAlt = isIllustration ? `Illustrasjon av ${p.name || "person"}` : (p.name || "");
+      const adjacentCredit = personImage && p.imageMeta?.adjacentCredit === true
+        ? [p.imageMeta.credit, p.imageMeta.license].filter(Boolean).join(" · ") : "";
 
       return `
         <button class="pc-person" data-person="${escapePlaceCardHTML(p.id)}">
@@ -2033,6 +2039,7 @@ if (peopleEl) {
             </div>
             ${isIllustration ? `<div class="pc-person-image-kind">Illustrasjon</div>` : ""}
             ${displayedPersonDesc ? `<div class="pc-person-desc">${escapePlaceCardHTML(displayedPersonDesc)}</div>` : ""}
+            ${adjacentCredit ? `<small class="pc-person-photo-credit">${escapePlaceCardHTML(adjacentCredit)}</small>` : ""}
           </div>
         </button>
       `;
@@ -2063,8 +2070,13 @@ window.HG_SocialDemoAdapter?.attachToPlaceCard?.(peopleEl || card, place);
 
 // People-previewet velger første bildeklare person uten å filtrere popupinnholdet.
 if (peopleIcon) {
-  const p0 = persons?.find(person => person?.cardImage || person?.imageCard || person?.image) || persons?.[0];
-  const previewImage = p0?.cardImage || p0?.imageCard || p0?.image || "";
+  let p0 = persons?.find(person => person?.cardImage || person?.imageCard || person?.image) || persons?.[0];
+  if (p0?.imageMeta?.adjacentCredit === true) {
+    p0 = persons?.find(person => person?.imageMeta?.adjacentCredit !== true && (person?.cardImage || person?.imageCard || person?.image)) || p0;
+  }
+  // The compact corner has no caption geometry. A rights-sensitive portrait
+  // remains in the readable People row and contextual illustration instead.
+  const previewImage = p0?.imageMeta?.adjacentCredit === true ? "" : p0?.cardImage || p0?.imageCard || p0?.image || "";
   const isIllustration = Boolean(previewImage) && (p0?.imageMeta?.assetKind === "illustration" || p0?.imageKind === "illustration" || p0?.imageMeta?.mediaType === "editorial_illustration" || p0?.imageMeta?.source === "history_go_editorial_illustration");
   const previewAlt = isIllustration ? `Illustrasjon av ${p0?.name || "person"}` : (p0?.name || "");
   setRoundPreview(peopleIcon, previewImage, previewAlt, "👥", persons.length);

@@ -313,3 +313,47 @@ test("Contextual People: curated groups, neutral year fallback, canonical action
   }
 });
 
+
+test("credit-required People portrait remains a pictured contextual circle with visible adjacent credit, even when header is neutral", async () => {
+  const dom=new JSDOM(`<!doctype html><html lang="nb"><body><div id="placeCard" class="is-unified-place is-place-sheet-direct" data-current-place-id="credit_place"><div class="pc-title-row"><div id="pcPeopleIcon" class="pc-round" data-collection-id="people" data-collection-shape="circle" data-collection-item-count="2"><span class="pc-round-emoji">👥</span></div></div><div data-hg-place-sheet-shell="1" data-place-id="credit_place"><section data-hg-place-sheet-section="about" class="pc-sheet-canonical-about"><div class="hg-place-longread"><p>Komponist på scenen.</p></div></section><section data-hg-place-sheet-section="history">Historie</section></div><div id="pcPeopleList"><button data-person="a"><img src="/a.png" alt="A"/><span class="pc-person-name">A</span><span class="pc-person-desc">En kildebelagt person.</span><small class="pc-person-photo-credit">Photo: Test / Wikimedia · CC BY-SA 4.0</small></button><button data-person="b"><span class="pc-person-name">B</span></button></div></div></body></html>`,{url:"https://historygo.test/",runScripts:"outside-only",pretendToBeVisual:true});
+  const w=dom.window;
+  try{
+    w.PLACES=[{id:"credit_place",people_groups:[{title:"Musikere",section:"history",person_ids:["a","b"]}]}];
+    w.eval(script);
+    await new Promise(r=>w.requestAnimationFrame(()=>w.requestAnimationFrame(r)));
+    const credit="Photo: Test / Wikimedia · CC BY-SA 4.0";
+    const inline=w.document.querySelector('[data-pc-editorial-round="pcPeopleIcon"]');
+    assert.equal(inline?.querySelector('img')?.getAttribute('src'),'/a.png');
+    assert.equal(inline?.querySelector('.pc-person-photo-credit')?.textContent,credit);
+    const group=w.document.querySelector('.pc-people-context-group');
+    assert.equal(group?.querySelector('summary .pc-person-photo-credit')?.textContent,credit);
+    assert.equal(group?.querySelector('[data-pc-people-context-person="a"] .pc-person-photo-credit')?.textContent,credit);
+    assert.equal(group?.querySelector('[data-pc-people-context-person="b"] .pc-person-photo-credit'),null);
+  } finally {w.close();}
+});
+
+test("legacy compact People selector retains ordinary first-image order and a neutral rights-sensitive corner", () => {
+  // Execute the actual legacy preview block (the direct PlaceCard lifecycle
+  // remains elsewhere in this integration suite), not a copied selector.
+  const source=fs.readFileSync("js/ui/place-card.js","utf8");
+  const start=source.indexOf("// People-previewet velger første bildeklare person");
+  const end=source.indexOf("// --- NATURE LIST",start);
+  assert.ok(start>=0&&end>start);
+  const dom=new JSDOM("<body></body>",{runScripts:"outside-only"});
+  try {
+    const w=dom.window;
+    const credited={name:"A",cardImage:"a.jpg",imageMeta:{adjacentCredit:true}};
+    const ordinary={name:"B",image:"b.jpg"};
+    const noImage={name:"C"};
+    for (const [persons,expected] of [
+      [[credited,ordinary],"b.jpg"],[[credited,noImage],""],
+      [[noImage,ordinary],"b.jpg"],[[ordinary,credited],"b.jpg"],[[noImage],""]
+    ]) {
+      w.persons=persons;w.peopleIcon={};
+      let preview=null;w.setRoundPreview=(icon,image)=>{preview=image;};
+      w.eval(source.slice(start,end));
+      assert.equal(preview,expected);
+      assert.equal(w.persons,persons);
+    }
+  } finally {dom.window.close();}
+});

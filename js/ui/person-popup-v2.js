@@ -582,6 +582,11 @@
     const initials = initialsFor(person);
     const editorialIllustration = isEditorialIllustration(person);
     const portraitAlt = editorialIllustration ? `Illustrasjon av ${name}` : name;
+    const portraitMeta = person?.imageMeta;
+    const adjacentCredit = candidates.length && portraitMeta?.adjacentCredit === true && text(portraitMeta.credit);
+    const preserveFull = portraitMeta?.preserveFullImage === true;
+    const creditSource = adjacentCredit ? safeHttpUrl(portraitMeta.sourcePage) : "";
+    const creditLicense = adjacentCredit ? safeHttpUrl(portraitMeta.licenseUrl) : "";
 
     const facts = [
       renderFact(profileLabel("role", "Rolle"), role),
@@ -606,8 +611,9 @@
 
         <div class="hg-modal-body hg-person-popup-body">
           <section class="hg-person-hero">
+            ${adjacentCredit ? '<figure class="hg-person-credited-portrait">' : ""}
             <div class="hg-person-hero-media is-missing" data-person-hero-media>
-              <img class="hg-person-hero-image" data-person-hero-image alt="${escapeAttr(portraitAlt)}" hidden>
+              <img class="hg-person-hero-image" data-person-hero-image ${preserveFull ? 'data-person-preserve-full="true"' : ""} ${adjacentCredit ? `data-credit="${escapeAttr(portraitMeta.credit)}" data-photo-source="${escapeAttr(creditSource)}" data-photo-license="${escapeAttr(portraitMeta.license)}" data-photo-license-url="${escapeAttr(creditLicense)}" data-caption="${escapeAttr(portraitMeta.caption || name)}"` : ""} alt="${escapeAttr(portraitAlt)}" hidden>
               ${editorialIllustration ? `<small class="hg-person-portrait-kind">${escapeHtml(profileLabel("illustration", "Illustrasjon"))}</small>` : ""}
               <div class="hg-person-hero-placeholder">
                 <strong>${escapeHtml(initials)}</strong>
@@ -616,6 +622,7 @@
               </div>
             </div>
 
+            ${adjacentCredit ? `<figcaption class="hg-person-photo-credit">${portraitMeta.caption ? `<span>${escapeHtml(portraitMeta.caption)}</span>` : ""}<span>${creditSource ? `<a href="${escapeAttr(creditSource)}" target="_blank" rel="noopener noreferrer">${escapeHtml(portraitMeta.credit)}</a>` : escapeHtml(portraitMeta.credit)}${portraitMeta.license ? ` · ${creditLicense ? `<a href="${escapeAttr(creditLicense)}" target="_blank" rel="noopener noreferrer">${escapeHtml(portraitMeta.license)}</a>` : escapeHtml(portraitMeta.license)}` : ""}</span></figcaption></figure>` : ""}
             <div class="hg-person-overview">
               ${showLead ? `<p class="hg-person-lead">${escapeHtml(shortDesc)}</p>` : ""}
               ${facts ? `<div class="hg-person-facts">${facts}</div>` : ""}

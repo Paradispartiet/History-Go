@@ -376,3 +376,10 @@ body.hg-app #placeCard.is-unified-place.is-place-sheet-direct .pc-sheet-shell > 
   max-width:100%;
   box-sizing:border-box;
 }
+
+/* Credits of rights-sensitive photographs are visible, never tooltip-only. */
+body.hg-app .pc-person-photo-credit {
+  display:block; font:400 11px/1.35 system-ui,sans-serif; color:inherit;
+  overflow-wrap:anywhere; white-space:normal; opacity:.9;
+}
+body.hg-app .pc-person.is-portrait-unavailable .pc-person-photo-credit {display:none;}

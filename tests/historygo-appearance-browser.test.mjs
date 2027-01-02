@@ -61,6 +61,13 @@ test('History Go opt-in paper mode preserves default dark, map, responsive navig
     assert.equal(await page.locator('#placeCard .pc-body').evaluate(n=>getComputedStyle(n).backgroundColor),paper);
     const ink=await page.locator('#pcDesc').evaluate(n=>getComputedStyle(n).color);assert.equal(ink,'rgb(36, 31, 24)');
     assert.equal(await page.locator('#pcHeaderImage').evaluate(n=>getComputedStyle(n).filter),'none');
+    // The card becomes visible before the asynchronous Fagverk/reading/source
+    // owners hydrate and reveal their nav buttons. Keep the same five-button
+    // requirement, but wait for the actual Bjørvika section navigation.
+    await page.waitForFunction(()=>{
+      const nav=document.querySelector('#placeCard > [data-hg-place-sheet-nav="1"]');
+      return nav?.dataset.placeId==='bjorvika'&&nav.querySelectorAll('button:not([hidden])').length>=5;
+    },null,{timeout:30000});
     assert.ok(await page.locator('#placeCard > [data-hg-place-sheet-nav="1"] button:not([hidden])').count()>=5);
     if(process.env.HG_APPEARANCE_SCREENSHOTS==='1')await page.screenshot({path:`historygo-paper-${width}.png`});
     await page.waitForFunction(()=>document.querySelector('#pcPeopleList [data-person="ellen_de_vibe"]')&&typeof window.showPlaceCardRoundPopup==='function',null,{timeout:30000});
