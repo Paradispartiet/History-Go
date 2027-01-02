@@ -80,7 +80,10 @@ test('Etterstadgata 6 and both approved neighbours retain independent real map/P
           const scenarios = [
             [target,16,null], [target,18,null],
             [target,jointZoom,peers[0]], [peers[0],jointZoom,target],
-            [target,jointZoom,peers[1]], [peers[1],jointZoom,target]
+            // The FRIGO pair is 790px apart vertically at z16 (512-tile projection),
+            // exceeding the 800px desktop viewport with both 66px markers.
+            // z15 keeps both fully visible while retaining independent real taps.
+            [target,15,peers[1]], [peers[1],15,target]
           ];
           for (const [id, zoom, peer] of scenarios) {
             if (await page.evaluate(() => location.hash !== '#/map')) {
@@ -186,7 +189,7 @@ test('Etterstadgata 6 and both approved neighbours retain independent real map/P
               transform:card&&getComputedStyle(card).transform,cardBox:card?.getBoundingClientRect().toJSON(),
               img:img&&{src:img.getAttribute('src'),hidden:img.hidden,complete:img.complete,naturalWidth:img.naturalWidth,
                 box:img.getBoundingClientRect().toJSON()},
-              visible:document.visibilityState,markers:document.querySelectorAll('.hg-place-detail-marker').length};
+              visible:document.visibilityState,markers:[...document.querySelectorAll('.hg-place-detail-marker')].map(el=>({id:el.dataset.placeId,box:el.getBoundingClientRect().toJSON(),img:el.querySelector('img[data-place-map-logo="1"]')?.getBoundingClientRect().toJSON()}))};
           }).catch(()=>null);
           console.error('ACTUAL_ETTERSTAD_MAP_CARD_TAP_FAILURE', view.tag, JSON.stringify(diagnostics), errors);
           throw error;
