@@ -47,7 +47,7 @@
         "aagot_noss",
         "edvard_bull_d_yngre"
       ],
-      "reason": "5/8 dokumentariske portretter. Mangler: Reidar Kjellberg, Aagot Noss, Edvard Bull den yngre. Kildebelagte profiler beholdes uten oppdiktede ansikter. Full samlings-/profil-QA gjenstår.",
+      "reason": "5/8 dokumentariske portretter. Mangler: Reidar Kjellberg, Aagot Noss, Edvard Bull den yngre. Kildebelagte profiler beholdes uten oppdiktede ansikter. Faktisk samling verifisert ved 390/1440: profiltekst, antall, alle registrerte bilder dekodet og manglende uten falske bilder; faktisk profilklikk til Nesheim.",
       "sources": [
         "https://snl.no/Harry_Fett",
         "https://oslobyleksikon.no/side/Minneparken",
@@ -65,7 +65,7 @@
         "norsk_folkemuseum_botte_nf1911_1165",
         "norsk_folkemuseum_dukkevogn_nf2000_0810ab"
       ],
-      "reason": "To konkrete, kilde- og bildebelagte museumsobjekter; ikke bekreftelse på dagens utstillingsplass eller adgang.",
+      "reason": "To konkrete, kilde- og bildebelagte museumsobjekter; ikke bekreftelse på dagens utstillingsplass eller adgang. Faktisk samling ved 390/1440: begge bilder dekodet, kilde og kreditering synlig.",
       "sources": [
         "https://commons.wikimedia.org/wiki/File:B%C3%B8tte%2C_wooden_bucket_-_Norsk_Folkemuseum_-_NF.1911-1165.jpg",
         "https://commons.wikimedia.org/wiki/File:Dukkevogn_-_Norsk_Folkemuseum_-_NF.2000-0810AB.jpg"
@@ -77,7 +77,7 @@
         "narvesen",
         "obos"
       ],
-      "reason": "Dokumenterte identitetsmerker og stedskoblinger. Ekte logo- og medlemsklikk bestod på lokal kandidat; separat PR #9171 avventer endelig native og produksjon.",
+      "reason": "Dokumenterte identitetsmerker og stedskoblinger; faktisk logo-/medlemsklikk og detaljprofil besto 390/1440. Separat felles UI-rettelse PR #9171 avventer native og produksjon.",
       "sources": [
         "https://norskfolkemuseum.no/narvesenkioskene",
         "https://narvesen.no/om-oss/logo",
@@ -95,7 +95,7 @@
       "member_ids": [
         "norsk_folkemuseum_apning_1902"
       ],
-      "reason": "En dokumentert historisk milepæl; årstall, bilde og historisk kontekst skilt. Bygninger står separat.",
+      "reason": "En dokumentert historisk milepæl; årstall, bilde og historisk kontekst skilt. Bygninger står separat. Faktisk samling ved 390/1440: navngitt hendelse og kildebelagt bilde dekodet.",
       "sources": [
         "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
         "https://commons.wikimedia.org/wiki/File:Norsk_Folkemuseum_Bygd%C3%B8_1903_-_no-nb_digifoto_20160113_00347_NB_NS_000038F.jpg"
@@ -113,7 +113,7 @@
   "open_gates": [
     "Før/etter: Torget-foto 1934 har sterk motivmatch mot 2016, men dagens arkivlisens ikke dokumentert. Ingen bruk.",
     "Kildesikre portretter: Reidar Kjellberg, Aagot Noss, Edvard Bull den yngre",
-    "Faktisk visuell og funksjonskontroll av alle samlinger, relaterte steder og foto; fysisk iPad ikke bekreftet",
+    "Alle fire samlinger verifisert lokalt ved 390/1440; relaterte steders brukerreise, konteksttilknytning og fysisk iPad ikke bekreftet",
     "Obligatoriske CI-porter på endelig head, publisering og eksakt produksjonssamsvar"
   ],
   "branch_status": "candidate_branch_dot/oslo-bygdoy-two-museum-major-20270102-native",
@@ -187,5 +187,26 @@
         "final_content_plan"
       ]
     }
+  },
+  "browser_qa": {
+    "status": "local_candidate_pass",
+    "viewports": [
+      390,
+      1440
+    ],
+    "tested": [
+      "direkte bilde/fullsize",
+      "kart og badge",
+      "nyheter med kilder",
+      "People samling og faktisk profilklikk",
+      "Objects samling med foto, kreditering og kilder",
+      "Brands samling og faktisk profilklikk",
+      "historisk hendelsessamling",
+      "QuizCard flip og Fagverk"
+    ],
+    "shared_ui_pr": 9171,
+    "ui_head": "843c43e6d97f56013f1006aaf1f3f301f08bbfa7",
+    "production_verified": false,
+    "physical_ipad_verified": false
   }
 }

@@ -46,7 +46,7 @@
         "gunnar_isachsen",
         "olaf_ditlev_simonsen"
       ],
-      "reason": "3/6 dokumentariske portretter. Mangler: Bernhard Færøyvik, Trond Eliassen, Birger Lambertz-Nilssen. Kildebelagte profiler beholdes uten oppdiktede ansikter. Full samlings-/profil-QA gjenstår.",
+      "reason": "3/6 dokumentariske portretter. Mangler: Bernhard Færøyvik, Trond Eliassen, Birger Lambertz-Nilssen. Kildebelagte profiler beholdes uten oppdiktede ansikter. Faktisk samling verifisert ved 390/1440: profiltekst, antall, alle registrerte bilder dekodet og manglende uten falske bilder; faktisk profilklikk til Isachsen.",
       "sources": [
         "https://nbl.snl.no/Hans_Aall",
         "https://norskfolkemuseum.no/en-viktig-aktor-i-det-nasjonale-prosjektet",
@@ -64,7 +64,7 @@
         "norsk_maritimt_museum_svanen",
         "norsk_maritimt_museum_galionsfigur"
       ],
-      "reason": "To konkrete, kilde- og bildebelagte museumsobjekter; ikke bekreftelse på dagens utstillingsplass eller adgang.",
+      "reason": "To konkrete, kilde- og bildebelagte museumsobjekter; ikke bekreftelse på dagens utstillingsplass eller adgang. Faktisk samling ved 390/1440: begge bilder dekodet, kilde og kreditering synlig.",
       "sources": [
         "https://marmuseum.no/om-svanen",
         "https://commons.wikimedia.org/wiki/File:Svanen%2C_Oslo%2C_2019_%2801%29.jpg",
@@ -76,7 +76,7 @@
       "member_ids": [
         "sandnaes_dampskibs_aktieselskab"
       ],
-      "reason": "Dokumenterte identitetsmerker og stedskoblinger. Ekte logo- og medlemsklikk bestod på lokal kandidat; separat PR #9171 avventer endelig native og produksjon.",
+      "reason": "Dokumenterte identitetsmerker og stedskoblinger; faktisk logo-/medlemsklikk og detaljprofil besto 390/1440. Separat felles UI-rettelse PR #9171 avventer native og produksjon.",
       "sources": [
         "https://marmuseum.no/i-rute",
         "https://commons.wikimedia.org/wiki/File:DS_Sandnaes_(1914).jpg",
@@ -92,7 +92,7 @@
       "member_ids": [
         "norsk_maritimt_museum_triangelbygget_1974"
       ],
-      "reason": "En dokumentert historisk milepæl; årstall, bilde og historisk kontekst skilt. Bygninger står separat.",
+      "reason": "En dokumentert historisk milepæl; årstall, bilde og historisk kontekst skilt. Bygninger står separat. Faktisk samling ved 390/1440: navngitt hendelse og kildebelagt bilde dekodet.",
       "sources": [
         "https://marmuseum.no/om-norsk-maritimt-museum",
         "https://commons.wikimedia.org/wiki/File:Fram_Museum_and_Norw_Maritime_Museum.JPG"
@@ -110,7 +110,7 @@
   "open_gates": [
     "Før/etter: DEX_T_4356_007 har nå CC BY-NC-SA 4.0 i primærarkiv; annen publisert lisens og annen vinkel. Ingen bruk. Søk et rettighetsklart, identisk motiv.",
     "Kildesikre portretter: Bernhard Færøyvik, Trond Eliassen, Birger Lambertz-Nilssen",
-    "Faktisk visuell og funksjonskontroll av alle samlinger, relaterte steder og foto; fysisk iPad ikke bekreftet",
+    "Alle fire samlinger verifisert lokalt ved 390/1440; relaterte steders brukerreise, konteksttilknytning og fysisk iPad ikke bekreftet",
     "Obligatoriske CI-porter på endelig head, publisering og eksakt produksjonssamsvar"
   ],
   "branch_status": "candidate_branch_dot/oslo-bygdoy-two-museum-major-20270102-native",
@@ -184,5 +184,26 @@
         "final_content_plan"
       ]
     }
+  },
+  "browser_qa": {
+    "status": "local_candidate_pass",
+    "viewports": [
+      390,
+      1440
+    ],
+    "tested": [
+      "direkte bilde/fullsize",
+      "kart og badge",
+      "nyheter med kilder",
+      "People samling og faktisk profilklikk",
+      "Objects samling med foto, kreditering og kilder",
+      "Brands samling og faktisk profilklikk",
+      "historisk hendelsessamling",
+      "QuizCard flip og Fagverk"
+    ],
+    "shared_ui_pr": 9171,
+    "ui_head": "843c43e6d97f56013f1006aaf1f3f301f08bbfa7",
+    "production_verified": false,
+    "physical_ipad_verified": false
   }
 }
