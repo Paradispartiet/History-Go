@@ -77,6 +77,9 @@ function isDailyRuntimeEvent(eventObj) {
 function isAuthoredLifePhaseDecision(eventObj, active) {
   return window.CIVICATION_SIMULATED_OVERNIGHT_PILOT === true
     && !active
+    && window.CivicationLifestoryUI?.getDaySyncState?.()?.rolle === "arbeidsledig"
+    && eventObj?.life_mail_meta?.context === "arbeidsledig"
+    && eventObj?.life_mail_meta?.pack_id === "arbeidsledig_life_v1"
     && eventObj?.source_type === "life"
     && eventObj?.mail_class === "life"
     && eventObj?.mail_type === "life"

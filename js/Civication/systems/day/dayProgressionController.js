@@ -318,6 +318,10 @@
   function inspectStoryClock() {
     if (window.CIVICATION_SIMULATED_OVERNIGHT_PILOT !== true || window.CivicationState?.getActivePosition?.()) return null;
     const storyUI = window.CivicationLifestoryUI;
+    // A standalone preview may have no active job even though its authored
+    // role is renholder or another profession. Only the verified unemployed
+    // story uses this first clock-coupled rhythm; preserve every other role.
+    if (storyUI?.getDaySyncState?.()?.rolle !== "arbeidsledig") return null;
     const story = storyUI?.getStoryClockPhase ? storyUI.getStoryClockPhase() : storyUI?.getCurrentSceneInfo?.();
     if (!story) return null;
     const wanted = STORY_CLOCK_PHASES[story.fase], current = getCurrentPhase(), phases = getPhaseList();
