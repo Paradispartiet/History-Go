@@ -7,9 +7,9 @@ import http from "node:http";
 // with a zero-sized/hidden map and then a Detaljert style switch.
 const bundle = readFileSync(new URL("../js/map.js", import.meta.url), "utf8");
 const mapViewCode = readFileSync(new URL("../js/views/MapView.js", import.meta.url), "utf8");
-const lisbonPilot = JSON.parse(readFileSync(new URL("../data/places/places_index.json", import.meta.url), "utf8"))
-  .filter(place => ["lisbon_pink_street", "lisbon_praca_do_municipio"].includes(place.id));
-assert.equal(lisbonPilot.length, 2);
+const displayPilot = JSON.parse(readFileSync(new URL("../data/places/places_index.json", import.meta.url), "utf8"))
+  .filter(place => ["lisbon_pink_street", "lisbon_praca_do_municipio", "lambertseter_gard"].includes(place.id));
+assert.equal(displayPilot.length, 3);
 
 const mapCss = readFileSync(new URL("../css/map.css", import.meta.url), "utf8");
 const fixture = '<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;width:100%;height:100%}#map{position:relative;width:100%;height:100%;background:#f3efe5;overflow:hidden}.maplibregl-marker{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}</style></head><body class="hg-app"><div id="map"></div><div class="map-controls"></div></body></html>';
@@ -279,7 +279,7 @@ try {
       assert.deepEqual(level.filter,["==",["get","mapLod"],"detail"]);
     }
     // In the real Chromium/WebKit bundle and each existing viewport, the
-    // two approved digital markers must differ from (and not mutate) GPS.
+    // explicitly approved digital markers must differ from (and not mutate) GPS.
     await page.addScriptTag({ content: mapViewCode });
     const lisboa = await page.evaluate(places => {
       window.PLACES = places;
@@ -294,18 +294,22 @@ try {
       }));
       const native = map.nativeMarkers.filter(m=>m.element.isConnected && places.some(p=>p.id===m.element.dataset.placeId))
         .map(m=>({id:m.element.dataset.placeId,coordinates:m.coords}));
-      const pilot=places.find(p=>p.id==="lisbon_pink_street");
-      const target=pilot.mapDisplayCoordinate;
-      map.getCenter=()=>({lat:target.lat,lng:target.lon});
       map.isMoving=()=>false;
       let flights=0;map.flyTo=()=>flights++;
       let opened=null;window.openPlaceCard=p=>{opened=p.id};
       window.HGPlaceOpen={preload:async()=>null};
-      const openedOk=window.HGMapView.openPlace(pilot.id);
-      return {vectors,native,originalGps,afterGps:places.map(p=>[p.id,p.lat,p.lon,p.r]),flights,opened,openedOk};
-    },lisbonPilot);
-    assert.equal(lisboa.vectors.length,2);
-    for(const p of lisbonPilot){
+      const cameraChecks=[];
+      for(const pilot of places){
+        const target=pilot.mapDisplayCoordinate;
+        map.getCenter=()=>({lat:target.lat,lng:target.lon});
+        opened=null;flights=0;
+        const openedOk=window.HGMapView.openPlace(pilot.id);
+        cameraChecks.push({id:pilot.id,flights,opened,openedOk});
+      }
+      return {vectors,native,originalGps,afterGps:places.map(p=>[p.id,p.lat,p.lon,p.r]),cameraChecks};
+    },displayPilot);
+    assert.equal(lisboa.vectors.length,3);
+    for(const p of displayPilot){
       const expected=[p.mapDisplayCoordinate.lon,p.mapDisplayCoordinate.lat];
       const feature=lisboa.vectors.find(f=>f.id===p.id);
       assert.deepEqual(feature.coordinates,expected);
@@ -313,7 +317,11 @@ try {
       if(usesNativeDots)assert.deepEqual(lisboa.native.find(m=>m.id===p.id)?.coordinates,expected);
     }
     assert.deepEqual(lisboa.afterGps,lisboa.originalGps,"GPS fields must not change in the actual browser");
-    assert.equal(lisboa.openedOk,true);assert.equal(lisboa.opened,"lisbon_pink_street");assert.equal(lisboa.flights,0,"centered digital marker opens without a fly to the retired GPS point");
+    for(const p of displayPilot) {
+      const camera=lisboa.cameraChecks.find(c=>c.id===p.id);assert.ok(camera);
+      assert.equal(camera.openedOk,true);assert.equal(camera.opened,p.id);
+      assert.equal(camera.flights,0,"centered digital marker opens without a fly to the retired GPS point");
+    }
     await page.close();
     }
     await browser.close();
