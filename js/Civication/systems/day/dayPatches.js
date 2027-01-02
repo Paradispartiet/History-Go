@@ -71,6 +71,23 @@ function isDailyRuntimeEvent(eventObj) {
     || !!eventObj.daily_mail_meta;
 }
 
+// In the private authored no-job rhythm, an actual actionable life-mail
+// decision consumes the existing EventEngine duration. It must not also
+// advance an entire legacy phase; DayProgression owns the next anchor.
+function isAuthoredLifePhaseDecision(eventObj, active) {
+  return window.CIVICATION_SIMULATED_OVERNIGHT_PILOT === true
+    && !active
+    && eventObj?.source_type === "life"
+    && eventObj?.mail_class === "life"
+    && eventObj?.mail_type === "life"
+    && eventObj?.life_mail_meta?.no_active_job === true
+    && eventObj?.interaction_mode === "decision"
+    && eventObj?.interaction_actionable === true
+    && eventObj?.interaction_passive === false
+    && Array.isArray(eventObj?.choices)
+    && eventObj.choices.length > 0;
+}
+
 /** @typedef {{ reason?: unknown, previous_role?: { title?: unknown } }} RecoveryStateLike */
 /** @typedef {{ complete?: unknown }} OnboardingStateLike */
 /** @typedef {{ career_id?: unknown }} PositionLike */
@@ -552,7 +569,7 @@ async function dayPatchesAnswerMiddleware(ctx, proceed) {
   // Legacy/non-daily events beholder den historiske per-svar-avanseringen.
   const dailyRuntimeEvent = isDailyRuntimeEvent(pending?.event);
 
-  if (!dailyRuntimeEvent) {
+  if (!dailyRuntimeEvent && !isAuthoredLifePhaseDecision(pending?.event, active)) {
     if (phaseTag === "morning") {
       cal.markDailyFlag?.("morning_done", true);
       cal.setPhase?.("lunch");

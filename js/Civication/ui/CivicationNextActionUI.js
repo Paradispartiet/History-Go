@@ -500,6 +500,14 @@
     });
   }
 
+  function buildHostDayEndChoiceHtml() {
+    const stay = window.CivicationTravelState?.inspectHostOvernight?.();
+    if (window.CIVICATION_SIMULATED_OVERNIGHT_PILOT !== true || !stay?.atHost || window.CivicationCalendar?.getClock?.()?.phase !== "day_end") return null;
+    return '<p class="civi-next-action-sub">Du er hos Oda og Mariam. Dagen er ferdig.</p>'
+      + (stay.canStay ? '<p class="muted">Begge har sagt at det passer å bli over i den fiktive samtalen. Vil du sove her og våkne samme sted i morgen?</p><div class="civi-next-action-choices" role="group" aria-label="Overnatting"><button class="civi-btn" type="button" data-civi-next-action-advance="1" data-host-overnight-id="' + escapeHtml(stay.visitId) + '">Bli over og avslutt dagen</button><button class="civi-btn secondary" type="button" data-civi-next-action-close="1">Ikke nå</button></div>' : '<p>Overnatting er ikke bekreftet.</p>')
+      + '<p class="muted">Vil du heller dra videre, åpner du kartet og velger en reise som passer tiden. Ingen reise skjer automatisk.</p>';
+  }
+
   function notifyFailure(message, detail) {
     if (window.DEBUG) console.warn("[CivicationNextActionUI] " + message, detail || "");
     try { window.showToast?.(message); } catch (_e) {}
@@ -584,6 +592,8 @@
 
     if (action.canAdvancePhase) {
       if (action.canStartNewDay !== true) return "";
+      const hostChoice = buildHostDayEndChoiceHtml();
+      if (hostChoice !== null) return hostChoice;
       return ""
         + "<p class=\"civi-next-action-sub muted\">Dagen er ferdig. Du kan starte en ny dag.</p>"
         + "<div class=\"civi-next-action-choices\" role=\"group\" aria-label=\"Fasehandling\">"
@@ -695,6 +705,12 @@
   function renderInto(body) {
     const action = getCurrentAction();
     if (!action) {
+      const reason = window.CivicationDayProgression?.inspect?.()?.reason;
+      if (reason === "story_phase_choice_required" || reason === "evening_choice_required") {
+        const message = reason === "evening_choice_required" ? "Kvelden er åpen. Du kan gå til kartet eller avslutte kvelden i Min dag." : "Fortsett dagens fortelling i Min dag før neste fase.";
+        setActionBodyMarkup(body, '<p class="civi-next-action-empty">' + escapeHtml(message) + '</p><button class="civi-btn" type="button" data-civi-next-action-min-dag>Til Min dag</button>');
+        return action;
+      }
       const active = /** @type {{ title?: string, role_key?: string }|null} */ (getActiveRole());
       if (active && lastNoActionDebug) {
         const roleScope = lastNoActionDebug.resolvedRoleScope || resolveRoleScope(active);
@@ -1094,7 +1110,7 @@
     }
   }
 
-  function advancePhase() {
+  function advancePhase(hostVisitId = "") {
     if (dayAdvanceInFlight) return;
     dayAdvanceInFlight = true;
     const current = getCurrentAction();
@@ -1103,16 +1119,18 @@
     const sourcePopup = sourceModal?.closest?.("#civiSectionPopup.is-open");
     const runner = current?.canStartNewDay === true
       ? new Promise(function (resolve) {
-        resolve(window.CivicationDayProgression?.advancePhaseIfReady?.());
+        resolve(hostVisitId ? window.CivicationDayProgression?.endDayAtSimulatedHost?.(hostVisitId, {explicit:true}) : window.CivicationDayProgression?.advancePhaseIfReady?.());
       }).then(function (result) {
         dispatchNextActionUpdates();
-        return { advanced: result?.advanced === true, action: getCurrentAction(), reason: result?.reason };
+        return { advanced: result?.advanced === true, action: getCurrentAction(), reason: result?.reason, hostOvernight: result?.hostOvernight };
       })
       : advanceUntilNextRealAction();
 
     runner
       .then(function (progressResult) {
         dispatchNextActionUpdates();
+        if (hostVisitId && progressResult?.hostOvernight?.ok) window.showToast?.("Du våkner hos Oda og Mariam.");
+        else if (hostVisitId && progressResult?.advanced !== true) notifyFailure("Dagslutt er ennå ikke klar. Fullfør dagens handlinger.", progressResult);
         const next = progressResult?.action || getCurrentAction();
         if (next) render();
         else close();
@@ -1154,6 +1172,15 @@
       if (!target || typeof target.closest !== "function") return;
       if (bodyEl && /** @type {any} */ (window).CivicationAudio?.handleInboxAudioClick?.(bodyEl, target)) {
         event.preventDefault();
+        return;
+      }
+
+      const storyBtn = target.closest("[data-civi-next-action-min-dag]");
+      if (storyBtn && modal.contains(storyBtn)) {
+        event.preventDefault();
+        if (modal.closest?.("#civiSectionPopup.is-open")) window.CivicationMiniSectionsUI?.closePopup?.();
+        else close();
+        document.querySelector('.civi-footer button[data-category="minDag"]')?.click();
         return;
       }
 
@@ -1244,7 +1271,7 @@
       if (advanceBtn && modal.contains(advanceBtn) && !advanceBtn.disabled) {
         event.preventDefault();
         advanceBtn.disabled = true;
-        advancePhase();
+        advancePhase(advanceBtn.getAttribute("data-host-overnight-id") || "");
         return;
       }
 
@@ -1277,7 +1304,7 @@
     getCurrent: getCurrentAction,
     getRoleMailHistoryPeople,
     buildRoleMailHistoryPersonAnswer,
-    advanceUntilNextRealAction,
+    advanceUntilNextRealAction, buildHostDayEndChoiceHtml,
     prepareNextActionSurface,
     isAnswerInFlight: function () { return answerInFlight; },
     getLastAnswerOutcome: function () { return lastAnswerOutcome ? { ...lastAnswerOutcome } : null; }

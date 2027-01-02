@@ -975,7 +975,79 @@
     };
   }
 
+  // Private fictional pilot, deliberately disabled by default. This uses the
+  // existing response-store owner, not a second identity or live social service.
+  const HOST_PILOT = Object.freeze({ actorId: "friend_demo_04", homeId: "friend_home_demo_01",
+    householdActorId: "friend_demo_01", referencePlaceId: "deichman_grunerlokka" });
+  function pilotEnabled() { return window.CIVICATION_SIMULATED_OVERNIGHT_PILOT === true; }
+  function copyPilot(v) { return JSON.parse(JSON.stringify(v)); }
+  function persistPilotRecord(record) {
+    // Unlike legacy draft/response fallback, permission must survive reload.
+    try {
+      const store = loadResponseStore();
+      const next = { ...store, [record.visitId]: record };
+      window.localStorage.setItem(RESPONSE_STORE_KEY, JSON.stringify(next));
+      const actual = JSON.parse(window.localStorage.getItem(RESPONSE_STORE_KEY));
+      if (JSON.stringify(actual?.[record.visitId]) !== JSON.stringify(record)) return false;
+      _responseStore = next;
+      return true;
+    } catch (_) { return false; }
+  }
+  function getHostVisitPermission(visitId) {
+    if (!pilotEnabled()) return null;
+    // Read durable receipt, not merely the in-memory draft.
+    try {
+      const row = JSON.parse(window.localStorage.getItem(RESPONSE_STORE_KEY) || "{}")[String(visitId || "")];
+      return row?.kind === "simulated_host_visit_v1" && row.actorId === HOST_PILOT.actorId &&
+        row.homeId === HOST_PILOT.homeId && row.householdActorId === HOST_PILOT.householdActorId &&
+        row.referencePlaceId === HOST_PILOT.referencePlaceId ? copyPilot(row) : null;
+    } catch (_) { return null; }
+  }
+  function getCurrentSimulatedHostVisit() {
+    const clock = window.CivicationCalendar?.getClock?.();
+    if (!pilotEnabled() || !Number.isInteger(clock?.dayIndex)) return null;
+    return getHostVisitPermission(`simulated-host-visit-${clock.dayIndex}-${HOST_PILOT.actorId}`);
+  }
+  async function requestSimulatedHostVisit({ explicit = false } = {}) {
+    if (!pilotEnabled() || !explicit) return { ok: false, reason: "pilot_or_choice_required" };
+    const clock = window.CivicationCalendar?.getClock?.();
+    if (clock?.phase !== "evening" || !Number.isInteger(clock.dayIndex)) return { ok: false, reason: "evening_required" };
+    const data = await window.CivicationFriendsEngine?.loadData?.();
+    const actor = data?.friends?.find(f => f.id === HOST_PILOT.actorId);
+    const household = data?.friends?.find(f => f.id === HOST_PILOT.householdActorId);
+    const home = data?.locations?.find(l => l.id === HOST_PILOT.homeId);
+    if (!actor || !household || actor.avatar?.homeId !== HOST_PILOT.homeId ||
+        household.avatar?.homeId !== HOST_PILOT.homeId || home?.type !== "friend_home" || home?.mapZone !== "grunerlokka") return { ok: false, reason: "pilot_identity_unverified" };
+    const current = window.CivicationCalendar?.getClock?.();
+    if (current?.dayIndex !== clock.dayIndex || current.phase !== "evening" || current.currentMinutes !== clock.currentMinutes) return { ok: false, reason: "clock_changed" };
+    const visitId = `simulated-host-visit-${clock.dayIndex}-${HOST_PILOT.actorId}`;
+    if (getHostVisitPermission(visitId)) return { ok: false, reason: "visit_already_requested" };
+    const row = { ...HOST_PILOT, kind: "simulated_host_visit_v1", visitId, dayIndex: clock.dayIndex,
+      status: "requested", channel: PRIVATE_CHANNEL, isSimulated: true, requestMinute: clock.currentMinutes,
+      authoring: "private scripted NPC pilot; no real social contact; request independent of phase-memory presence", hostAccepted: false, householdAccepted: false, overnightAccepted: false };
+    return persistPilotRecord(row) ? { ok: true, visit: copyPilot(row) } : { ok: false, reason: "storage_failed" };
+  }
+  // Explicit authored NPC responses for the private pilot only. No caller can
+  // supply a real user identity, an acceptance bit or a geographical address.
+  function resolveSimulatedHostVisit(visitId) {
+    const row = getHostVisitPermission(visitId), clock = window.CivicationCalendar?.getClock?.();
+    if (!row || row.status !== "requested" || clock?.dayIndex !== row.dayIndex || clock.phase !== "evening") return { ok: false, reason: "request_unavailable" };
+    const accepted = { ...row, status: "accepted", hostAccepted: true, householdAccepted: true, overnightAccepted: true,
+      acceptedMinute: clock.currentMinutes, replies: [
+        { actorId: HOST_PILOT.actorId, text: "Kom gjerne innom. Du kan bli her i natt hvis du vil." },
+        { actorId: HOST_PILOT.householdActorId, text: "Det passer for meg også at du blir over." }
+      ] };
+    return persistPilotRecord(accepted) ? { ok: true, visit: copyPilot(accepted) } : { ok: false, reason: "storage_failed" };
+  }
+  function cancelSimulatedHostVisit(visitId) {
+    const row = getHostVisitPermission(visitId);
+    if (!row || !["requested", "accepted"].includes(row.status)) return { ok: false, reason: "request_unavailable" };
+    return persistPilotRecord({ ...row, status: "cancelled", hostAccepted: false, householdAccepted: false, overnightAccepted: false })
+      ? { ok: true } : { ok: false, reason: "storage_failed" };
+  }
+
   window.CivicationFriendMessages = {
+    requestSimulatedHostVisit, resolveSimulatedHostVisit, cancelSimulatedHostVisit, getHostVisitPermission, getCurrentSimulatedHostVisit,
     SOURCE: SOURCE,
     SOCIAL_ENCOUNTER_SOURCE: SOCIAL_ENCOUNTER_SOURCE,
     SOCIAL_RESPONSE_SOURCE: SOCIAL_RESPONSE_SOURCE,

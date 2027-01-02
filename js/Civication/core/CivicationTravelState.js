@@ -18,6 +18,7 @@
   const WALK_DETOUR_FACTOR = 1.25;
   let confirmingWalk = false;
   const privateHomeQuotes = new WeakMap();
+  const hostWalkQuotes = new WeakMap();
 
   const DEFAULT_STATE = Object.freeze({
     version: 1,
@@ -459,11 +460,45 @@
     return coordinates ? { coordinates, district: String(district), binding: privateHome.gameHomeBinding } : null;
   }
 
-  function previewMapWalk(placeId) {
+  function hostPilotEnabled() { return root.CIVICATION_SIMULATED_OVERNIGHT_PILOT === true; }
+  function hostPermission(visitId, clock) {
+    if (!hostPilotEnabled()) return null;
+    const v = root.CivicationFriendMessages?.getHostVisitPermission?.(visitId);
+    return v?.kind === "simulated_host_visit_v1" && v.status === "accepted" && v.isSimulated === true &&
+      v.hostAccepted === true && v.householdAccepted === true && v.overnightAccepted === true &&
+      v.actorId === "friend_demo_04" && v.homeId === "friend_home_demo_01" &&
+      v.referencePlaceId === "deichman_grunerlokka" && v.dayIndex === clock.dayIndex &&
+      clock.phase === "evening" && v.acceptedMinute <= clock.currentMinutes ? v : null;
+  }
+  function typedHostReceipt(state, location) {
+    if (location?.origin !== "simulated_friend_home" || location.status !== "arrived" || location.simulated !== true ||
+        location.hostActorId !== "friend_demo_04" || location.placeId !== "friend_home_demo_01" ||
+        location.referencePlaceId !== "deichman_grunerlokka") return null;
+    return state.travelLog.find(t => t.status === "completed" && t.source === SOURCE && t.tripId === location.hostArrivalTripId &&
+      t.currentLocation?.origin === "simulated_friend_home" && t.currentLocation?.hostVisitId === location.hostVisitId &&
+      t.currentLocation?.hostArrivalTripId === location.hostArrivalTripId && t.currentLocation?.placeId === location.placeId &&
+      t.currentLocation?.estimateMethod === "approximate_simulated_neighborhood_walk_v1" &&
+      Number.isInteger(t.currentLocation.durationMinutes) && t.currentLocation.durationMinutes > 0 &&
+      t.currentLocation.calendarMinute - t.currentLocation.departureMinute === t.currentLocation.durationMinutes) || null;
+  }
+  function typedHostArrival(state, location) { return !!typedHostReceipt(state, location); }
+  function hostOriginFor(state, clock) {
+    const receipt = hostPilotEnabled() && typedHostReceipt(state, state.currentLocation);
+    if (!receipt) return null;
+    const loc = state.currentLocation;
+    const afterSleep = state.hostOvernight?.status === "completed" && state.hostOvernight.visitId === loc.hostVisitId &&
+      state.hostOvernight.arrivalTripId === loc.hostArrivalTripId && state.hostOvernight.wakeDayIndex === clock.dayIndex;
+    if (!(loc.dayIndex === clock.dayIndex && receipt.currentLocation.dayIndex === clock.dayIndex) && !afterSleep) return null;
+    const coordinates = canonicalCoordinates(catalogPlace(loc.referencePlaceId));
+    return coordinates ? { coordinates, referencePlaceId: loc.referencePlaceId, visitId: loc.hostVisitId } : null;
+  }
+
+  function previewMapWalk(placeId, options = {}) {
     const id = String(placeId || "").trim();
     const calendar = root.CivicationCalendar;
     const clock = calendar?.getClock?.();
-    const phaseEndMinute = calendar?.getCurrentPhaseEndMinute?.();
+    let phaseEndMinute = calendar?.getCurrentPhaseEndMinute?.();
+    recoverHostOvernight();
     const state = getState();
     const from = state.currentLocation;
     if (!id || !clock || !Number.isInteger(clock.dayIndex) || clock.dayIndex < 1 ||
@@ -472,25 +507,41 @@
     if (confirmingWalk || state.activeTrip) return { ok: false, reason: "active_trip" };
     const initialHome = initialPrivateHome(clock, state);
     if (initialHome?.needsReconfirm) return { ok: false, reason: "home_reconfirm_required" };
-    // Outside explicit first-day departure, require a same-day public arrival.
-    if (!initialHome && (!from || from.status !== "arrived" || from.origin !== "history_go_place" ||
+    const hostVisitId = String(options.hostVisitId || "");
+    const hostTarget = hostVisitId ? hostPermission(hostVisitId, clock) : null;
+    if (hostVisitId && (!hostTarget || id !== hostTarget.homeId)) return { ok: false, reason: "host_permission_required" };
+    const hostOrigin = hostOriginFor(state, clock);
+    // A deliberate exit from a verified game-only host stay may use the
+    // remaining minutes before midnight; never relax ordinary public travel.
+    if (hostOrigin && clock.phase === "day_end" && phaseEndMinute == null) phaseEndMinute = 1440;
+    // Outside explicit first-day departure or verified game-only host arrival, require same-day public arrival.
+    if (!initialHome && !hostOrigin && (!from || from.status !== "arrived" || from.origin !== "history_go_place" ||
         from.dayIndex !== clock.dayIndex || !from.placeId || !Number.isFinite(Date.parse(from.arrivedAt || "")) ||
         !Number.isInteger(from.calendarMinute) || from.calendarMinute < 0 || from.calendarMinute > clock.currentMinutes))
       return { ok: false, reason: "origin_unverified" };
     if (!initialHome && from.placeId === id) return { ok: false, reason: "already_here" };
-    const origin = initialHome ? initialHome.coordinates :
+    const origin = initialHome ? initialHome.coordinates : hostOrigin ? hostOrigin.coordinates :
       mapCoordinates(from.mapCoordinates) || canonicalCoordinates(catalogPlace(String(from.placeId)));
-    const target = canonicalCoordinates(catalogPlace(id));
+    const target = canonicalCoordinates(catalogPlace(hostTarget ? hostTarget.referencePlaceId : id));
     if (!origin || !target) return { ok: false, reason: "coordinates_unverified" };
     const estimate = walkingEstimate(origin, target);
+    // A verified plan never means an exact home route: use only approximate
+    // game-neighborhood distance for any host leg.
+    if (hostTarget || hostOrigin) {
+      const approximate = estimateWalk(origin, target);
+      if (approximate.distanceMeters <= 0) return { ok: false, reason: "approximate_reference_coincident" };
+      Object.assign(estimate, approximate, { estimateMethod: "approximate_simulated_neighborhood_walk_v1", revision: "walk-75m-1.25-host-reference-v1" });
+    }
     const quote = {
       ...estimate, placeId: id, fromId: initialHome ? "private-home" : String(from.placeId),
       fromName: initialHome ? "Hjem" : from.placeName,
       initialHome: !!initialHome,
+      ...(hostTarget ? {hostVisitId, hostTarget: true, referencePlaceId: hostTarget.referencePlaceId} : {}),
+      ...(hostOrigin ? {hostOrigin: true} : {}),
       dayIndex: clock.dayIndex, phase: clock.phase, phaseEndMinute,
       departureMinute: clock.currentMinutes,
       arrivalMinute: clock.currentMinutes + estimate.durationMinutes,
-      routeKey: initialHome ? "private-home:" + estimate.revision :
+      routeKey: hostTarget || hostOrigin ? "approximate-game-host:" + estimate.revision : initialHome ? "private-home:" + estimate.revision :
         [origin.lat, origin.lon, target.lat, target.lon, estimate.revision].join(","),
       estimateMethod: estimate.estimateMethod
     };
@@ -503,28 +554,36 @@
     } catch (_) { return { ...quote, ok: false, reason: "appointment_unavailable" }; }
     const approved = { ...quote, ok: true, reason: null };
     if (initialHome) privateHomeQuotes.set(approved, initialHome);
+    if (hostTarget || hostOrigin) hostWalkQuotes.set(approved, {hostTarget, hostOrigin, origin, target});
     return approved;
   }
 
-  function confirmMapWalk(placeId, displayedQuote) {
-    const quote = previewMapWalk(placeId);
+  function confirmMapWalk(placeId, displayedQuote, options = {}) {
+    const quote = previewMapWalk(placeId, options);
     if (!quote.ok || !("placeId" in quote)) return quote;
     const same = displayedQuote && ["placeId", "fromId", "dayIndex", "phase", "phaseEndMinute", "departureMinute",
-      "arrivalMinute", "routeKey", "distanceMeters", "durationMinutes", "initialHome"].every(k => quote[k] === displayedQuote[k]) &&
+      "arrivalMinute", "routeKey", "distanceMeters", "durationMinutes", "initialHome", "hostVisitId", "hostTarget", "hostOrigin", "referencePlaceId"].every(k => quote[k] === displayedQuote[k]) &&
       (!quote.initialHome || (privateHomeQuotes.has(displayedQuote) &&
-        JSON.stringify(privateHomeQuotes.get(displayedQuote)) === JSON.stringify(privateHomeQuotes.get(quote))));
+        JSON.stringify(privateHomeQuotes.get(displayedQuote)) === JSON.stringify(privateHomeQuotes.get(quote)))) &&
+      (!(quote.hostTarget || quote.hostOrigin) || (hostWalkQuotes.has(displayedQuote) &&
+        JSON.stringify(hostWalkQuotes.get(displayedQuote)) === JSON.stringify(hostWalkQuotes.get(quote))));
     if (!same) return { ...quote, ok: false, reason: "stale_quote" };
 
     const calendar = root.CivicationCalendar;
     const before = calendar.getClock();
     const state = getState();
     const place = catalogPlace(quote.placeId);
+    const tripId = `walk-${quote.dayIndex}-${quote.departureMinute}-${quote.fromId}-${quote.placeId}`;
     confirmingWalk = true;
     try {
       const arrival = calendar.advanceByMinutes(quote.durationMinutes);
       if (arrival.dayIndex !== quote.dayIndex || arrival.currentMinutes !== quote.arrivalMinute ||
           arrival.phase !== quote.phase) throw new Error("Travel crossed the existing clock window");
-      const { destination } = normalizeTravelRequest({ placeId: quote.placeId, place, source: "CivicationHistoryGoPlaceLayer" });
+      const destination = quote.hostTarget ? { placeId: quote.placeId, placeName: "Odas simulerte hjem", origin: "simulated_friend_home",
+        phase: quote.phase, dayIndex: quote.dayIndex, source: SOURCE, simulated: true,
+        hostActorId: "friend_demo_04", hostVisitId: quote.hostVisitId, hostArrivalTripId: tripId,
+        referencePlaceId: quote.referencePlaceId, approximateNeighborhood: true } :
+        normalizeTravelRequest({ placeId: quote.placeId, place, source: "CivicationHistoryGoPlaceLayer" }).destination;
       const sourceState = quote.initialHome ? { ...state, currentLocation: {
         placeId: "private-home", placeName: "Hjem", origin: "private_simulated_home",
         dayIndex: quote.dayIndex, calendarMinute: quote.departureMinute,
@@ -533,7 +592,7 @@
       const next = commitArrival(sourceState, {...destination, calendarMinute: quote.arrivalMinute,
         departureMinute: quote.departureMinute, durationMinutes: quote.durationMinutes,
         distanceMeters: quote.distanceMeters, estimateMethod: quote.estimateMethod,
-        mapCoordinates: canonicalCoordinates(place)}, `walk-${quote.dayIndex}-${quote.departureMinute}-${quote.fromId}-${quote.placeId}`);
+        ...(quote.hostTarget ? {} : {mapCoordinates: canonicalCoordinates(place)})}, tripId);
       if (!next) throw new Error("Unable to persist walk arrival");
       return { ...quote, location: next.currentLocation };
     } catch (_) {
@@ -546,6 +605,63 @@
       } catch (_) { return { ...quote, ok: false, reason: "rollback_failed" }; }
       return { ...quote, ok: false, reason: "storage_failed" };
     } finally { confirmingWalk = false; }
+  }
+
+  function previewSimulatedHostWalk(visitId) {
+    return previewMapWalk("friend_home_demo_01", { hostVisitId: visitId });
+  }
+  function confirmSimulatedHostWalk(visitId, quote) {
+    return confirmMapWalk("friend_home_demo_01", quote, { hostVisitId: visitId });
+  }
+  function inspectHostOvernight() {
+    if (!hostPilotEnabled()) return null;
+    recoverHostOvernight();
+    const clock = root.CivicationCalendar?.getClock?.(), state = getState(), loc = state.currentLocation;
+    if (!typedHostArrival(state, loc) || loc.dayIndex !== clock?.dayIndex) return null;
+    const permission = root.CivicationFriendMessages?.getHostVisitPermission?.(loc.hostVisitId);
+    const arrivedToday = typedHostReceipt(state, loc)?.currentLocation.dayIndex === clock.dayIndex;
+    return { visitId: loc.hostVisitId, atHost: true, arrivedToday,
+      canStay: arrivedToday && clock.phase === "day_end" && !state.activeTrip &&
+        permission?.status === "accepted" && permission.dayIndex === clock.dayIndex &&
+        !!(permission.hostAccepted && permission.householdAccepted && permission.overnightAccepted) };
+  }
+  function prepareHostOvernight(visitId) {
+    if (!hostPilotEnabled()) return { ok: false, reason: "pilot_disabled" };
+    const clock = root.CivicationCalendar?.getClock?.(), state = getState(), loc = state.currentLocation;
+    const permission = root.CivicationFriendMessages?.getHostVisitPermission?.(visitId);
+    if (clock?.phase !== "day_end" || state.activeTrip || !typedHostArrival(state, loc) || typedHostReceipt(state, loc)?.currentLocation.dayIndex !== clock.dayIndex || loc.dayIndex !== clock.dayIndex ||
+        loc.hostVisitId !== visitId || permission?.status !== "accepted" || permission.dayIndex !== clock.dayIndex ||
+        !permission.hostAccepted || !permission.householdAccepted || !permission.overnightAccepted) return { ok: false, reason: "host_overnight_not_verified" };
+    const pending = { status: "pending", visitId, arrivalTripId: loc.hostArrivalTripId, sleepDayIndex: clock.dayIndex,
+      wakeDayIndex: clock.dayIndex + 1, homeId: loc.placeId, actorId: loc.hostActorId };
+    if (!writeStoredState(normalizeState({...state, hostOvernight: pending}))) return { ok: false, reason: "storage_failed" };
+    return { ok: true, pending };
+  }
+  function abortHostOvernight(visitId) {
+    const clock = root.CivicationCalendar?.getClock?.(), state = getState(), pending = state.hostOvernight;
+    if (!hostPilotEnabled() || pending?.status !== "pending" || pending.visitId !== visitId || clock?.dayIndex !== pending.sleepDayIndex) return false;
+    const next = {...state}; delete next.hostOvernight;
+    return writeStoredState(normalizeState(next));
+  }
+  function completeHostOvernight(visitId) {
+    if (!hostPilotEnabled()) return { ok: false, reason: "pilot_disabled" };
+    const clock = root.CivicationCalendar?.getClock?.(), state = getState(), pending = state.hostOvernight, loc = state.currentLocation;
+    const permission = root.CivicationFriendMessages?.getHostVisitPermission?.(visitId);
+    if (pending?.status !== "pending" || pending.visitId !== visitId || clock?.dayIndex !== pending.wakeDayIndex || clock.phase !== "morning" ||
+        !typedHostArrival(state, loc) || loc.hostArrivalTripId !== pending.arrivalTripId || permission?.status !== "accepted" ||
+        permission.dayIndex !== pending.sleepDayIndex || !permission.hostAccepted || !permission.householdAccepted || !permission.overnightAccepted) return { ok: false, reason: "overnight_transition_unverified" };
+    const next = normalizeState({...state, hostOvernight: {...pending, status:"completed"}, currentLocation: {...loc,
+      dayIndex: clock.dayIndex, phase: clock.phase, calendarMinute: clock.currentMinutes}});
+    if (!writeStoredState(next)) return { ok: false, reason: "storage_failed" };
+    dispatch("civi:travelStateUpdated", {state: next, reason: "simulated_host_overnight", source: SOURCE});
+    return { ok: true, location: next.currentLocation };
+  }
+  function recoverHostOvernight() {
+    if (!hostPilotEnabled()) return null;
+    const state = getState(), pending = state.hostOvernight;
+    const clock = root.CivicationCalendar?.getClock?.();
+    if (pending?.status !== "pending" || clock?.dayIndex !== pending.wakeDayIndex || clock.phase !== "morning") return null;
+    return completeHostOvernight(pending.visitId);
   }
 
   function handleTravelRequest(eventOrDetail) {
@@ -601,12 +717,13 @@
     appendTravelLog,
     completeCurrentTravel,
     previewMapWalk,
-    confirmMapWalk
+    confirmMapWalk, previewSimulatedHostWalk, confirmSimulatedHostWalk, inspectHostOvernight, prepareHostOvernight, abortHostOvernight, completeHostOvernight, recoverHostOvernight
   };
 
   root.CivicationTravelState = api;
 
   if (typeof root.addEventListener === "function") {
     root.addEventListener("civi:historyGoPlaceTravelRequested", handleTravelRequest);
+    root.addEventListener("civi:booted", recoverHostOvernight);
   }
 })();

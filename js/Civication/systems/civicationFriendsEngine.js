@@ -2079,8 +2079,13 @@
     }
   }
 
-  async function getCityModel() {
+  async function getCityModel({ baseOnly = false, resolvedSocialPlaces } = {}) {
     const { locations, friends, snapshots } = await loadData();
+    // Existing game nodes and friend phase memory are usable before the
+    // unrelated global place catalog. No real-place inference in base mode.
+    const socialPlaces = baseOnly ? [] : Array.isArray(resolvedSocialPlaces)
+      ? resolvedSocialPlaces : await loadRealSocialPlacesForCity();
+    // Read the actual phase AFTER asynchronous data dependencies.
     const dayPhase = getCurrentPhase();
     const snapshotPhase = getActivePhase(dayPhase);
     const dayIndex = getDayIndex();
@@ -2089,16 +2094,19 @@
     // bygg en render-liste der generiske sosiale fallback-noder skjules når
     // konkrete steder av samme socialPlaceType finnes. Systemnoder, venners
     // hjem og ekte sosiale steder vises alltid.
-    const socialPlaces = await loadRealSocialPlacesForCity();
     const mergedLocations = mergeSocialPlacesIntoLocations(locations, socialPlaces);
     const renderLocations = mergedLocations.filter((l) =>
+      (!baseOnly || isSystemLocation(l) || getLocationRole(l) === LOCATION_ROLES.FRIEND_HOME) &&
       shouldRenderLocationOnCityMap(l, { locations: mergedLocations }));
 
     // Del A/B/C: resolver-kontekst slik at venners generiske faseplassering blir
     // til konkret socialPlace-locationId (med rawLocationId bevart) i view-modellen.
     const resolverContext = { socialPlaces, locations: mergedLocations };
+    const friendRows = friendSnapshotRows(friends, snapshotPhase, snapshots, dayIndex, resolverContext);
+    const baseLocationIds = new Set(renderLocations.map(l => norm(l.id)));
 
     return {
+      baseOnly,
       phase: dayPhase,
       snapshotPhase,
       snapshotPhaseLabel: snapshotPhaseLabel(snapshotPhase),
@@ -2109,7 +2117,9 @@
       renderLocations,
       socialPlaces,
       snapshots,
-      friends: friendSnapshotRows(friends, snapshotPhase, snapshots, dayIndex, resolverContext),
+      friends: friendRows,
+      renderFriends: baseOnly ? friendRows.filter(row => row.presence?.visibleOnMap &&
+        baseLocationIds.has(norm(row.presence.locationId))) : friendRows,
       activeLocationIds: activeLocations(mergedLocations, dayPhase).map((l) => norm(l.id))
     };
   }
