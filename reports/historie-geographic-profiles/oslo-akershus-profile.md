@@ -16,7 +16,7 @@ Rapporten måler geografisk produksjonsdekning separat fra den universelle fagmo
 ## Evidensgrunnlag
 
 - Claims: **280**
-- Kilder: **227**
+- Kilder: **228**
 - Sted–emne–claim–kildekoblinger: **289**
 - Validerte caser: **59**
 - Validerte caser med minst to evidenskoblinger: **59**
