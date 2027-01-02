@@ -615,3 +615,17 @@ body.hg-app .hg-person-popup-v2 .hg-person-portrait-kind{
 body.hg-app .hg-person-popup-v2 .hg-person-hero-media.is-missing .hg-person-portrait-kind{
   display: none;
 }
+
+/* Explicitly credited portraits keep their whole photograph and its source
+   together. Existing unflagged portraits retain their original geometry. */
+body.hg-app .hg-person-popup-v2 .hg-person-credited-portrait {
+  display:flex; flex-direction:column; gap:6px; min-width:0; margin:0;
+}
+body.hg-app .hg-person-popup-v2 .hg-person-credited-portrait .hg-person-hero-media { flex:1; }
+body.hg-app .hg-person-popup-v2 .hg-person-hero-image[data-person-preserve-full="true"] { object-fit:contain; }
+body.hg-app .hg-person-popup-v2 .hg-person-photo-credit {
+  display:grid; gap:3px; font:400 12px/1.35 system-ui,sans-serif; color:inherit; overflow-wrap:anywhere;
+}
+body.hg-app .hg-person-popup-v2 .hg-person-photo-credit a{color:inherit;text-decoration:underline;}
+body.hg-app .hg-person-popup-v2 .hg-person-credited-portrait:has(.is-missing) .hg-person-photo-credit,
+body.hg-app .hg-person-popup-v2 .hg-person-credited-portrait:has(.is-loading) .hg-person-photo-credit {visibility:hidden;}

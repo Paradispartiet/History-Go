@@ -30,6 +30,21 @@ People-popupen er personens fordypningsflate. Den skal være en informativ profi
 - `popupDesc` prioriteres foran `wiki`, `description` og `desc`.
 - Runtime skal ikke gjette manglende biografi eller verk.
 
+## Fotorettigheter og bildeplassering
+
+For et dokumentarportrett med krav om synlig kreditering ved selve bildet kan
+`imageMeta.adjacentCredit: true` brukes sammen med eksakt `credit`, `license`,
+`licenseUrl`, `sourcePage` og en faktabasert `caption`. Den kompakte
+People-knappen har ikke plass til en lesbar kreditering; velg et annet
+registrert bilde der, eller behold den nøytrale personknappen. Det faktiske
+portrettet vises fortsatt som lesbar runding med tekst og kreditering i
+stedets innhold, samlingslisten og personprofilen. I den forstørrede
+bildevisningen fra PlaceCard følger kreditering og eksakt Commons-kilde med.
+`imageMeta.preserveFullImage: true` sikrer at hele originalen passer i
+personprofilen, også et synlig vannmerke; et separat, tapsfritt polstret
+kortbilde kan brukes for sirkelen. Ingen nye kildeleverandører eller
+endringer av lisensporten introduseres av disse presentasjonsfeltene.
+
 ## Støttede datafelt
 
 ```json

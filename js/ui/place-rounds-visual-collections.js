@@ -245,6 +245,7 @@
       imageAlt:s(item.imageAlt || title),
       imageKind:s(item.imageKind || item.imageMeta?.imageKind || item.imageMeta?.kind),
       imageCredit:s(item.imageMeta?.credit),
+      adjacentCredit:item.imageMeta?.adjacentCredit === true,
       imageCreator:s(item.imageMeta?.creator),
       imageLicense:s(item.imageMeta?.license),
       imageLicenseUrl:s(item.imageMeta?.licenseUrl),
@@ -748,7 +749,7 @@
     const icon = document.getElementById(def.iconId);
     if (!icon) return;
     const items = collectionItems(place, def.id);
-    const previewCandidates = items.filter(item => item.image);
+    const previewCandidates = items.filter(item => item.image && !(def.id === "people" && item.adjacentCredit));
     const renderCandidate = (index) => {
       renderCollectionPreview(icon, previewCandidates[index], def, items.length);
       const image = icon.querySelector(":scope > img.pc-person-img");

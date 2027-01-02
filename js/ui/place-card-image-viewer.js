@@ -4,7 +4,7 @@
   "use strict";
   const card = document.getElementById("placeCard");
   if (!card) return;
-  const popup = ".placecard-round-popup";
+  const popup = ".placecard-round-popup, .hg-popup.person-popup-v2";
   const controls = new Map();
   const viewer = document.createElement("dialog");
   viewer.id = "pcImageViewer";
@@ -63,6 +63,9 @@
   };
 
   function describe(image) {
+    if (image.matches?.("[data-person-hero-image][data-photo-source]")) {
+      return [image.dataset.caption || image.alt, image.dataset.credit].filter(Boolean).join(" · ");
+    }
     const figure = image.closest("figure")?.querySelector("figcaption");
     const aerial = image.closest(".pc-aerial-photo");
     const owner = image.closest(".pc-editorial-round-slot, .pc-structure-member, .pc-object-member, .pc-person, .pc-round-gallery-item, .pc-heading-hero");
@@ -109,6 +112,22 @@
   }
 
   function originalCredit(image) {
+    // For opted-in documentary person photos, the profile already exposes
+    // these exact reviewed source fields. Do not generate external links from
+    // the filename or admit another provider through the viewer.
+    if (image.matches?.("[data-person-hero-image][data-photo-source]")) {
+      try {
+        const source = new URL(image.dataset.photoSource), license = new URL(image.dataset.photoLicenseUrl);
+        if (source.origin === "https://commons.wikimedia.org" && !source.username && !source.password &&
+            !source.search && !source.hash && /^\/wiki\/File:[^/]+\.(?:jpe?g|png|tiff?|webp)$/i.test(decodeURIComponent(source.pathname)) &&
+            !license.username && !license.password && !license.search && !license.hash &&
+            ((license.origin === "https://creativecommons.org" && /^\/(?:licenses\/(?:by|by-sa)\/[0-9.]+(?:\/[a-z]+)?|publicdomain\/(?:zero|mark)\/1\.0)\//.test(license.pathname)) ||
+              (license.origin === "https://commons.wikimedia.org" && license.pathname === "/wiki/Commons:Public_domain"))) {
+          return {source:source.href,license:image.dataset.photoLicense,licenseUrl:license.href};
+        }
+      } catch { /* Only the verified exact source/license pair is linked. */ }
+      return null;
+    }
     const field = image.id === "pcHeaderImage" ? "image" : image.id === "pcFrontImage" ? "frontImage" : "";
     const place = window.HGPlaceUnifiedSurface?.currentPlace?.();
     if (!field || !place || place.id !== card.dataset.currentPlaceId || !place[field]) return null;
@@ -170,7 +189,7 @@
     const description = describe(image);
     const credit = originalCredit(image);
     const label = " · Originalfoto";
-    const terms = credit?.license ? " · " + credit.license + " · " + credit.transformation : "";
+    const terms = credit?.license ? " · " + credit.license + (credit.transformation ? " · " + credit.transformation : "") : "";
     if (caption.textContent === description + (credit ? label : "") + terms &&
         (caption.querySelector("a")?.getAttribute("href") || "") === (credit?.source || "")) return;
     caption.textContent = description;
@@ -186,7 +205,7 @@
     addLink(credit.source, "Originalfoto");
     if (credit.license) {
       addLink(credit.licenseUrl, credit.license);
-      caption.append(" · " + credit.transformation);
+      if (credit.transformation) caption.append(" · " + credit.transformation);
     }
   }
 
@@ -224,7 +243,7 @@
 
   function currentRoots() {
     return card.matches(".is-unified-place.is-place-sheet-direct") && card.getAttribute("aria-hidden") !== "true"
-      ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(popup)] : [];
+      ? [...card.querySelectorAll(".pc-sheet-shell, dialog[open]"), ...document.querySelectorAll(".placecard-round-popup, .hg-popup.person-popup-v2 .hg-person-credited-portrait")] : [];
   }
 
   function sync() {
