@@ -11,7 +11,7 @@
     "schema": "history_go_fagverk_registry_v1",
     "version": "3.17.15",
     "updated_at": "2026-10-28",
-    "content_sha256": "558d6e900c1192b6321aeb5257721efd6e4e7693057de50a37ec473ba5f4c736"
+    "content_sha256": "03b9607d5b108cf931e58901b6dcc19b958f2c567cb36c546a283b7402273dcd"
   },
   "subject_inventory": {
     "path": "data/fagverk/subject_inventory.json",
@@ -27,7 +27,7 @@
     "schema": null,
     "version": null,
     "updated_at": null,
-    "content_sha256": "61502c605e3f630d8cf9236493686c2e250248edee426d01a0a13d735cfdc81d"
+    "content_sha256": "8513adf3b12f4e310781972f7eb3513f6c0b41b6b6c5ae4a4c573c4dd0408f97"
   },
   "summary": {
     "subject_count": 20,
@@ -36,9 +36,9 @@
     "chapter_subject_count": 18,
     "chapter_count": 191,
     "module_file_count": 497,
-    "package_file_count": 639,
+    "package_file_count": 645,
     "chapter_referenced_file_count": 935,
-    "referenced_file_count": 1503,
+    "referenced_file_count": 1509,
     "missing_file_count": 0,
     "optional_gap_count": 1
   },
@@ -3136,9 +3136,9 @@
         "version"
       ],
       "missing_manifest_fields": [],
-      "package_file_count": 212,
+      "package_file_count": 218,
       "required_package_file_count": 4,
-      "optional_package_file_count": 208,
+      "optional_package_file_count": 214,
       "package_files": [
         {
           "path": "data/fag/historie/case_requirements_historie_canonical_v1.json",
@@ -3823,6 +3823,30 @@
           ],
           "exists": true,
           "content_sha256": "4a65aa0c4052841c0444f97c3ed15285939ec6bc0468732dd29bb0cb7d2c7366"
+        },
+        {
+          "path": "data/quiz/historie/norsk_folkemuseum_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.norsk_folkemuseum.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "a4e2033af7149b31a55c0bcd335246efe2e13d3f7b51617df100c2b84db8a27b"
+        },
+        {
+          "path": "data/quiz/historie/norsk_maritimt_museum_sets.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.norsk_maritimt_museum.quiz_file"
+          ],
+          "exists": true,
+          "content_sha256": "c86a44572d9dab54c4f0d5f63685f13e0a86da6fdfdf3f33352988403b4308e2"
         },
         {
           "path": "data/quiz/historie/oslo_hospital_sets.json",
@@ -4605,6 +4629,30 @@
           "content_sha256": "c97326de463dc1ee63bb201241cb3a917afe5c37d01623eb89341e1e04757642"
         },
         {
+          "path": "data/quiz/production_briefs/historie/norsk_folkemuseum.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.norsk_folkemuseum.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "73317671370d705e0c7894ac950b17792bd2a0977e68750a06317c0e1b71b526"
+        },
+        {
+          "path": "data/quiz/production_briefs/historie/norsk_maritimt_museum.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.norsk_maritimt_museum.source_brief"
+          ],
+          "exists": true,
+          "content_sha256": "2de1b93b235d6cc6e800f7eaabbb5c879ab9ea6d0292eed68c52a53a2a1da218"
+        },
+        {
           "path": "data/quiz/production_briefs/historie/oslo_hospital.json",
           "required": false,
           "fields": [
@@ -5385,6 +5433,30 @@
           "content_sha256": "68cf81372fab22ef91bbc708c2b9c6bfd1b45ad41070bad6d029355902c8870b"
         },
         {
+          "path": "data/quiz/production_context/historie/norsk_folkemuseum.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.norsk_folkemuseum.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "10c093132e5ec7e511d5db1ab5ff54dcb26b08d2878c031118e5a86eb5124896"
+        },
+        {
+          "path": "data/quiz/production_context/historie/norsk_maritimt_museum.json",
+          "required": false,
+          "fields": [
+            "quizProduction"
+          ],
+          "key_paths": [
+            "quizProduction.targets.norsk_maritimt_museum.context_artifact"
+          ],
+          "exists": true,
+          "content_sha256": "88b78c709e33ea8f482fd93cf6ccff439f39a8b813093f91304f4aac7b24d74f"
+        },
+        {
           "path": "data/quiz/production_context/historie/oslo_hospital.json",
           "required": false,
           "fields": [
@@ -5685,20 +5757,20 @@
           "content_sha256": "40c2c68b75d6be84e0ce52faeaf382dddec4d1a87789ac772af2452323591e5c"
         }
       ],
-      "package_content_sha256": "0bab1a52ae30590268d27cc4dbb795aa411eda65e28208d0075ecbcb02427c34",
+      "package_content_sha256": "ff865843cb257a324aae8001e18a16d63a0bd86c19c600528b3511fb1579f7cb",
       "chapter_count": 23,
       "module_file_count": 69,
       "brief_file_count": 0,
       "claims_file_count": 0,
       "chapter_referenced_file_count": 92,
       "chapter_content_sha256": "5b53ec1e9dabf0981a884f3bd11da1de294baac0517df8721196a4cb5e60e440",
-      "referenced_file_count": 304,
+      "referenced_file_count": 310,
       "missing_required_files": [],
       "missing_optional_files": [],
       "missing_chapter_files": [],
       "missing_files": [],
-      "structure_sha256": "01ffd2e4e6f87ae0e796316e12f08ddef2a803c8e60d372d34330b03d46f2a4b",
-      "content_sha256": "57e20d0b927767216e063733a73c391573a2388fc3f8fb353c952302f5b631e2",
+      "structure_sha256": "660a170195a9ac62c93b2bf3ac90614668bda53be36970918040327e63c42b8a",
+      "content_sha256": "f9fa9ef898ab3b5cdf82e7b56dd6713deba00337414554bc82000aae2fd4f629",
       "chapters": [
         {
           "chapter_id": "historisk_tid_periodisering",
@@ -10389,5 +10461,5 @@
       ]
     }
   },
-  "release_sha256": "c42106fd5a2cf9404354bf10e4c3639d46235f13099fd7d082dd6d10e1b4aabb"
+  "release_sha256": "606e96f4219f1a22fd2019f3eb43624df1e20157411dc72eca2b260f041b1ae8"
 }
