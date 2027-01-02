@@ -1,0 +1,16 @@
+# Lisboa – Miradouro da Senhora do Monte, ny uavhengig kontroll (K0)
+
+2. januar 2027. Tidligere V3-motiv står inaktivt. Formålet er kun å undersøke en digital kartvisningskandidat for den offentlige utsiktsplassen, ikke fysisk besøk, GPS-innsjekking, adgang eller kapellets inngang.
+
+## Kildeidentitet og geometri
+
+- [Visit Lisboa](https://www.visitlisboa.com/en/places/miradouro-da-senhora-do-monte) navngir utsiktsplassen på Rua da Senhora do Monte à Graça. [Câmara Municipal de Lisboa – Miradouros](https://www.lisboa.pt/espacos-e-servicos/cat/miradouros) fører dette som en egen kommunal utsiktsplass. Kommunens [PDM kulturminneinventar](https://www.lisboa.pt/fileadmin/portal/temas/urbanismo/planeamento_urbano/PDM/ANEXO_III_Regulamento_PDM.pdf#page=72), oppføring 16.45, identifiserer Miradouro da Senhora do Monte / Largo do Monte.
+- Offisiell [CML POILazer, lag 1, Miradouros](https://services.arcgis.com/1dSrzEWVQn5kHHyK/arcgis/rest/services/POILazer/FeatureServer/1) returnerte 26 utstyrspunkter. OBJECTID 19, COD_SIG 4320, INF_ACTIVO 1, INF_NOME Miradouro da Senhora do Monte, Largo do Monte, São Vicente. Koordinat 38.718975389331376,-9.13299431240309. Kommunal identitet er tydelig. Det er samtidig viktig at skråpunktene ikke likestilles med den faktiske utsiktsflaten.
+- [OSM way 526129020](https://www.openstreetmap.org/way/526129020), v17, navngir offentlig park/utsiktsplass; kildehenvisningen til kommunale åpne data betyr at polygon og CML ikke er to beviselig uavhengige kilder. [OSM node 14243536001](https://www.openstreetmap.org/node/14243536001), v1, 2. oktober 2026, er et separat, navngitt tourism=viewpoint-punkt på **38.7190781,-9.1329112**. 
+- Inspeksjon av 30 faktiske Google satellittfliser, z20, x497684–497688/y401792–401797. Punktet fra CML ligger på nabobyggets tak/terrasse sørvest for tredekket utsiktsplass. Den navngitte OSM-noden ligger synlig ved utsiktskanten inne i utsiktsområdet. Begge identifiserer samme offentlige kultur-/natursted; kun det synlige navngitte OSM-punktet samsvarer med den avgrensede parken. Bilder inspisert, ikke kopiert eller publisert.
+- Lokal tangentplansberegning med lukkede 26 koordinatreferanser: CML-punkt ligger 9,92 m utenfor polygonets grense. OSM-noden ligger 2,69 m innenfor grensen og 13,52 m fra CML-punkt. Polygonareal ca. 961,34 m². Eldre plassering 38.718,-9.1335 (radius 80 m), ligger 122,01 m utenfor polygonet, 117,13 m fra CML og 130,46 m fra OSM-noden. Ingen koordinat endret; disse er tilnærmede lokale beregninger og ikke fysisk adkomstbevis.
+
+## Motivet
+Eksisterende V3 512×341 RGBA (verifisert lokalt) viser det buede lave utsiktsrekkverket, furukroner, kapell med tegl og forhallen samt symbolsk liten bygning. Visuelt representativt, ikke et målbart situasjonskart. Original illustrasjon – ikke fotografi. SHA256 12b11a703e62b87843a744afd36b36483e37cba3cc52a7d5f7d2c8758fae10, Git blob b757c3953a071343e67c276138fd7ccd17596292. V1, V2, V3 beholdes i register, V3 fortsatt inaktiv.
+
+**Beslutning: HOLD.** Ny konkret kandidat for digital visning 38.7190781,-9.1329112, etter en separat begrenset beslutning. CML-punktet brukes til identitet, ikke som plasseringspunkt. Ikke flytt eller slå på GPS, innsjekking, radius, ruter, tilgang, kapellet eller kartmotivet. Kanonisk blob e698a313f10d6badae3b0e507bc4efc6328424a8. K0 dokumentasjon, ingen produktendringer.
