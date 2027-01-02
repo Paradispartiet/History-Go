@@ -187,7 +187,7 @@ window.HG_NATURTRO_STYLE_ID = "streets-v4";
     if (document.querySelector('link[data-hg-person-popup-v2-style="1"]')) return;
     const link = document.createElement("link");
     link.rel = "stylesheet";
-    link.href = "css/person-popup-v2.css";
+    link.href = "css/person-popup-v2.css?v=20261113-people-illustration-label1-20270102-photo-credit1";
     link.dataset.hgPersonPopupV2Style = "1";
     document.head.appendChild(link);
   }
@@ -197,7 +197,7 @@ window.HG_NATURTRO_STYLE_ID = "streets-v4";
 
   if (document.querySelector('script[data-hg-person-popup-v2-runtime="1"]')) return;
   const script = document.createElement("script");
-  script.src = "js/ui/person-popup-v2.js";
+  script.src = "js/ui/person-popup-v2.js?v=20270102-photo-credit1";
   script.async = false;
   script.dataset.hgPersonPopupV2Runtime = "1";
   document.head.appendChild(script);

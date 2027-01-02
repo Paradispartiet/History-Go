@@ -386,3 +386,13 @@ test("person quiz retains existing direct engine fallback without router", async
   assert.deepEqual(captured.routedQuiz, []);
   assert.deepEqual(captured.engineQuiz, ["fallback_person"]);
 });
+
+test("rights-sensitive portrait puts exact credit beside its uncropped image", () => {
+  const { window, captured } = createHarness();
+  window.showPersonPopup({id:"credit_test", name:"Kildeperson", image:"bilder/kort/people/test-original.jpg", imageMeta:{
+    adjacentCredit:true, preserveFullImage:true, credit:"Photo: Test & Wikimedia", license:"CC BY-SA 4.0", licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/", sourcePage:"https://commons.wikimedia.org/wiki/File:Test.jpg", caption:"Fotografert et annet sted, 2018"
+  }});
+  assert.match(captured.html, /<figure class="hg-person-credited-portrait">[\s\S]*?data-person-preserve-full="true"[\s\S]*?<figcaption[^>]*>[\s\S]*?Photo: Test &amp; Wikimedia[\s\S]*?CC BY-SA 4\.0[\s\S]*?<\/figcaption>/);
+  assert.match(captured.html, /Fotografert et annet sted, 2018/);
+  assert.match(captured.html, /href="https:\/\/commons\.wikimedia\.org\/wiki\/File:Test\.jpg"/);
+});
