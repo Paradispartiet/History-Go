@@ -496,6 +496,7 @@
       : `${(quote.distanceMeters / 1000).toLocaleString("nb-NO", {maximumFractionDigits:1})} km`;
     const kind = quote.estimateMethod === "verified_walking_route_v1" ? "Gangrute" : "Gangestimat";
     const method = quote.estimateMethod === "verified_walking_route_v1" ? " · rutedata"
+      : quote.estimateMethod === "approximate_simulated_neighborhood_walk_v1" ? " · omtrentlig avreise fra et simulert hjem, ikke en ekte adresse"
       : " · omvei beregnet, ikke en veibeskrivelse";
     const arrival = walkClockLabel(quote.arrivalMinute);
     return `${kind}: ca. ${distance}, ${quote.durationMinutes} min${arrival ? ", framme ca. kl. " + arrival : ""}${method}.`;

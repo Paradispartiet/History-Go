@@ -63,10 +63,19 @@ async function openFullHistoryViaUi(page: any) {
 // and no test invocation of the phase-advance API.
 export const queuedPointerFallbacks: { scenario: string; day: number; mailId: string }[] = [];
 
-export async function nextDayViaUi(page: any, scenarioId: string, day: number) {
+// Follow the authoritative phase gate through visible UI; never set time.
+export async function reachStoryPhaseViaUi(page: any, scenarioId: string) {
+  await page.waitForFunction(() => typeof (globalThis as any).CivicationDayProgression?.inspectStoryClock === 'function', null, { timeout: 90000 });
+  const day = await page.evaluate(() => Number((globalThis as any).CivicationCalendar?.getClock?.().dayIndex));
+  await nextDayViaUi(page, scenarioId, day, true);
+}
+
+export async function nextDayViaUi(page: any, scenarioId: string, day: number, storyPhaseOnly = false) {
   const trace: string[] = [];
   let lastFingerprint = '';
   let unchangedSteps = 0;
+  let lastMinute = -1;
+  let phaseInteraction = false;
   for (let step = 0; step < 55; step++) {
     const before = await page.evaluate(() => {
       const app = globalThis as any;
@@ -75,9 +84,66 @@ export async function nextDayViaUi(page: any, scenarioId: string, day: number) {
         phase: app.CivicationCalendar?.getPhase?.(),
         story: app.CivicationLifestoryState?.load?.(),
         next: app.CivicationNextActionSelector?.getCurrent?.(),
-        blocking: app.CivicationDayProgression?.inspect?.()?.blockingReason
+        blocking: app.CivicationDayProgression?.inspect?.()?.blockingReason,
+        minute: Number(app.CivicationCalendar?.getClock?.().currentMinutes),
+        rhythm: app.CivicationDayProgression?.inspectStoryClock?.(),
+        canAdvance: app.CivicationDayProgression?.inspect?.()?.canAdvance
       };
     });
+    if (before.day === day && before.rhythm) {
+      assert.ok(Number.isFinite(before.minute) && before.minute >= lastMinute,
+        `${scenarioId}: actual clock cannot rewind on the same day`);
+      lastMinute = before.minute;
+    }
+    if (storyPhaseOnly) {
+      assert.equal(before.day, day, `${scenarioId}: story-phase advancement cannot roll the day`);
+      if (!before.rhythm?.needsAdvance) {
+        if (phaseInteraction) {
+          // A resolved inbox can remain open on top of the now-playable
+          // scene. Use its real close control, not a forced story click.
+          const popup = page.locator('#civiSectionPopup.is-open button[data-civi-popup-close]').first();
+          if (await popup.isVisible().catch(() => false)) await popup.click({ timeout: 12000 });
+          await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
+        }
+        return;
+      }
+      phaseInteraction = true;
+      assert.equal(before.story?.dagFerdig, false);
+      if (before.canAdvance === true) {
+        const popup = page.locator('#civiSectionPopup.is-open button[data-civi-popup-close]').first();
+        if (await popup.isVisible().catch(() => false)) await popup.click({ timeout: 12000 });
+        const modalClose = page.locator('#civiNextActionModal.is-open button[data-civi-next-action-close]').first();
+        if (await modalClose.isVisible().catch(() => false)) await modalClose.click({ timeout: 12000 });
+        await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
+        const gate = page.locator('[data-lifestory-story-clock]:visible').first();
+        await gate.waitFor({ state: 'visible', timeout: 20000 });
+        await gate.click({ timeout: 20000 });
+        await page.waitForFunction(({ phase, minute }: any) => {
+          const app = globalThis as any;
+          return app.CivicationCalendar?.getPhase?.() !== phase
+            || Number(app.CivicationCalendar?.getClock?.().currentMinutes) > minute;
+        }, { phase: before.phase, minute: before.minute }, { timeout: 30000 });
+        const after = await page.evaluate(() => {
+          const app = globalThis as any;
+          return { day: Number(app.CivicationCalendar?.getClock?.().dayIndex),
+            minute: Number(app.CivicationCalendar?.getClock?.().currentMinutes),
+            archive: app.CivicationLifestoryState?.load?.()?.arkiv };
+        });
+        assert.equal(after.day, day);
+        assert.ok(after.minute >= before.minute);
+        assert.deepEqual(after.archive, before.story.arkiv, 'phase control cannot consume a story choice');
+        continue;
+      }
+      assert.ok(before.next && !before.next.canStartNewDay, `${scenarioId}: blocked story phase must expose actual inbox action`);
+    } else if (before.day === day && before.rhythm?.eveningChoice && before.blocking === 'evening_choice_required') {
+      const popup = page.locator('#civiSectionPopup.is-open button[data-civi-popup-close]').first();
+      if (await popup.isVisible().catch(() => false)) await popup.click({ timeout: 12000 });
+      await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
+      const finish = page.locator('[data-lifestory-finish-evening]:visible').first();
+      await finish.click({ timeout: 20000 });
+      await page.waitForFunction(() => (globalThis as any).CivicationCalendar?.getPhase?.() === 'day_end', null, { timeout: 30000 });
+      continue;
+    }
     if (scenarioId === 'earned-museum-21-day' && day >= 9) {
       // Observe the real engine and rendered controls. Keep a compact trail
       // without changing mail/day state, and fail on genuine unchanged action
@@ -175,7 +241,7 @@ export async function nextDayViaUi(page: any, scenarioId: string, day: number) {
       return;
     }
     assert.equal(before.day, day, `${scenarioId}: only one calendar rollover`);
-    assert.equal(before.story?.dagFerdig, true, `${scenarioId}: unfinished Life Story cannot roll over`);
+    if (!storyPhaseOnly) assert.equal(before.story?.dagFerdig, true, `${scenarioId}: unfinished Life Story cannot roll over`);
 
     if (before.next && !before.next.canStartNewDay) {
       // Visit the canonical answer surface, including queued mail and task
@@ -276,6 +342,7 @@ export async function nextDayViaUi(page: any, scenarioId: string, day: number) {
       continue;
     }
 
+    assert.equal(storyPhaseOnly, false, 'story-phase helper cannot trigger day rollover');
     const close = page.locator('#civiNextActionModal.is-open button[data-civi-next-action-close]').first();
     // The next-action modal can disappear during an asynchronous re-render
     // between DOM lookup and click. An already-dismissed modal is not a gate.
@@ -421,6 +488,7 @@ export default async function verifyArbeidsledig(browser: any, origin: string, o
           await nextDayViaUi(page, scenario.id, state.dag);
           continue;
         }
+        await reachStoryPhaseViaUi(page, scenario.id);
         const sceneId = await page.evaluate(() => (globalThis as any).CivicationLifestoryUI.getCurrentSceneInfo().sceneId);
         const choices = page.locator(`[data-lifestory-scene="${sceneId}"]`);
         let choiceId = scenario.choices[sceneId] || (sceneId === 'd2_en_retning' ? scenario.route : null);
@@ -541,6 +609,7 @@ export default async function verifyArbeidsledig(browser: any, origin: string, o
             await nextDayViaUi(page, scenario.id, state.dag);
             continue;
           }
+          await reachStoryPhaseViaUi(page, scenario.id);
           const sceneId = await page.evaluate(() => (globalThis as any).CivicationLifestoryUI.getCurrentSceneInfo().sceneId);
           const choices = page.locator(`[data-lifestory-scene="${sceneId}"]`);
           const choiceId = scenario.choices[sceneId] || await choices.first().getAttribute('data-lifestory-choice');
@@ -606,6 +675,7 @@ export default async function verifyArbeidsledig(browser: any, origin: string, o
             await nextDayViaUi(page, scenario.id, state.dag);
             continue;
           }
+          await reachStoryPhaseViaUi(page, scenario.id);
           const sceneId = await page.evaluate(() => (globalThis as any).CivicationLifestoryUI.getCurrentSceneInfo().sceneId);
           const choices = page.locator(`[data-lifestory-scene="${sceneId}"]`);
           const choiceId = scenario.choices[sceneId] || (scenario.id === 'mira_videre_avlyst' && sceneId === 'd12_musikk_omfang' ? 'avsta' : await choices.first().getAttribute('data-lifestory-choice'));

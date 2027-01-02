@@ -242,6 +242,9 @@ const testFiles = walk('tests').filter((rel) =>
   // Life Story UI recovery exercises narrative saves and job selection,
   // not the role's workday/competency engine. Keep that boundary explicit.
   rel !== 'tests/civication-lifestory-player-journey.test.js' &&
+  // These unemployed-story chronology tests mention other roles only as negative-scope
+  // controls; they do not prove any employed role's workday or competence.
+  !/^tests\/civication-authored-(life-phase-mail|phase-elapsed)\.test\.js$/.test(rel) &&
   // Narrative ending tests cover epilogues, not a role's daily career gameplay.
   // Incidental role mentions must not become career-test evidence.
   rel !== 'tests/civication-lifestory-endings.test.js' &&

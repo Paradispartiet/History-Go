@@ -41,16 +41,26 @@
   return Number(anchors[String(phase)] || shiftStart);
 }
 
-function setPhase(phase) {
+function setPhase(phase, options = {}) {
   const current = getSafeClock();
   const next = DAY_PHASES.includes(String(phase))
     ? String(phase)
     : "morning";
 
+  const anchor = getPhaseMinutes(next, current);
+  const elapsed = Number(current.currentMinutes);
+  // The actual elapsed clock is authoritative on an explicit forward
+  // same-day phase transition. If its next nominal anchor is already past,
+  // do not rewind; direct legacy setPhase calls and day reset stay unchanged.
+  const preserveElapsed = options?.preserveElapsed === true
+    && DAY_PHASES.indexOf(current.phase) >= 0
+    && DAY_PHASES.indexOf(next) > DAY_PHASES.indexOf(current.phase)
+    && Number.isFinite(elapsed) && elapsed >= 0 && elapsed < 24 * 60;
+
   return cal.setClock({
     phase: next,
     phaseStatus: "open",
-    currentMinutes: getPhaseMinutes(next, current),
+    currentMinutes: preserveElapsed ? Math.max(anchor, elapsed) : anchor,
     lastAdvancedAt: Date.now()
   });
 }
@@ -82,14 +92,14 @@ function setPhase(phase) {
       }
     }
 
-function advancePhase() {
+function advancePhase(options = {}) {
   const phase = getPhase();
   const idx = DAY_PHASES.indexOf(phase);
 
   if (idx === -1) return setPhase("morning");
   if (idx >= DAY_PHASES.length - 1) return resetForNewDay();
 
-  return setPhase(DAY_PHASES[idx + 1]);
+  return setPhase(DAY_PHASES[idx + 1], options);
 }
 
     function markDailyFlag(key, value = true) {

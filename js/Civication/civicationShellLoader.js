@@ -442,6 +442,12 @@
     await (/** @type {any} */ (globalScope)).CivicationCloudSave?.ready;
     console.info("[CivicationShellLoader] laster Civication-skallet (kart, dashboard, paneler, Min dag-ramme).");
     revealLegacySections();
+    // First fictional household visit and authored no-job rhythm are normal
+    // gameplay. A deliberate false value retains an emergency off switch.
+    // This is not real-player location, tracking or live multiplayer.
+    if (typeof globalScope.CIVICATION_SIMULATED_OVERNIGHT_PILOT === "undefined") {
+      globalScope.CIVICATION_SIMULATED_OVERNIGHT_PILOT = true;
+    }
     const richMap = shouldLoadRichMap();
     Object.assign(globalScope, richMap ? RICH_MAP_FLAGS : LITE_MAP_FLAGS);
     // Map travel uses the same authoritative phase anchors as Min dag. Load

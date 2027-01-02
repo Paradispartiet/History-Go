@@ -12,7 +12,8 @@ async function check({ result = { advanced: true }, increment = true, error = fa
   const listeners = {};
   const classes = new Set(['is-open', 'civi-inbox-active-action']);
   const popup = { classList: { contains: () => true }, contains: () => owns };
-  const button = { disabled: false, closest: s => s === '[data-civi-next-action-advance]' ? button : null };
+  // Real HTMLButtonElement#getAttribute returns null for the ordinary day button.
+  const button = { disabled: false, getAttribute: name => { assert.equal(name, 'data-host-overnight-id'); return null; }, closest: s => s === '[data-civi-next-action-advance]' ? button : null };
   let bodyMarkup = '';
   const body = {
     isConnected: true,

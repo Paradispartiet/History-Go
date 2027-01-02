@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { nextDayViaUi, queuedPointerFallbacks } from './verify-civication-arbeidsledig-browser.js';
+import { reachStoryPhaseViaUi, nextDayViaUi, queuedPointerFallbacks } from './verify-civication-arbeidsledig-browser.js';
 
 export default async function verifyOrganicPlayer(browser: any, origin: string) {
   const quiz = JSON.parse(readFileSync(join(process.cwd(), 'data/quiz/kunst/munch_museet_sets.json'), 'utf8'));
@@ -65,6 +65,7 @@ export default async function verifyOrganicPlayer(browser: any, origin: string) 
       const before = await readStory();
       assert.equal(before.livsdag, day, 'private Life Story day must stay synchronized');
       if (before.dagFerdig) break;
+      await reachStoryPhaseViaUi(page, 'organic-story-day');
       const sceneId: string | null = await page.evaluate(() =>
         (globalThis as any).CivicationLifestoryUI?.getCurrentSceneInfo?.()?.sceneId || null);
       assert.ok(sceneId, 'day ' + day + ': playable canonical scene exists');
@@ -273,6 +274,7 @@ export default async function verifyOrganicPlayer(browser: any, origin: string) 
     const openPopup = page.locator('#civiSectionPopup.is-open button[data-civi-popup-close]');
     if (await openPopup.count()) await openPopup.click();
     await page.locator('.civi-footer button[data-category="minDag"]').click({ timeout: 20000 });
+    await reachStoryPhaseViaUi(page, 'earned-private-before-offer');
     const privateChoices = page.locator('[data-lifestory-scene="' + privateSceneId + '"][data-lifestory-choice]:not([disabled])');
     await privateChoices.first().waitFor({ state: 'visible', timeout: 30000 });
     const privateChoiceId = await privateChoices.first().getAttribute('data-lifestory-choice');

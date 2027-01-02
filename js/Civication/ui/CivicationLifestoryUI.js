@@ -421,12 +421,14 @@
       }
     }
     if (Calendar?.getPhase?.() !== "day_end" || !Progression?.advancePhaseIfReady) {
-      continuationError = "Fullfør dagens jobb, meldinger og kveld i Civication før neste dag.";
+      continuationError = Progression?.inspectStoryClock?.()?.eveningChoice
+        ? "Kvelden er fortsatt åpen. Gå til kartet eller avslutt kvelden når du er klar."
+        : "Fullfør dagens jobb, meldinger og kveld i Civication før neste dag.";
       return false;
     }
     const result = await Progression.advancePhaseIfReady();
     if (!result?.advanced || getShellDay() <= currentDay) {
-      continuationError = "Dagslutt har utestående handlinger i Civication.";
+      continuationError = result?.reason === "host_overnight_choice_required" ? "Du er hos Oda og Mariam. Åpne innboksen for å velge om du vil bli over, eller gå videre på kartet." : "Dagslutt har utestående handlinger i Civication.";
       return false;
     }
     continuationError = "";
@@ -437,6 +439,13 @@
   // CivicationState); jobbaksept dispatcher updateProfile.
   window.addEventListener("civi:booted", () => { syncQueuedSkills(); ensureCalendarCheckpoint(); syncToShellCalendar(); maybeAdoptShellRole(); refreshPersonTypes(); render(); });
   window.addEventListener("civi:dayPhaseChanged", () => { syncToShellCalendar(); refreshDayEvent(); });
+  // Min dag may restore and render before the lazily loaded day owner exists.
+  // Refresh only a stale future-phase scene once the authoritative gate is ready;
+  // ordinary current-phase choices and other roles keep their existing render.
+  window.addEventListener("civi:dayProgressionReady", () => {
+    const rhythm = window.CivicationDayProgression?.inspectStoryClock?.();
+    if (rhythm?.needsAdvance && getPanel()?.querySelector("[data-lifestory-choice]")) render();
+  });
   // A role without a Life Story package still lives in the canonical day
   // program. Its preview follows that program; it never answers or advances it.
   window.addEventListener("civi:inboxChanged", refreshDayEvent);
@@ -557,6 +566,9 @@
    */
   function onChoose(sceneId, choiceId) {
     if (shellStoryUnavailable()) return false;
+    // A stale story button must not let a future authored phase run ahead of
+    // the actual calendar in the private no-job living-world pilot.
+    if (window.CivicationDayProgression?.inspectStoryClock?.()?.needsAdvance) { render(); return false; }
     let accepted = false;
     const Runner = /** @type {any} */ (window).CivicationLifestoryRunner;
     const State = /** @type {any} */ (window).CivicationLifestoryState;
@@ -1961,6 +1973,12 @@
         + ' før du starter neste dag.</p>'
       : pendingPhaseNote;
     const nextDayDisabled = needsInboxFirst ? ' disabled title="Fullfør dagens meldinger først"' : '';
+    const storyClock = window.CivicationDayProgression?.inspectStoryClock?.();
+    const atHost = window.CivicationTravelState?.inspectHostOvernight?.();
+    const eveningChoice = storyClock?.eveningChoice && window.CivicationDayProgression?.inspect?.()?.reason === "evening_choice_required";
+    const hostNightChoice = atHost?.atHost && window.CivicationCalendar?.getPhase?.() === "day_end";
+    const pilotDayAction = eveningChoice ? '<p>Fortellingen for i dag er lest, men kvelden er fortsatt åpen i spillet.</p><button class="civi-btn" type="button" data-lifestory-evening-map>Gå til kartet</button><button class="civi-btn primary" type="button" data-lifestory-finish-evening>Avslutt kvelden</button>'
+      : hostNightChoice ? '<p>Du er hos Oda og Mariam. Velg i innboksen om du vil bli over, eller dra videre på kartet.</p><button class="civi-btn" type="button" data-lifestory-next-action>Velg overnatting i innboksen</button><button class="civi-btn" type="button" data-lifestory-evening-map>Gå til kartet</button>' : null;
     const chapterReadyToSettle = sisteDag && !pendingPrivate && state.livsdag >= 21
       && getShellDay() === state.livsdag && state.kalenderDag === state.livsdag;
     const completedChapterNotice = sisteDag && !pendingPrivate && state.livsdag >= 21
@@ -1979,7 +1997,7 @@
         + "</div>"
       : "<div class=\"civi-lifestory-actions\">"
         + continuationHtml
-        + '<button class="civi-btn primary" type="button" data-lifestory-next-day' + nextDayDisabled + '>Start neste dag</button>'
+        + (pilotDayAction || ('<button class="civi-btn primary" type="button" data-lifestory-next-day' + nextDayDisabled + '>Start neste dag</button>'))
         + blockedDayNote
         + pendingDayActionHtml
         + "</div>";
@@ -2336,6 +2354,19 @@
     same?.focus({ preventScroll: true });
   }
 
+  let storyClockInFlight = false;
+  function renderStoryClockGate() {
+    const rhythm = window.CivicationDayProgression?.inspectStoryClock?.();
+    if (!rhythm?.needsAdvance) return "";
+    const C = window.CivicationCalendar;
+    const label = C?.getPhaseLabel?.(rhythm.wanted) || rhythm.wanted;
+    const current = C?.getPhaseLabel?.(rhythm.current) || rhythm.current;
+    return '<section class="civi-lifestory-scene" role="status"><h3>Fortsett til ' + escapeHtml(String(label).toLowerCase()) + '</h3><p>Spillklokka er fortsatt i ' + escapeHtml(String(current).toLowerCase()) + '. Gå videre i dagens faktiske rytme før neste fortelling.</p>'
+      + '<button class="civi-btn primary" type="button" data-lifestory-story-clock' + (storyClockInFlight ? ' disabled' : '') + '>Fortsett til ' + escapeHtml(String(label).toLowerCase()) + '</button>'
+      + '<button class="civi-btn" type="button" data-lifestory-next-action>Åpne innboksen</button>'
+      + (continuationError ? '<p role="alert">' + escapeHtml(continuationError) + '</p>' : '') + '</section>';
+  }
+
   function render() {
     const panel = getPanel();
     if (!panel || !content || !state) return;
@@ -2376,7 +2407,7 @@
     panel.innerHTML = audioControlsHtml(true, panel.getAttribute?.("data-lifestory-listening") === "true") + personalBanner + renderKonsekvensHtml()
       + (paused
         ? '<section data-lifestory-paused><h3>Historien er satt på pause</h3><p>Velg ' + escapeHtml(continuationRole) + ' som hovedrolle i livsprofilen for å fortsette der du slapp.</p><button type="button" data-lifestory-life-profile>Åpne livsprofilen</button></section>'
-        : (view.dagFerdig ? summaryHtml : (view.scene ? renderSceneHtml(view.scene) : renderEmptyPhaseHtml())))
+        : (view.dagFerdig ? summaryHtml : (renderStoryClockGate() || (view.scene ? renderSceneHtml(view.scene) : renderEmptyPhaseHtml()))))
       + renderPreviousChoiceHtml(view)
       + renderStatusHtml(view)
       + renderPanelsHtml(view);
@@ -2517,6 +2548,25 @@
       if (threadBtn) {
         changeWaveAThread(threadBtn.getAttribute("data-wave-a-thread") || "",
           threadBtn.getAttribute("data-wave-a-command") || "");
+        return;
+      }
+      if (target.closest("[data-lifestory-evening-map]")) {
+        document.getElementById("btnCiviMap")?.click();
+        return;
+      }
+      if (target.closest("[data-lifestory-story-clock], [data-lifestory-finish-evening]")) {
+        if (storyClockInFlight) return;
+        storyClockInFlight = true;
+        const progression = window.CivicationDayProgression;
+        const finish = !!target.closest("[data-lifestory-finish-evening]");
+        const runner = finish ? progression?.finishSimulatedEvening : progression?.reachStoryClockPhase;
+        try { target.closest("button")?.setAttribute("disabled", ""); } catch (_) {}
+        Promise.resolve(runner?.())
+          .then(result => {
+            if (!result?.advanced) continuationError = "Fullfør dagens åpne meldinger før du går videre.";
+            else continuationError = "";
+          }).catch(() => { continuationError = "Dagens fase kunne ikke fullføres. Prøv igjen."; })
+          .finally(() => { storyClockInFlight = false; render(); });
         return;
       }
       if (target.closest("[data-lifestory-next-action]")) {
@@ -2723,6 +2773,7 @@
 
   window.CivicationLifestoryUI = {
     render, refresh: render, getCurrentSceneInfo, getRoleSuggestion, getDaySyncState,
+    getStoryClockPhase: () => state && content && !shellStoryUnavailable() ? { fase: state.fase, dagFerdig: !!state.dagFerdig } : null,
     getPendingWaveAEvent, answerWaveAChoice
   };
 })();

@@ -312,6 +312,44 @@
   /**
    * @returns {DayProgInspection}
    */
+  // Story phases are authored labels, not a second simulation clock. The
+  // private no-job pilot uses the existing calendar phase anchors only.
+  const STORY_CLOCK_PHASES = { morgen: "morning", formiddag: "forenoon", ettermiddag: "afternoon", kveld: "evening" };
+  function inspectStoryClock() {
+    if (window.CIVICATION_SIMULATED_OVERNIGHT_PILOT !== true || window.CivicationState?.getActivePosition?.()) return null;
+    const storyUI = window.CivicationLifestoryUI;
+    // A standalone preview may have no active job even though its authored
+    // role is renholder or another profession. Only the verified unemployed
+    // story uses this first clock-coupled rhythm; preserve every other role.
+    if (storyUI?.getDaySyncState?.()?.rolle !== "arbeidsledig") return null;
+    const story = storyUI?.getStoryClockPhase ? storyUI.getStoryClockPhase() : storyUI?.getCurrentSceneInfo?.();
+    if (!story) return null;
+    const wanted = STORY_CLOCK_PHASES[story.fase], current = getCurrentPhase(), phases = getPhaseList();
+    const targetIndex = phases.indexOf(wanted), currentIndex = phases.indexOf(current);
+    if (!wanted || targetIndex < 0 || currentIndex < 0) return null;
+    return { wanted, current, targetIndex, currentIndex, dagFerdig: story.dagFerdig === true,
+      needsAdvance: story.dagFerdig !== true && currentIndex < targetIndex,
+      storyPending: story.dagFerdig !== true && currentIndex >= targetIndex,
+      eveningChoice: story.dagFerdig === true && current === "evening" };
+  }
+  async function reachStoryClockPhase() {
+    const initial = inspectStoryClock();
+    if (!initial?.needsAdvance) return { advanced: false, reason: "story_clock_not_needed" };
+    let last = null;
+    for (let i=0; i<8; i++) {
+      const pending = inspectStoryClock();
+      if (!pending?.needsAdvance) return { advanced: true, reason: "story_phase_ready", phase: getCurrentPhase() };
+      if (!inspect().canAdvance) return { advanced: false, reason: inspect().reason };
+      last = await advancePhaseIfReady();
+      if (!last?.advanced) return last;
+    }
+    return { advanced: false, reason: "phase_guard" };
+  }
+  async function finishSimulatedEvening() {
+    if (!inspectStoryClock()?.eveningChoice) return { advanced: false, reason: "evening_choice_unavailable" };
+    return advancePhaseIfReady({ finishEvening: true });
+  }
+
   function inspect() {
     const phase = getCurrentPhase();
     /** @type {DayProgRuntimeItem[]} */
@@ -345,6 +383,11 @@
       reason = "delivered_items_in_phase";
     }
 
+    // Mail and required work retain priority. Empty phase loops stop before
+    // leaving an authored pending phase or completed social evening.
+    const storyClock = inspectStoryClock();
+    if (canAdvance && storyClock?.storyPending) { canAdvance = false; reason = "story_phase_choice_required"; }
+    if (canAdvance && storyClock?.eveningChoice) { canAdvance = false; reason = "evening_choice_required"; }
     const bundle = getCurrentPhaseBundle();
     const nextActionableItem = deliveredRows[0] ? summarizeRow(deliveredRows[0]) : (nextQueuedRow ? summarizeRow(nextQueuedRow) : null);
 
@@ -386,19 +429,19 @@
   /**
    * @returns {Promise<DayProgAdvanceResult>}
    */
-  async function advancePhaseIfReady() {
+  async function advancePhaseIfReady(options = {}) {
     if (phaseAdvanceInFlight) return { advanced: false, reason: "advance_in_flight" };
     phaseAdvanceInFlight = true;
     try {
-      return await advancePhaseOnce();
+      return await advancePhaseOnce(options);
     } finally {
       phaseAdvanceInFlight = false;
     }
   }
 
-  async function advancePhaseOnce() {
+  async function advancePhaseOnce(options = {}) {
     const state = inspect();
-    const canAdvanceToNextPhase = state.canAdvance;
+    const canAdvanceToNextPhase = state.canAdvance || (options.finishEvening === true && state.reason === "evening_choice_required" && inspectStoryClock()?.eveningChoice === true);
     const canResetAtDayEnd = state.reason === "at_last_phase"
       && state.phase === "day_end"
       && Number(state.openItemsInPhase || 0) === 0
@@ -411,6 +454,11 @@
 
     const calendar = getCalendar();
     const fromPhase = state.phase;
+    // A guest cannot silently teleport home at the ordinary day reset.
+    if (fromPhase === "day_end" && window.CivicationTravelState?.inspectHostOvernight?.()?.atHost
+        && !hostOvernightInFlight) {
+      return { advanced: false, reason: "host_overnight_choice_required" };
+    }
 
     // Den kanoniske kalenderen kan ikke hoppe over uferdige Min dag-valg.
     // Life Story gjør aldri kalender-, mail- eller ukes-tick selv.
@@ -443,7 +491,14 @@
     }
 
     const previousDay = getDayIndex();
-    calendar?.advancePhase?.();
+    // Authored no-job life decisions use the actual EventEngine elapsed time.
+    // Forward phases keep it monotonic when a required mail crosses an
+    // earlier nominal anchor; the next future anchor still defines rhythm.
+    if (fromPhase !== "day_end" && inspectStoryClock()) {
+      calendar?.advancePhase?.({ preserveElapsed: true });
+    } else {
+      calendar?.advancePhase?.();
+    }
     const toPhase = getCurrentPhase();
     // The actual day_end transition is the sole owner of weekly wallet
     // settlement. Boot can also retry safely; the wallet checkpoint prevents
@@ -504,10 +559,37 @@
     };
   }
 
+  // Optional, explicit game-only overnight choice. The existing day transition
+  // remains sole owner of calendar, Min dag, mail, weekly money and carryover.
+  let hostOvernightInFlight = false;
+  async function endDayAtSimulatedHost(visitId, {explicit = false} = {}) {
+    if (window.CIVICATION_SIMULATED_OVERNIGHT_PILOT !== true || !explicit) return { advanced: false, reason: "pilot_or_choice_required" };
+    if (hostOvernightInFlight || phaseAdvanceInFlight) return { advanced: false, reason: "advance_in_flight" };
+    hostOvernightInFlight = true;
+    const travel = window.CivicationTravelState;
+    try {
+      const prepared = travel?.prepareHostOvernight?.(visitId);
+      if (!prepared?.ok) return { advanced: false, reason: prepared?.reason || "host_overnight_not_verified" };
+      const result = await advancePhaseIfReady();
+      if (!result.advanced) {
+        travel.abortHostOvernight?.(visitId);
+        return result;
+      }
+      // Recoverable pending receipt remains if storage fails after the existing
+      // day owner advances. Never re-run/reset the day to repair travel state.
+      const completed = travel.completeHostOvernight(visitId);
+      return {...result, hostOvernight: completed};
+    } catch (error) {
+      travel?.abortHostOvernight?.(visitId);
+      throw error;
+    } finally { hostOvernightInFlight = false; }
+  }
+
   window.CivicationDayProgression = {
     inspect,
     canAdvancePhase,
     advancePhaseIfReady,
+    endDayAtSimulatedHost, inspectStoryClock, reachStoryClockPhase, finishSimulatedEvening,
     getCurrentPhaseItems,
     getCurrentPhaseBundle,
     getOpenItemsForPhase: (phase) => getPhaseItems(phase).filter(isOpenRow).map(summarizeRow),
@@ -518,4 +600,7 @@
     getDayEndSummary,
     isPreviouslyAnsweredInboxItem
   };
+  // Publish readiness after the actual phase owner is installed, not an
+  // inferred phase or a second clock. Earlier shell renders can now refresh.
+  try { window.dispatchEvent(new Event("civi:dayProgressionReady")); } catch {}
 })();

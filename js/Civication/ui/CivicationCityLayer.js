@@ -349,33 +349,58 @@
   let _model = null;
   let _figures = [];
   let rendering = false;
+  let renderAgain = false;
+  let socialPlaces = null;
+  let socialEnrichmentPromise = null;
+  let refreshSocialEnrichment = true;
   let _suppressNextAutoCaptureLocationId = null;
+
+  // The local, simulated phase nodes and friends must remain usable while
+  // the existing global place discovery runs. One coalesced enrichment.
+  function startSocialEnrichment(eng) {
+    if (!refreshSocialEnrichment || socialEnrichmentPromise ||
+        !document.body?.classList?.contains("civi-mapmode") ||
+        typeof eng.loadRealSocialPlacesForCity !== "function") return;
+    refreshSocialEnrichment = false;
+    socialEnrichmentPromise = Promise.resolve(eng.loadRealSocialPlacesForCity())
+      .then(rows => { socialPlaces = Array.isArray(rows) ? rows : []; })
+      .catch(() => { socialPlaces = []; })
+      .finally(() => { socialEnrichmentPromise = null; scheduleRender(); });
+  }
 
   async function render() {
     const eng = engine();
     const mh = markersHost();
     if (!eng || !mh) return;
-    if (rendering) return;
+    if (rendering) { renderAgain = true; return; }
     rendering = true;
-
     try {
-      _model = await eng.getCityModel();
+      const model = await eng.getCityModel(socialPlaces === null
+        ? { baseOnly: true } : { resolvedSocialPlaces: socialPlaces });
+      _model = model;
+      paintCityModel(eng, mh, model);
+      startSocialEnrichment(eng);
+      if (!model.baseOnly) void appendHistoryFigures(eng, mh, model);
     } catch (e) {
       console.warn("[CivicationCityLayer] kunne ikke bygge bymodell:", (e && e.message) || e);
+    } finally {
       rendering = false;
-      return;
+      if (renderAgain) { renderAgain = false; scheduleRender(); }
     }
+  }
 
-    const { phase, locations, friends } = _model;
+  function paintCityModel(eng, mh, model) {
+    const { phase, locations, friends } = model;
     // Del B: rendre den filtrerte listen (system-/spillnoder, venners hjem og
     // ekte sosiale steder; generiske sosiale fallback-noder skjules når konkrete
     // steder av samme type finnes). Full `locations` brukes fortsatt til oppslag.
     const renderLocations = _model.renderLocations || locations || [];
     mh.innerHTML = "";
+    _figures = [];
 
     // Spilleren er i aktiv fase og ser på byen -> lagre spillerens egen
     // fase-status for nettopp denne fasen (deterministisk standard for fasen).
-    capturePlayerSnapshot();
+    if (!model.baseOnly) capturePlayerSnapshot();
     renderSelfStatus();
 
     // 1) Stedsmarkører. Posisjon settes av refreshMarkerPositions() fra aktiv
@@ -406,7 +431,7 @@
     //    deterministisk skjermpiksel-offset som påføres ETTER projeksjon (i
     //    positionMarker), så flere venner på samme sted spres uten å miste
     //    kartankeret ved zoom/pan.
-    const visible = (friends || []).filter((row) => row.presence && row.presence.visibleOnMap);
+    const visible = (model.renderFriends || friends || []).filter((row) => row.presence && row.presence.visibleOnMap);
     const byLocation = {};
     visible.forEach((row) => {
       const id = String(row.presence.locationId || "");
@@ -434,15 +459,21 @@
       });
     });
 
-    // 3) Byens skikkelser – samlede History Go-personer som kulturelt nærvær
-    //    på kultur-/parkstedene i fritids-/kveldsfasene (CivicationHistoryFigures,
-    //    hybridmodellen). Ikke venner; egen markørtype og eget detaljkort.
-    try {
-      _figures = await window.CivicationHistoryFigures?.getFiguresForRender?.(_model) || [];
-    } catch (_e) {
-      _figures = [];
-    }
-    (_figures || []).forEach((row, index) => {
+    // Position actual local/resolved friend markers immediately. A separate
+    // historical-person discovery must never postpone their placement.
+    refreshMarkerPositions();
+    bindMapTransformEvents();
+  }
+
+  async function appendHistoryFigures(eng, mh, model) {
+    let rows = [];
+    try { rows = await window.CivicationHistoryFigures?.getFiguresForRender?.(model) || []; }
+    catch (_e) { rows = []; }
+    // Ignore a result if phase or DOM model was replaced meanwhile.
+    if (_model !== model || markersHost() !== mh) return;
+    _figures = rows;
+    const locations = model.locations || [];
+    rows.forEach((row, index) => {
       const loc = eng.locationById(locations, row.presence.locationId) || {};
       const marker = /** @type {HTMLButtonElement & { _civiLoc?: any, _civiOffset?: any }} */ (buildFigureMarker(row));
       marker._civiLoc = loc;
@@ -760,6 +791,14 @@
     if (!loc) return;
 
     markSelected('[data-place-id="' + cssEscape(placeId) + '"]');
+
+    // Known fictional household contact is not a visit or player location.
+    // A hidden phase snapshot never becomes a public friend marker.
+    const hostContactHtml = buildKnownSimulatedHostContactHtml(loc, _model);
+    if (hostContactHtml) {
+      showDetail(hostContactHtml);
+      return;
+    }
 
     // Ekte sosialt sted (fra CivicationSocialPlaceResolver) og generisk fallback
     // må avklares før auto-lagring: en kategoriinngang med konkrete steder skal
@@ -1081,8 +1120,86 @@
         actionBtn("invite", "Inviter") +
         actionBtn("profile", "Se profil", ' data-civi-goto-section="civiPeopleSection"') +
       "</div>" +
-      '<p class="civi-city-detail-feedback" data-friend-feedback hidden></p>'
+      '<p class="civi-city-detail-feedback" data-friend-feedback hidden></p>' + buildSimulatedHostVisitHtml(friend.id)
     );
+  }
+
+  function buildKnownSimulatedHostContactHtml(loc, model) {
+    if (window.CIVICATION_SIMULATED_OVERNIGHT_PILOT !== true ||
+        loc?.id !== "friend_home_demo_01" || loc.type !== "friend_home") return "";
+    const rows = Array.isArray(model?.friends) ? model.friends : [];
+    const oda = rows.find(r => r.friend?.id === "friend_demo_04")?.friend;
+    const mariam = rows.find(r => r.friend?.id === "friend_demo_01")?.friend;
+    if (oda?.avatar?.homeId !== loc.id || mariam?.avatar?.homeId !== loc.id) return "";
+    return '<div class="civi-city-detail-kicker">🏠 Simulert hjem · Kontakt</div>'
+      + '<h3>Oda og Mariam</h3><p>Dette er et kjent, fiktivt hjem i spillet. Kartet viser ikke hvem som er hjemme nå. Å åpne kontaktkortet flytter deg ikke.</p>'
+      + buildSimulatedHostVisitHtml(oda.id);
+  }
+
+  function buildSimulatedHostVisitHtml(friendId, feedback = "") {
+    if (window.CIVICATION_SIMULATED_OVERNIGHT_PILOT !== true || friendId !== "friend_demo_04") return "";
+    const clock = window.CivicationCalendar?.getClock?.();
+    const visit = window.CivicationFriendMessages?.getCurrentSimulatedHostVisit?.();
+    const atHost = window.CivicationTravelState?.inspectHostOvernight?.();
+    const button = (action, label) => '<button type="button" class="civi-btn" data-civi-host-visit="' + action + '">' + esc(label) + '</button>';
+    let content = "";
+    if (atHost?.atHost) {
+      content = '<p>Du er hos Oda og Mariam. Hvis du ønsker å bli over, velger du det ved dagslutt i innboksen. Du kan også gå videre mens dagen tillater det.</p>';
+    } else if (clock?.phase !== "evening") {
+      content = '<p>Du kan sende en forespørsel når kvelden begynner.</p>';
+    } else if (!visit) {
+      content = '<p>Send Oda en forespørsel om det passer å komme innom i kveld. Dette sier ikke hvor hun er nå. Hun deler hjem med Mariam, så begge må si ja.</p>' + button("request", "Spør om besøk i kveld");
+    } else if (visit.status === "requested") {
+      content = '<p>Forespørselen er sendt i denne fiktive samtalen.</p>' + button("reply", "Les svarene") + button("cancel", "Trekk forespørselen");
+    } else if (visit.status === "accepted") {
+      const labels = {friend_demo_04:"Oda", friend_demo_01:"Mariam"};
+      content = (visit.replies || []).map(r => '<p><strong>' + esc(labels[r.actorId] || "Venn") + ':</strong> ' + esc(r.text) + '</p>').join("")
+        + '<p>Du velger selv om du vil dra. Det er ingen forpliktelse til å bli over. Beregn tid til videre reise før midnatt.</p><div data-civi-host-visit-quote></div>'
+        + button("cancel", "Ikke i kveld");
+    } else {
+      content = '<p>Besøket er avlyst. Du kan fortsette kvelden som vanlig.</p>';
+    }
+    return '<section class="civi-city-detail-section" data-civi-host-visit-panel><h4>Kveldsbesøk hos Oda</h4>'
+      + '<p class="muted">Fiktive personer og samtykker i spillet. Hjemmet har ingen ekte adresse. Gangtid er et omtrentlig anslag for Grünerløkka.</p>'
+      + content + '<p role="status" data-civi-host-visit-feedback>' + esc(feedback) + '</p></section>';
+  }
+
+  function bindSimulatedHostVisit(detail) {
+    const panel = detail.querySelector("[data-civi-host-visit-panel]");
+    if (!panel || window.CIVICATION_SIMULATED_OVERNIGHT_PILOT !== true) return;
+    const messages = window.CivicationFriendMessages, travel = window.CivicationTravelState;
+    const visit = messages?.getCurrentSimulatedHostVisit?.();
+    let quote = null;
+    const quoteEl = panel.querySelector("[data-civi-host-visit-quote]");
+    if (quoteEl && visit?.status === "accepted") {
+      quote = travel?.previewSimulatedHostWalk?.(visit.visitId);
+      if (quote?.ok) {
+        const time = minute => String(Math.floor(minute / 60)).padStart(2,"0") + ":" + String(minute % 60).padStart(2,"0");
+        quoteEl.innerHTML = '<p><strong>Ca. ' + esc(Math.round(quote.distanceMeters / 100) / 10) + ' km · ' + esc(quote.durationMinutes) + ' min</strong><br>Fra ' + esc(quote.fromName) + ' kl. ' + esc(time(quote.departureMinute)) + ' · framme ca. ' + esc(time(quote.arrivalMinute)) + '</p>'
+          + '<button type="button" class="civi-btn primary" data-civi-host-visit="walk">Gå til Oda</button>';
+      } else {
+        quoteEl.innerHTML = '<p>Kan ikke gå dit nå. Kontroller startsted, gjenstående tid og avtaler på kartet.</p>';
+      }
+    }
+    panel.querySelectorAll("[data-civi-host-visit]").forEach(btn => btn.addEventListener("click", async e => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      panel.querySelectorAll("button").forEach(b => b.disabled = true);
+      let result = null;
+      const action = btn.getAttribute("data-civi-host-visit");
+      try {
+        if (action === "request") result = await messages.requestSimulatedHostVisit({explicit:true});
+        else if (action === "reply") result = messages.resolveSimulatedHostVisit(visit?.visitId);
+        else if (action === "cancel") result = messages.cancelSimulatedHostVisit(visit?.visitId);
+        else if (action === "walk" && quote?.ok) result = travel.confirmSimulatedHostWalk(visit?.visitId, quote);
+      } catch (_) {}
+      const message = result?.ok ? (action === "walk" ? "Du er framme hos Oda og Mariam." : action === "cancel" ? "Besøket er avlyst." : action === "reply" ? "Begge har svart." : "Forespørselen er sendt.") : "Handlingen kunne ikke fullføres. Se oppdatert status og prøv igjen.";
+      try { window.showToast?.(message); } catch (_) {}
+      // Never replace a different detail card opened while the request awaited data.
+      if (!panel.isConnected) return;
+      panel.outerHTML = buildSimulatedHostVisitHtml("friend_demo_04", message);
+      bindSimulatedHostVisit(detail);
+    }));
   }
 
   function row2(label, value) {
@@ -1164,6 +1281,7 @@
   // Detalj-handlinger
   // ---------------------------------------------------------------------------
   function bindDetailActions(detail) {
+    bindSimulatedHostVisit(detail);
     detail.querySelectorAll("[data-civi-goto-section]").forEach((btn) => {
       btn.addEventListener("click", function (e) {
         e.preventDefault();
@@ -1473,13 +1591,19 @@
     init();
   }
 
-  ["civi:booted", "civi:dataReady", "civi:dayPhaseChanged", "civi:homeChanged", "updateProfile"]
+  ["civi:booted", "civi:dayPhaseChanged", "civi:homeChanged", "updateProfile"]
     .forEach((ev) => window.addEventListener(ev, scheduleRender));
+
+  window.addEventListener("civi:dataReady", () => {
+    if (!socialEnrichmentPromise) refreshSocialEnrichment = true;
+    scheduleRender();
+  });
 
   // Tegn på nytt (og lukk evt. detalj) når kartmodus åpnes/lukkes.
   document.getElementById("btnCiviMap")?.addEventListener("click", function () {
     setTimeout(function () {
       if (!document.body.classList.contains("civi-mapmode")) closeDetail();
+      else if (!socialEnrichmentPromise) refreshSocialEnrichment = true;
       scheduleRender();
     }, 30);
   });
@@ -1489,7 +1613,7 @@
     scheduleRender,
     openPlaceDetail,
     openFriendDetail,
-    buildFriendDetailHtml,
+    buildFriendDetailHtml, buildSimulatedHostVisitHtml, buildKnownSimulatedHostContactHtml, bindSimulatedHostVisit,
     buildLiveRelationshipHtml,
     buildPlaceEncountersHtml,
     handleSocialEncounterAction,
