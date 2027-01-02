@@ -69,7 +69,7 @@
         desc: norm(person.desc),
         placeId: norm(person.placeId),
         year: Number.isFinite(Number(person.year)) ? Number(person.year) : null,
-        image: norm(person.cardImage || person.image)
+        image: person.imageMeta?.adjacentCredit === true || person.imageMeta?.preserveFullImage === true ? "" : norm(person.cardImage || person.image)
       },
       presence: {
         locationId: norm(loc.id),

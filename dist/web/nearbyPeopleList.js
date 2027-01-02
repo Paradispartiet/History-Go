@@ -84,7 +84,7 @@
     }
   }
   function render() {
-    var _a;
+    var _a, _b, _c;
     const listEl = document.getElementById("leftPeopleList");
     if (!listEl) return;
     const people = Array.isArray(win.PEOPLE) ? win.PEOPLE : [];
@@ -128,7 +128,7 @@
       return String(a.person.name || "").localeCompare(String(b.person.name || ""), "nb");
     });
     for (const { person, isVisited, dist } of decorated) {
-      const image = person.cardImage || person.image || "";
+      const image = ((_b = person.imageMeta) == null ? void 0 : _b.adjacentCredit) === true || ((_c = person.imageMeta) == null ? void 0 : _c.preserveFullImage) === true ? "" : person.cardImage || person.image || "";
       const distText = Number.isFinite(dist) ? `${Math.round(dist)} m` : "";
       const item = document.createElement("div");
       item.className = `nearby-item${isVisited ? " is-visited" : ""}`;

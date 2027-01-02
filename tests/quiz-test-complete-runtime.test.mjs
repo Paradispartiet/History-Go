@@ -5,13 +5,15 @@ import vm from "node:vm";
 
 const QUIZ_SCRIPT = fs.readFileSync("js/quizzes.js", "utf8");
 
-function createHarness({ testMode = true, answers = [0, 1] } = {}) {
+function createHarness({ testMode = true, answers = [0, 1], person = null, legacy = false } = {}) {
+  const targetId = person?.id || "place1";
   const storage = new Map();
   const scheduled = new Map();
   const awarded = [];
   const unlocks = [];
   const notifications = [];
   const events = [];
+  const eventDetails = [];
   let nextTimer = 0;
 
   const element = () => ({
@@ -49,8 +51,8 @@ function createHarness({ testMode = true, answers = [0, 1] } = {}) {
     addEventListener() {}
   };
   const questions = [
-    { categoryId: "by", targetId: "place1", quiz_id: "first", question: "Første?", options: ["Ja", "Nei"], answerIndex: answers[0], core_concepts: ["first"] },
-    { categoryId: "by", targetId: "place1", quiz_id: "second", question: "Andre?", options: ["Nei", "Ja"], answerIndex: answers[1], core_concepts: ["second"] }
+    { categoryId: "by", targetId, quiz_id: "first", question: "Første?", options: ["Ja", "Nei"], answerIndex: answers[0], core_concepts: ["first"] },
+    { categoryId: "by", targetId, quiz_id: "second", question: "Andre?", options: ["Nei", "Ja"], answerIndex: answers[1], core_concepts: ["second"] }
   ];
   const window = {
     DEBUG: false,
@@ -60,7 +62,7 @@ function createHarness({ testMode = true, answers = [0, 1] } = {}) {
     },
     HGUnlocks: { recordFromQuiz: ({ quizId }) => unlocks.push(quizId) },
     addEventListener() {},
-    dispatchEvent: (event) => events.push(event.type)
+    dispatchEvent: (event) => { events.push(event.type); eventDetails.push(event); }
   };
   const localStorage = {
     getItem: (key) => storage.get(key) ?? null,
@@ -70,8 +72,8 @@ function createHarness({ testMode = true, answers = [0, 1] } = {}) {
   const fetch = async (url) => ({
     ok: true,
     json: async () => String(url).includes("manifest.json")
-      ? { files: [], sets: [{ targetId: "place1", file: "mock-sets.json", set_id: "set1", order: 1 }] }
-      : { sets: [{ set_id: "set1", questions }] }
+      ? (legacy ? { files: ["legacy.json"], sets: [] } : { files: [], sets: [{ targetId, file: "mock-sets.json", set_id: "set1", order: 1 }] })
+      : (legacy ? questions : { sets: [{ set_id: "set1", questions }] })
   });
   class CustomEvent {
     constructor(type, options) {
@@ -97,19 +99,20 @@ function createHarness({ testMode = true, answers = [0, 1] } = {}) {
   };
   vm.runInNewContext(QUIZ_SCRIPT, context);
   window.QuizEngine.init({
-    getPlaceById: (id) => ({ id, name: "Teststed" }),
-    getPersonById: () => null,
+    getPlaceById: (id) => person ? null : ({ id, name: "Teststed" }),
+    getPersonById: () => person,
     getVisited: () => ({ place1: true }),
     isTestMode: () => testMode,
     showToast: (message) => notifications.push(message),
     showRewardPlace: (place) => awarded.push(place.id),
+    showRewardPerson: (person) => awarded.push(person.id),
     dispatchProfileUpdate() {}
   });
 
   return {
     window, elements, choices, storage, scheduled,
-    awarded, unlocks, events, notifications,
-    start: () => window.QuizEngine.start("place1")
+    awarded, unlocks, events, eventDetails, notifications,
+    start: () => window.QuizEngine.start(targetId)
   };
 }
 
@@ -168,3 +171,30 @@ test("test completion refuses an invalid answer key without completing", async (
   assert.equal(h.unlocks.length, 0);
   assert.match(h.notifications.join(" "), /mangler gyldig fasit/);
 });
+
+for (const legacy of [false, true]) {
+  test(`person rewards and learning rows preserve identity but not uncaptioned sensitive photo URLs (${legacy ? "legacy" : "set"})`, async () => {
+    const fixtures = [
+      { id: "credit", name: "Kreditering", image: "credit-original.jpg", cardImage: "credit-card.jpg", imageMeta: { adjacentCredit: true }, expected: "" },
+      { id: "watermark", name: "Vannmerket", image: "full-original.jpg", cardImage: "padded.png", imageMeta: { preserveFullImage: true }, expected: "" },
+      { id: "ordinary", name: "Vanlig", image: "ordinary.jpg", cardImage: "ordinary-card.jpg", expected: "ordinary.jpg" }
+    ];
+    for (const person of fixtures) {
+      const h = createHarness({ person, legacy });
+      await h.start();
+      assert.equal(typeof h.elements.get("quizTestComplete").onclick, "function");
+      h.elements.get("quizTestComplete").onclick();
+      const rows = JSON.parse(h.storage.get("hg_learning_log_v1"));
+      const completed = rows.find(row => row.type === (legacy ? "quiz_perfect" : "quiz_set_complete"));
+      assert.ok(completed);
+      assert.ok(completed.name.includes(person.name));
+      assert.equal(completed.image, person.expected);
+      const unlock = h.eventDetails.find(event => event.type === "hg:target-unlock")?.detail;
+      assert.ok(unlock);
+      assert.equal(unlock.id, person.id);
+      assert.equal(unlock.name, person.name);
+      assert.equal(unlock.image, person.expected ? person.cardImage : "");
+      assert.deepEqual(h.awarded, [person.id]);
+    }
+  });
+}

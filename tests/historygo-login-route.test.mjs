@@ -64,7 +64,7 @@ test('explicit AHA management link uses canonical reachable site; script URLs re
   assert.equal(f.window.HistoryGoAHAAuth.appUrl, 'https://echonetaha.github.io/AHA-EchoNet/');
   assert.match(loginHtml, /href="https:\/\/echonetaha\.github\.io\/AHA-EchoNet\/\?auth=login&amp;source=historygo"/);
   assert.match(profileHtml, /src="js\/aha\.js\?v=20261225-login-route1"/);
-  assert.match(profileHtml, /src="js\/profile\.js\?v=20261225-login-route1"/);
+  assert.match(profileHtml, /src="js\/profile\.js\?v=20261225-login-route1-20270102-portrait-rights1"/);
   assert.match(loginHtml, /src="js\/aha\.js\?v=20261225-login-route1"/);
   assert.doesNotMatch(bridge + profile + loginHtml, /paradispartiet\.github\.io\/AHA-EchoNet/);
 });

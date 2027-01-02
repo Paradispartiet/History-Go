@@ -76,7 +76,7 @@
     // popup/direct-tab dependencies before patching the public entry points.
     ensureScript("dist/web/place-unified-surface.js?v=20261216-sources-popup2-details-pt2-media-pt1-remount1-place-label-v922-source-figure-v984-map-credit1");
     ensureScript("js/ui/nature-detailed-map.js?v=20261229-fossveien-river-v11");
-    ensureScript("js/ui/place-rounds-visual-collections.js?v=20261225-criciuma-20270102-people-credit1-details-pt2-nature-pt-v1077-fossveien-river-v11");
+    ensureScript("js/ui/place-rounds-visual-collections.js?v=20261225-criciuma-20270102-people-credit1-20270102-portrait-rights1-details-pt2-nature-pt-v1077-fossveien-river-v11");
     ensureScript("js/ui/micro-place-card.js");
     ensureScript("js/ui/place-collection-knowledge-routing.js");
     ensureStylesheet("css/place-rounds-fill-layout.css");

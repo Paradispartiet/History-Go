@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadAhaMusicBridge", () => loadScriptOnce("js/integrations/aha-music.js"));
     await safeRun("loadNearbyPlaceSelector", () => loadScriptOnce("dist/web/nearbyPlaceSelector.js"));
     await safeRun("loadNearbyPlacesList", () => loadScriptOnce("dist/web/nearbyPlacesList.js?v=20261127-mobile1"));
-    await safeRun("loadNearbyPeopleList", () => loadScriptOnce("dist/web/nearbyPeopleList.js"));
+    await safeRun("loadNearbyPeopleList", () => loadScriptOnce("dist/web/nearbyPeopleList.js?v=20270102-portrait-rights1"));
     await safeRun("loadLists", () => loadScriptOnce("js/ui/lists.js"));
     await safeRun("loadEventsRuntime", () => loadScriptOnce("js/events/events_loader.js?v=20261225-unified-area-v14"));
 
@@ -126,15 +126,15 @@ document.addEventListener("DOMContentLoaded", async () => {
       safeRun("loadPeoplePortraits", () => loadScriptOnce("js/data/people-portraits.js?v=20261212-people-portraits17")),
       safeRun("loadPlaceOpenLoader", () => loadScriptOnce("js/data/place-open-loader.js?v=20261229-lisboa-display-coordinate-v1-lambertseter-display-v1"))
     ]);
-    await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js?v=20261230-people-directory3"));
+    await safeRun("loadPopupUtils", () => loadScriptOnce("js/ui/popup-utils.js?v=20261230-people-directory3-20270102-portrait-rights1"));
     // Leksikon-hubben rendrer Wonderkammer-rader med data-wonderkammer-entry;
     // entry-handleren må derfor være lastet før brukeren kan klikke dem.
     await safeRun("loadWonderkammerEntry", () => loadScriptOnce("js/ui/wonderkammer-entry.js"));
-    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1-20261230-aha-notes1-diagrams-pt1-20270102-people-credit1-details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044-muzoo-v1077"));
+    await safeRun("loadPlaceCard", () => loadScriptOnce("js/ui/place-card.js?v=20261114-badge-rim-class1-20261214-badge-identity1-20261230-aha-notes1-diagrams-pt1-20270102-people-credit1-20270102-portrait-rights1-details-pt1-tasks-pt1-place-label-v922-criciuma-header-pt-v1044-muzoo-v1077"));
     await safeRun("loadPlaceCardReader", () => loadScriptOnce("js/ui/place-card-reader.js?v=20261102-visible-layout6"));
     await safeRun("loadPlaceOnsiteSurface", () => loadScriptOnce("js/ui/place-onsite-surface.js?v=20261225-unified-area-v14-place-label-v922"));
     await safeRun("loadMicroPlaceCard", () => loadScriptOnce("js/ui/micro-place-card.js"));
-    await safeRun("loadPlacePopupV2", () => loadScriptOnce("js/ui/place-popup-v2.js"));
+    await safeRun("loadPlacePopupV2", () => loadScriptOnce("js/ui/place-popup-v2.js?v=20270102-portrait-rights1"));
     await safeRun("loadPlacePopupTabs", () => loadScriptOnce("js/ui/place-popup-tabs.js?v=20261225-criciuma-details-pt2-media-pt1-source-figure-v984"));
 
     // Leksikon-runtime: leksikon_loader.js definerer window.HGLeksikon og patcher
@@ -157,8 +157,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     // window.openPlaceCard, og før brukeren rekker å åpne et sted.
     await safeRun("loadEpokerRuntime", () => loadScriptOnce("js/epoker-runtime.js"));
     await safeRun("loadTimeResolver", () => loadScriptOnce("js/time-resolver.js"));
-    await safeRun("loadPlaceCardEpoke", () => loadScriptOnce("js/ui/place-card-epoke.js?v=20261226-place-label-v922-criciuma-header-pt-v1044"));
-    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6-20270102-people-credit1-details-pt3-remount1-place-label-v922-source-figure-v984-map-credit1-muzoo-v1077-fossveien-river-v11"));
+    await safeRun("loadPlaceCardEpoke", () => loadScriptOnce("js/ui/place-card-epoke.js?v=20261226-20270102-portrait-rights1-place-label-v922-criciuma-header-pt-v1044"));
+    await safeRun("loadPlaceCardStatusSurface", () => loadScriptOnce("js/ui/place-card-status-surface.js?v=20261102-visible-layout6-20270102-people-credit1-20270102-portrait-rights1-details-pt3-remount1-place-label-v922-source-figure-v984-map-credit1-muzoo-v1077-fossveien-river-v11"));
 
     await safeRun("LayerManager.init", () => window.LayerManager?.init?.());
     await safeRun("bottomSheetController.init", () => window.bottomSheetController?.init?.());
@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
       }
     });
-    await safeRun("loadMiniProfile", () => loadScriptOnce("js/ui/mini-profile.js"));
+    await safeRun("loadMiniProfile", () => loadScriptOnce("js/ui/mini-profile.js?v=20270102-portrait-rights1"));
 
     await safeRun("initMiniProfile", window.initMiniProfile);
     await safeRun("wireMiniProfileLinks", window.wireMiniProfileLinks);
@@ -263,7 +263,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     await safeRun("loadHGDebates", () => loadScriptOnce("js/hgDebates.js"));
     await safeRun("loadHGReads", () => loadScriptOnce("js/hgReads.js"));
     await safeRun("loadQuizAnswerShuffle", () => loadScriptOnce("js/quiz/answer-shuffle.js"));
-    await safeRun("loadQuizzes", () => loadScriptOnce("js/quizzes.js?v=20261214-quiz-target1"));
+    await safeRun("loadQuizzes", () => loadScriptOnce("js/quizzes.js?v=20261214-quiz-target1-20270102-portrait-rights1"));
 
     // QuizEngine må bindes til det ekte app-API-et (window.PLACES) FØR routeren
     // kan route til #/quiz; ellers bruker QuizEngine fortsatt default null-API

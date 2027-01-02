@@ -2071,12 +2071,13 @@ window.HG_SocialDemoAdapter?.attachToPlaceCard?.(peopleEl || card, place);
 // People-previewet velger første bildeklare person uten å filtrere popupinnholdet.
 if (peopleIcon) {
   let p0 = persons?.find(person => person?.cardImage || person?.imageCard || person?.image) || persons?.[0];
-  if (p0?.imageMeta?.adjacentCredit === true) {
-    p0 = persons?.find(person => person?.imageMeta?.adjacentCredit !== true && (person?.cardImage || person?.imageCard || person?.image)) || p0;
+  const needsContext = person => person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true;
+  if (needsContext(p0)) {
+    p0 = persons?.find(person => !needsContext(person) && (person?.cardImage || person?.imageCard || person?.image)) || p0;
   }
-  // The compact corner has no caption geometry. A rights-sensitive portrait
-  // remains in the readable People row and contextual illustration instead.
-  const previewImage = p0?.imageMeta?.adjacentCredit === true ? "" : p0?.cardImage || p0?.imageCard || p0?.image || "";
+  // The compact corner has neither caption geometry nor full-image framing.
+  // A protected portrait remains available in the contextual People surface.
+  const previewImage = needsContext(p0) ? "" : p0?.cardImage || p0?.imageCard || p0?.image || "";
   const isIllustration = Boolean(previewImage) && (p0?.imageMeta?.assetKind === "illustration" || p0?.imageKind === "illustration" || p0?.imageMeta?.mediaType === "editorial_illustration" || p0?.imageMeta?.source === "history_go_editorial_illustration");
   const previewAlt = isIllustration ? `Illustrasjon av ${p0?.name || "person"}` : (p0?.name || "");
   setRoundPreview(peopleIcon, previewImage, previewAlt, "👥", persons.length);

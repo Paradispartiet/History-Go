@@ -343,11 +343,13 @@ test("legacy compact People selector retains ordinary first-image order and a ne
   try {
     const w=dom.window;
     const credited={name:"A",cardImage:"a.jpg",imageMeta:{adjacentCredit:true}};
+    const uncropped={name:"D",cardImage:"d.jpg",imageMeta:{preserveFullImage:true}};
     const ordinary={name:"B",image:"b.jpg"};
     const noImage={name:"C"};
     for (const [persons,expected] of [
       [[credited,ordinary],"b.jpg"],[[credited,noImage],""],
-      [[noImage,ordinary],"b.jpg"],[[ordinary,credited],"b.jpg"],[[noImage],""]
+      [[noImage,ordinary],"b.jpg"],[[ordinary,credited],"b.jpg"],[[noImage],""],
+      [[uncropped,ordinary],"b.jpg"],[[uncropped,noImage],""],[[credited,uncropped,ordinary],"b.jpg"],[[ordinary,uncropped],"b.jpg"],[[uncropped],""]
     ]) {
       w.persons=persons;w.peopleIcon={};
       let preview=null;w.setRoundPreview=(icon,image)=>{preview=image;};

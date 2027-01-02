@@ -37,6 +37,12 @@
     );
   }
 
+  // Learning logs and unlock events have captionless image consumers.
+  // Keep actual quiz progress and person identity, never the restricted URL.
+  function quizPortraitRequiresContext(person) {
+    return person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true;
+  }
+
   function esc(value) {
     return String(value ?? "")
       .replace(/&/g, "&amp;")
@@ -1189,7 +1195,7 @@ if (setList.length) {
       const displayName = [person ? person.name : (place ? place.name : tt("ui.quiz.title", "Quiz")), setName || setIndexLabel]
         .filter(Boolean)
         .join(" — ");
-      const image = s(place?.image || person?.image || "");
+      const image = s(place?.image || (quizPortraitRequiresContext(person) ? "" : person?.image) || "");
 
       if (firstCompletion && categoryId) {
        incrementMeritPoints(categoryId, 1);
@@ -1240,7 +1246,7 @@ if (setList.length) {
               window.dispatchEvent(new CustomEvent("hg:target-unlock", { detail: {
                 kind: "person", id: person.id,
                 name: person.name,
-                image: person.cardImage || person.image || "",
+                image: quizPortraitRequiresContext(person) ? "" : person.cardImage || person.image || "",
                 quizId: tid,
                 categoryId
               }}));
@@ -1348,7 +1354,7 @@ if (perfect) {
 
   const ca = Array.isArray(meta?.correctAnswers) ? meta.correctAnswers : [];
   const displayName = person ? person.name : (place ? place.name : tt("ui.quiz.title", "Quiz"));
-  const image = s(place?.image || person?.image || "");
+  const image = s(place?.image || (quizPortraitRequiresContext(person) ? "" : person?.image) || "");
 
             appendLearningEvent({
               schema: HG_LEARNING_SCHEMA,
@@ -1400,7 +1406,7 @@ if (perfect) {
                window.dispatchEvent(new CustomEvent("hg:target-unlock", { detail: {
                  kind: "person", id: person.id,
                  name: person.name,
-                 image: person.cardImage || person.image || "",
+                 image: quizPortraitRequiresContext(person) ? "" : person.cardImage || person.image || "",
                  quizId: tid,
                  categoryId
                }}));
