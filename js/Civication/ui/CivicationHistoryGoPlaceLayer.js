@@ -25,6 +25,7 @@
   let _lastRenderedBucket = null;
   let _placeMenu = null;
   let _activeMenuPlace = null;
+  let _activeTravelQuote = null;
   let _menuReturnFocus = null;
   let _peopleRequestToken = 0;
 
@@ -316,11 +317,19 @@
     window.location.href = `index.html#/place/${encodeURIComponent(placeId)}`;
   }
 
+  function getCatalogPlace(placeId) {
+    const id = String(placeId || "");
+    const loaded = (_places || []).find(place => String(place.id) === id);
+    if (loaded) return loaded;
+    const globalPlace = Array.isArray(window.PLACES) && window.PLACES.find(place => String(place?.id) === id);
+    return globalPlace ? normalize(globalPlace) : null;
+  }
+
   function placeFromInput(placeOrId) {
     if (placeOrId == null) return null;
     if (typeof placeOrId === "string" || typeof placeOrId === "number") {
       const id = String(placeOrId);
-      return (_places || []).find((place) => String(place.id) === id) || { id, name: id, category: "Sted", raw: {} };
+      return getCatalogPlace(id) || { id, name: id, category: "Sted", raw: {} };
     }
 
     const raw = placeOrId.raw && typeof placeOrId.raw === "object" ? placeOrId.raw : placeOrId;
@@ -471,9 +480,63 @@
       detail: { placeId: place.id, place, source: "CivicationHistoryGoPlaceLayer" }
     }));
     if (_placeMenu) {
-      _placeMenu.feedback.textContent = "Mål satt: " + (place.name || place.id);
+      _placeMenu.feedback.textContent = "Mål satt: " + (place.name || place.id) + ". Reisen er ikke startet.";
       _placeMenu.feedback.hidden = false;
     }
+  }
+
+  function walkClockLabel(minute) {
+    return Number.isInteger(minute) && minute >= 0 && minute < 1440
+      ? String(Math.floor(minute / 60)).padStart(2, "0") + ":" + String(minute % 60).padStart(2, "0") : "";
+  }
+
+  function walkDescription(quote) {
+    if (!Number.isInteger(quote?.durationMinutes) || !Number.isInteger(quote?.distanceMeters)) return "";
+    const distance = quote.distanceMeters < 1000 ? `${quote.distanceMeters} m`
+      : `${(quote.distanceMeters / 1000).toLocaleString("nb-NO", {maximumFractionDigits:1})} km`;
+    const kind = quote.estimateMethod === "verified_walking_route_v1" ? "Gangrute" : "Gangestimat";
+    const method = quote.estimateMethod === "verified_walking_route_v1" ? " · rutedata"
+      : " · omvei beregnet, ikke en veibeskrivelse";
+    const arrival = walkClockLabel(quote.arrivalMinute);
+    return `${kind}: ca. ${distance}, ${quote.durationMinutes} min${arrival ? ", framme ca. kl. " + arrival : ""}${method}.`;
+  }
+
+  function refreshTravelChoice(place, prefix = "") {
+    const menu = ensurePlaceMenu();
+    const button = menu.root.querySelector('[data-place-action="travel"]');
+    const quote = window.CivicationTravelState?.previewMapWalk?.(place.id) || null;
+    _activeTravelQuote = quote;
+    button.disabled = quote?.reason === "already_here" || quote?.reason === "active_trip";
+    button.textContent = quote?.ok ? `Gå dit · ca. ${quote.durationMinutes} min`
+      : quote?.reason === "already_here" ? "Du er her"
+      : quote?.reason === "active_trip" ? "Reise pågår" : "Sett reisemål";
+    const reasons = {
+      clock_unavailable: "Spillklokka er ikke klar. Du kan sette et reisemål.",
+      origin_unverified: "Startsted er ikke registrert for denne dagen. Du kan sette et reisemål, men reisen er ikke gjennomført.",
+      coordinates_unverified: "Sikre koordinater mangler. Du kan sette et reisemål, men reisetid kan ikke beregnes.",
+      phase_boundary: "Reisen får ikke plass i dagens fase. Sett reisemål og fortsett når det er tid.",
+      appointment_conflict: "Reisen kan komme i konflikt med en påkrevd handling eller avtale i dagens plan.",
+      appointment_unavailable: "Dagens avtaler kunne ikke kontrolleres. Du kan sette et reisemål.",
+      work_shift: "Arbeidsskiftet er fortsatt åpent. Du kan sette et reisemål.",
+      active_trip: "En annen reise er allerede påbegynt.",
+      already_here: "Du er allerede framme."
+    };
+    const detail = [prefix, walkDescription(quote), reasons[quote?.reason]].filter(Boolean).join(" ");
+    menu.feedback.textContent = detail;
+    menu.feedback.hidden = !detail;
+  }
+
+  function confirmTravelChoice(place, quote) {
+    const result = window.CivicationTravelState?.confirmMapWalk?.(place.id, quote);
+    if (!result?.ok) {
+      refreshTravelChoice(place, result?.reason === "stale_quote" ? "Spillklokka eller ruten har endret seg. Velg på nytt."
+        : result?.reason === "storage_failed" ? "Reisen kunne ikke lagres. Spillklokka ble tilbakeført."
+        : result?.reason === "rollback_failed" ? "Reisen kunne ikke lagres. Kontroller spillklokka før du fortsetter." : "Reisen ble ikke gjennomført.");
+      return;
+    }
+    const feedback = `Du er framme ved ${place.name || place.id} kl. ${walkClockLabel(result.arrivalMinute)}. ${result.durationMinutes} minutter gikk.`;
+    refreshTravelChoice(place, feedback);
+    window.showToast?.(feedback);
   }
 
   function closePlaceMenu() {
@@ -481,6 +544,7 @@
     _peopleRequestToken += 1;
     _placeMenu.root.hidden = true;
     _activeMenuPlace = null;
+    _activeTravelQuote = null;
     if (_menuReturnFocus && typeof _menuReturnFocus.focus === "function") _menuReturnFocus.focus();
     _menuReturnFocus = null;
   }
@@ -526,7 +590,9 @@
       if (_activeMenuPlace) visitHistoryGoPlace(_activeMenuPlace.id);
     });
     root.querySelector('[data-place-action="travel"]').addEventListener("click", () => {
-      if (_activeMenuPlace) handleTravelToPlace(_activeMenuPlace);
+      if (!_activeMenuPlace) return;
+      if (_activeTravelQuote?.ok) confirmTravelChoice(_activeMenuPlace, _activeTravelQuote);
+      else if (!["already_here", "active_trip"].includes(_activeTravelQuote?.reason)) handleTravelToPlace(_activeMenuPlace);
     });
     root.querySelector('[data-place-action="activities"]').addEventListener("click", () => {
       if (!_activeMenuPlace) return;
@@ -562,6 +628,7 @@
     menu.activities.hidden = true;
     menu.activities.innerHTML = "";
     menu.root.hidden = false;
+    refreshTravelChoice(place);
     menu.firstAction.focus();
   }
 
@@ -748,6 +815,7 @@
   window.CivicationHistoryGoPlaceLayer = {
     render: scheduleRender,
     getPlaces: () => _places,
+    getCatalogPlace,
     openPlaceMenu,
     closePlaceMenu,
     visitHistoryGoPlace,
