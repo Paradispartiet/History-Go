@@ -60,7 +60,21 @@
     if (privateHomeHost && !privateHomeHost.contains(document.activeElement)) {
       privateHomeHost.replaceChildren();
       make("p", "Hvis du vil bruke hjemmet som startsted, kan du oppgi spillhjemmets koordinater her. Du trenger ikke skrive din virkelige privatadresse. Posisjonen lagres i din personlige ruteprofil og kan følge kontoskylagringen; ingen GPS-sporing.", privateHomeHost).className = "muted";
-      locationForm(privateHomeHost, "Hjem", api.getHome(), raw => api.setHome(raw), false);
+      const notice = make("p", "", privateHomeHost);
+      notice.className = "muted";
+      function updateHomeNotice() {
+        const state = api.getGameHomeStatus?.();
+        notice.textContent = state === "reconfirm"
+          ? "Hjemmeposisjonen er ikke bekreftet for boligen du bor i nå. Se over koordinatene og lagre hjemmet på nytt før du går hjemmefra."
+          : state === "unoccupied" ? "Velg nabolag og lagre hjemmeposisjonen på nytt før du går hjemmefra." : "";
+        notice.hidden = !notice.textContent;
+      }
+      updateHomeNotice();
+      locationForm(privateHomeHost, "Hjem", api.getHome(), raw => {
+        const saved = api.setHome(raw, { bindGameHome: true });
+        updateHomeNotice();
+        return saved;
+      }, false);
     }
     if (!host) return;
     if (host.contains(document.activeElement)) return;
