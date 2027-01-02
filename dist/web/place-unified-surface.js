@@ -1126,7 +1126,7 @@
     return renderSourceView(sourcePresentation(place), articles);
   }
   function renderSourceView(place, articles = []) {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u;
+    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p, _q, _r, _s, _t, _u, _v;
     const imageCredits = renderPlaceImageCredits(place);
     const sourceProfile = (place == null ? void 0 : place.source_summary) && typeof place.source_summary === "object" ? place.source_summary : (place == null ? void 0 : place.sourceSummary) || {};
     const comparisonSources = strings3(((_a = place == null ? void 0 : place.for_na) == null ? void 0 : _a.sources) || ((_b = place == null ? void 0 : place.for_na) == null ? void 0 : _b.kilder) || ((_c = place == null ? void 0 : place.for_na) == null ? void 0 : _c.source));
@@ -1147,10 +1147,12 @@
       text10(((_e = (_d = place == null ? void 0 : place.for_na) == null ? void 0 : _d.beforeImageMeta) == null ? void 0 : _e.sourcePage) || ((_g = (_f = place == null ? void 0 : place.for_na) == null ? void 0 : _f.beforeImageMeta) == null ? void 0 : _g.sourceUrl) || ((_i = (_h = place == null ? void 0 : place.for_na) == null ? void 0 : _h.before_image_meta) == null ? void 0 : _i.sourcePage) || ((_k = (_j = place == null ? void 0 : place.for_na) == null ? void 0 : _j.before_image_meta) == null ? void 0 : _k.sourceUrl)),
       text10(((_m = (_l = place == null ? void 0 : place.for_na) == null ? void 0 : _l.nowImageMeta) == null ? void 0 : _m.sourcePage) || ((_o = (_n = place == null ? void 0 : place.for_na) == null ? void 0 : _n.nowImageMeta) == null ? void 0 : _o.sourceUrl) || ((_q = (_p = place == null ? void 0 : place.for_na) == null ? void 0 : _p.now_image_meta) == null ? void 0 : _q.sourcePage) || ((_s = (_r = place == null ? void 0 : place.for_na) == null ? void 0 : _r.now_image_meta) == null ? void 0 : _s.sourceUrl))
     ].map((url) => ({ type: "image_source", label: "Bilde- og sammenligningskilde", url: safeHttpsUrl4(url) }));
-    const links = uniqueBy2([...configuredLinks, ...beforeAfterLinks].filter((link) => link.url), (link) => link.url);
+    const snlUrl = safeHttpsUrl4((_t = runtime10.HGPlaceSnlLinks) == null ? void 0 : _t.get(text10(place.id)));
+    const snlLinks = snlUrl ? [{ type: "source", label: "Store norske leksikon", url: snlUrl }] : [];
+    const links = uniqueBy2([...configuredLinks, ...beforeAfterLinks, ...snlLinks].filter((link) => link.url), (link) => link.url);
     const photos = links.filter((link) => link.type === "image_source" && link.previewImage && link.credit && sourcePhotoLicenses.has(link.license));
     const illustrations = links.filter(editorialSource);
-    const portuguese = ((_u = (_t = runtime10.HG_I18N) == null ? void 0 : _t.getLang) == null ? void 0 : _u.call(_t)) === "pt";
+    const portuguese = ((_v = (_u = runtime10.HG_I18N) == null ? void 0 : _u.getLang) == null ? void 0 : _v.call(_u)) === "pt";
     const figureLabel = (nb, pt) => portuguese ? pt : nb;
     return `
     <section class="hg-section hg-place-sources-section pc-sheet-canonical-sources" data-hg-place-sheet-owner="sources">

@@ -6,6 +6,7 @@ import vm from 'node:vm';
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
 const window = { addEventListener() {} };
 vm.runInNewContext(read('js/ui/personal-collection-v1.js'), { window, document: {readyState:'loading',addEventListener(){}}, URLSearchParams });
+vm.runInNewContext(read('js/place-snl-links.js'), {window});
 const api = window.HGPersonalCollectionV1;
 const defs = api.getCollectorDefinitions();
 const places = JSON.parse(read('data/places/places_index.json'));
@@ -58,6 +59,108 @@ test('national stave church target is 28, even before all places exist in runtim
   assert.ok(def.pendingEntries.some(row=>row.name==='Urnes stavkirke'));
   assert.equal(rows('stavkirker').length,17+def.pendingEntries.filter(row=>places.some(p=>p.id===row.id)).length);
   assert.match(def.source,/riksantikvaren\.no/);
+});
+test('all 28 stave churches have an explicit SNL link before and after activation',()=>{
+  const def=find('stavkirker'), get=window.HGPlaceSnlLinks.get;
+  const ids=[...def.ids,...def.pendingEntries.map(row=>row.id)];
+  assert.equal(new Set(ids.map(get)).size,28);
+  for(const id of ids) assert.match(get(id),/^https:\/\/snl\.no\//);
+  for(const entry of def.pendingEntries) assert.equal(get(entry.id),entry.source);
+  assert.equal(get('garmo_stavkirke_maihaugen'),'https://snl.no/Garmo_stavkirke');
+  assert.equal(get('gol_stavkirke_bygdoy'),'https://snl.no/Gol_stavkirke');
+  assert.equal(get('akerselva'),'https://snl.no/Akerselva');
+  assert.equal(get('vang_stavkirke_tomta_valdres'),null);
+  assert.equal(get('__proto__'),null);
+});
+test('verified SNL batch 2 resolves canonical places and keeps both surface loaders in sync',()=>{
+  const expected = {
+    "gamle_aker_kirke": "https://snl.no/Gamle_Aker_kirke",
+    "oscarsborg_festning": "https://snl.no/Oscarsborg_festning",
+    "fredriksten_festning": "https://snl.no/Fredriksten_festning",
+    "kongsvinger_festning": "https://snl.no/Kongsvinger_festning",
+    "basmo_festning": "https://snl.no/Basmo_festning",
+    "haslum_kirke": "https://snl.no/Haslum_kirke",
+    "enebakk_kirke": "https://snl.no/Enebakk_kirke",
+    "nesodden_kirke": "https://snl.no/Nesodden_kirke",
+    "kongsberg_kirke": "https://snl.no/Kongsberg_kirke",
+    "bragernes_kirke": "https://snl.no/Bragernes_kirke",
+    "fiskum_gamle_kirke": "https://snl.no/Fiskum_gamle_kirke",
+    "fossesholm_herregard": "https://snl.no/Fossesholm",
+    "boensnes_kirke": "https://snl.no/B%C3%B8nsnes_kirke",
+    "ringsaker_kirke": "https://snl.no/Ringsaker_kirke",
+    "stange_kirke": "https://snl.no/Stange_kirke",
+    "lesja_kirke": "https://snl.no/Lesja_kirke",
+    "granavollen_sosterkirkene": "https://snl.no/S%C3%B8sterkirkene",
+    "sor_fron_kirke_gudbrandsdalsdomen": "https://snl.no/S%C3%B8r-Fron_kirke",
+    "norsk_jernbanemuseum_hamar": "https://snl.no/Norsk_jernbanemuseum",
+    "norsk_skogmuseum_elverum": "https://snl.no/Norsk_skogmuseum",
+    "norsk_vegmuseum_oyer": "https://snl.no/Norsk_vegmuseum",
+    "drammen_museum_marienlyst": "https://snl.no/Drammens_Museum",
+    "fredrikstad_festning_gamlebyen": "https://snl.no/Fredrikstad_festning",
+    "drobak_kirke": "https://snl.no/Dr%C3%B8bak_kirke",
+    "rygge_kirke": "https://snl.no/Rygge_kirke",
+    "sarpsfossen": "https://snl.no/Sarpefossen",
+    "tomb_herregard": "https://snl.no/Tomb",
+    "domkirkeodden_hamar": "https://snl.no/Hamar_domkirkeruin",
+    "blaker_skanse": "https://snl.no/Blaker_skanse",
+    "klevfos_cellulose": "https://snl.no/Klevfos_Cellulose-_%26_Papirfabrik"
+  };
+  const get=window.HGPlaceSnlLinks.get;
+  for(const [id,url] of Object.entries(expected)){
+    assert.ok(places.some(place=>place.id===id),id);
+    assert.equal(get(id),url,id);
+  }
+  assert.equal(new Set(Object.values(expected)).size,30);
+  for(const path of ['index.html','profile.html']){
+    const html=read(path);
+    assert.match(html,/js\/place-snl-links\.js\?v=20261230-v7/);
+    assert.ok(html.indexOf('js/place-snl-links.js')<html.indexOf('js/ui/personal-collection-v1.js'));
+  }
+});
+test('SNL batch 3 exactly resolves the documented canonical place IDs',()=>{
+  const batch=JSON.parse(read('docs/collections/place-snl-link-batch-03.json'));
+  assert.equal(batch.links.length,33);
+  for(const {id,url} of batch.links){
+    assert.ok(places.some(place=>place.id===id),id);
+    assert.equal(window.HGPlaceSnlLinks.get(id),url,id);
+  }
+  assert.equal(new Set(batch.links.map(row=>row.url)).size,33);
+});
+test('SNL batch 4 exactly resolves the documented canonical place IDs',()=>{
+  const batch=JSON.parse(read('docs/collections/place-snl-link-batch-04.json'));
+  assert.equal(batch.links.length,36);
+  for(const {id,url} of batch.links){
+    assert.ok(places.some(place=>place.id===id),id);
+    assert.equal(window.HGPlaceSnlLinks.get(id),url,id);
+  }
+  assert.equal(new Set(batch.links.map(row=>row.url)).size,36);
+});
+test('SNL batch 5 exactly resolves the documented canonical place IDs',()=>{
+  const batch=JSON.parse(read('docs/collections/place-snl-link-batch-05.json'));
+  assert.equal(batch.links.length,25);
+  for(const {id,url} of batch.links){
+    assert.ok(places.some(place=>place.id===id),id);
+    assert.equal(window.HGPlaceSnlLinks.get(id),url,id);
+  }
+  assert.equal(new Set(batch.links.map(row=>row.url)).size,25);
+});
+test('SNL batch 6 exactly resolves the documented canonical place IDs',()=>{
+  const batch=JSON.parse(read('docs/collections/place-snl-link-batch-06.json'));
+  assert.equal(batch.links.length,27);
+  for(const {id,url} of batch.links){
+    assert.ok(places.some(place=>place.id===id),id);
+    assert.equal(window.HGPlaceSnlLinks.get(id),url,id);
+  }
+  assert.equal(new Set(batch.links.map(row=>row.url)).size,27);
+});
+test('SNL batch 7 exactly resolves the documented canonical place IDs',()=>{
+  const batch=JSON.parse(read('docs/collections/place-snl-link-batch-07.json'));
+  assert.equal(batch.links.length,37);
+  for(const {id,url} of batch.links){
+    assert.ok(places.some(place=>place.id===id),id);
+    assert.equal(window.HGPlaceSnlLinks.get(id),url,id);
+  }
+  assert.equal(new Set(batch.links.map(row=>row.url)).size,37);
 });
 test('railway and castle collectors exclude unrelated similarly named places',()=>{
   assert.equal(rows('jernbane').length,40);
