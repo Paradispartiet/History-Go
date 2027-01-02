@@ -439,6 +439,13 @@
   // CivicationState); jobbaksept dispatcher updateProfile.
   window.addEventListener("civi:booted", () => { syncQueuedSkills(); ensureCalendarCheckpoint(); syncToShellCalendar(); maybeAdoptShellRole(); refreshPersonTypes(); render(); });
   window.addEventListener("civi:dayPhaseChanged", () => { syncToShellCalendar(); refreshDayEvent(); });
+  // Min dag may restore and render before the lazily loaded day owner exists.
+  // Refresh only a stale future-phase scene once the authoritative gate is ready;
+  // ordinary current-phase choices and other roles keep their existing render.
+  window.addEventListener("civi:dayProgressionReady", () => {
+    const rhythm = window.CivicationDayProgression?.inspectStoryClock?.();
+    if (rhythm?.needsAdvance && getPanel()?.querySelector("[data-lifestory-choice]")) render();
+  });
   // A role without a Life Story package still lives in the canonical day
   // program. Its preview follows that program; it never answers or advances it.
   window.addEventListener("civi:inboxChanged", refreshDayEvent);

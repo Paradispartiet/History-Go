@@ -600,4 +600,7 @@
     getDayEndSummary,
     isPreviouslyAnsweredInboxItem
   };
+  // Publish readiness after the actual phase owner is installed, not an
+  // inferred phase or a second clock. Earlier shell renders can now refresh.
+  try { window.dispatchEvent(new Event("civi:dayProgressionReady")); } catch {}
 })();

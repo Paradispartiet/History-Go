@@ -2,7 +2,7 @@
 // Skills, job offers, Badge points or precompleted chapters.
 import assert from 'node:assert/strict';
 import { join } from 'node:path';
-import { nextDayViaUi } from './verify-civication-arbeidsledig-browser.js';
+import { reachStoryPhaseViaUi, nextDayViaUi } from './verify-civication-arbeidsledig-browser.js';
 
 // Min dag renders before the asynchronous shell finishes loading its LifePositions runtime.
 // A reload must use the same readiness contract as the initial navigation; waiting for
@@ -68,6 +68,7 @@ export default async function verifyThreeWeekLife(browser: any, origin: string, 
         const before = await readState();
         assert.equal(before.livsdag, day, 'life day not skipped or duplicated');
         if (before.dagFerdig) break;
+        await reachStoryPhaseViaUi(page, 'organic-21-day');
         const sceneId: string | null = await page.evaluate(
           () => (globalThis as any).CivicationLifestoryUI.getCurrentSceneInfo()?.sceneId || null
         );
