@@ -6,6 +6,7 @@ import { pipeline } from 'node:stream/promises';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 import { analyzeImageBuffer, unavailableAnalysisQuality, type Quality, type FaceDetection } from './people-image-quality.mjs';
+import { validateApprovedMissingFive } from './people-image-missing-five-guard.mjs';
 
 const ROOT = () => process.cwd();
 const PEOPLE_DIR = () => path.join(ROOT(), 'data', 'people');
@@ -519,13 +520,76 @@ async function download(url: string, destBase: string, fetcher: Fetcher): Promis
   }
 }
 export async function regenerateAttributions(entries?: Entry[], write = false): Promise<void> { const sourceEntries = entries ?? await loadPeople(); const rows = sourceEntries.filter(e => reqStr(e.person.image) && isObj(e.person.imageMeta)).map(e => ({ personId: reqStr(e.person.id), name: reqStr(e.person.name), file: reqStr(e.person.image), source: reqStr(e.person.imageMeta?.source), sourcePage: reqStr(e.person.imageMeta?.sourcePage), creator: reqStr(e.person.imageMeta?.creator), credit: reqStr(e.person.imageMeta?.credit), license: reqStr(e.person.imageMeta?.license), licenseUrl: reqStr(e.person.imageMeta?.licenseUrl), ...(reqStr(e.person.imageMeta?.modification) ? { modification: reqStr(e.person.imageMeta?.modification) } : {}) })).filter(r => ['wikimedia_commons', 'sceneweb', 'history_go_editorial_illustration', GENERATED_EDITORIAL_SOURCE].includes(r.source)).sort((a,b) => a.personId.localeCompare(b.personId) || a.file.localeCompare(b.file)); const unique = Array.from(new Map(rows.map(r => [`${r.personId}\0${r.file}`, r])).values()); if (write) await writeJsonAtomic(ATTRIBUTIONS(), unique); }
+// All five originals are gathered and cryptographically checked before a single
+// canonical/image file changes. No ordinary apply path can reach this mode.
+async function applyApprovedMissingFiveWrite(selected: Candidate[], selections: ReviewSelection[], repair: Map<string, Record<string, any>>, entries: Entry[], fetcher: Fetcher): Promise<void> {
+  const staged: { entry: Entry; candidate: Candidate; rule: Record<string, any>; original: Buffer; card?: Buffer }[] = [];
+  const hash = (b: Buffer, algorithm = 'sha256') => createHash(algorithm).update(b).digest('hex');
+  for (const c of selected) {
+    const r = repair.get(c.personId)!;
+    validateCandidate(c, false);
+    const matches = entries.filter(e=>e.file===c.sourceFile&&e.index===c.personIndex&&e.person.id===c.personId);
+    if (matches.length!==1 || matches[0].person.image!==r.oldImage || matches[0].person.cardImage!==r.oldCardImage) throw new Error('Exact five portrait repair preimage mismatch');
+    const original = Buffer.from(await fetchImageBufferWithRetry(c.originalImageUrl,fetcher));
+    if (original.length!==r.originalBytes || hash(original)!==r.originalSha256 || hash(original,'sha1')!==r.originalSha1) throw new Error('Exact five portrait original hash or bytes mismatch: '+c.personId);
+    const info = await sharp(original,{failOn:'error',limitInputPixels:100_000_000}).metadata();
+    if (info.format!=='jpeg' || info.width!==r.width||info.height!==r.height) throw new Error('Exact five portrait original dimensions/format mismatch: '+c.personId);
+    let card: Buffer | undefined;
+    if (r.paddedCard) {
+      if (c.personId!=='joachim_nielsen' || r.cardImagePath===r.imagePath || r.paddedCard.width!==780 || r.paddedCard.height!==780) throw new Error('Unexpected padded portrait scope');
+      const [left,top] = r.paddedCard.offset;
+      const raw = await sharp(original).ensureAlpha().raw().toBuffer({resolveWithObject:true});
+      if (raw.info.width!==r.width || raw.info.height!==r.height || raw.info.channels!==4) throw new Error('Original RGBA pixel mismatch');
+      card = await sharp({create:{width:780,height:780,channels:4,background:{r:0,g:0,b:0,alpha:0}}}).composite([{input:raw.data,raw:{width:r.width,height:r.height,channels:4},left,top}]).png().toBuffer();
+      const decoded = await sharp(card).extract({left,top,width:r.width,height:r.height}).ensureAlpha().raw().toBuffer();
+      if (!decoded.equals(raw.data) || hash(card)!==r.paddedCard.generatedCardSha256) throw new Error('Watermark-preserving padded card bytes/pixel mismatch');
+    } else if (r.imagePath!==r.cardImagePath) throw new Error('Ordinary portrait cannot use a separate card path');
+    staged.push({entry:matches[0],candidate:c,rule:r,original,card});
+  }
+  // Recheck actual canonical and index/filesystem after source work, immediately before write.
+  validateApprovedMissingFive(ROOT(),selected,selections);
+  const created: string[] = [];
+  const canonicalFile = staged[0].entry.abs;
+  const oldCanonical = await readFile(canonicalFile);
+  const oldLedger = await exists(ATTRIBUTIONS()) ? await readFile(ATTRIBUTIONS()) : null;
+  let canonicalWritten = false;
+  try {
+    await mkdir(IMAGE_DIR(),{recursive:true});
+    for (const item of staged) {
+      const {rule:r,original,card} = item;
+      const image = path.join(ROOT(),r.imagePath);
+      await writeFile(image,original,{flag:'wx'});created.push(image);
+      if (card) {const cardPath=path.join(ROOT(),r.cardImagePath);await writeFile(cardPath,card,{flag:'wx'});created.push(cardPath);}
+    }
+    for (const {entry:e,candidate:c,rule:r,card} of staged) {
+      e.person.image=r.imagePath;
+      e.person.cardImage=r.cardImagePath;
+      e.person.wikidataId=c.wikidataId;
+      e.person.imageMeta={source:'wikimedia_commons',sourcePage:c.commonsPage,creator:c.creator,credit:c.credit,license:c.license,licenseUrl:c.licenseUrl,originalImageUrl:c.originalImageUrl,originalSha256:r.originalSha256,reviewStatus:'manually_approved',candidateId:c.candidateId,approvalMode:'normal',retrievedAt:'2027-01-02',...(r.adjacentCredit?{adjacentCredit:true}:{}),...(r.preserveFullImage?{preserveFullImage:true}:{}),...(card?{modification:'Separate lossless transparent padding for circular card; original and watermark preserved',cardSha256:r.paddedCard.generatedCardSha256}:{})};
+    }
+    await writeJsonAtomic(canonicalFile,staged[0].entry.container);canonicalWritten=true;
+    await regenerateAttributions(await loadPeople(),true);
+  } catch (error) {
+    // Only this isolated batch's newly created assets may be removed on error.
+    if (canonicalWritten) {
+      await writeFile(canonicalFile,oldCanonical);
+      if (oldLedger) await writeFile(ATTRIBUTIONS(),oldLedger);
+      else await rm(ATTRIBUTIONS(),{force:true});
+    }
+    for (const file of created) await rm(file,{force:true});
+    throw error;
+  }
+  console.log(JSON.stringify({mode:'exact-five-repair',selected:staged.map(x=>({personId:x.candidate.personId,image:x.rule.imagePath,card:x.rule.cardImagePath}))},null,2));
+}
 export async function applyCandidates(args: string[], fetcher: Fetcher = fetch): Promise<void> {
   const write = args.includes('--write');
   const candidateJson = await readJson(CANDIDATES());
   if (!Array.isArray(candidateJson)) throw new Error('people_image_candidates.json must be a top-level array');
   const { selected, approvedIds, selections } = selectApplyCandidates(candidateJson, args);
   if (!selected.length) throw new Error(approvedIds ? '--approved-ids selected no candidates' : 'No approved candidates found; use --approved-ids=id1,id2 or set approved: true');
+  const repair = args.includes('--repair-missing-five') ? validateApprovedMissingFive(ROOT(), selected, selections) : null;
   const entries = await loadPeople();
+  if (repair && write) { await applyApprovedMissingFiveWrite(selected, selections!, repair, entries, fetcher); return; }
   const byFile = new Set(entries.map(e => e.file));
   const changed = new Set<string>();
   if (write) await mkdir(IMAGE_DIR(), { recursive: true });
@@ -536,9 +600,10 @@ export async function applyCandidates(args: string[], fetcher: Fetcher = fetch):
     const matches = entries.filter(e => e.file === c.sourceFile && reqStr(e.person.id) === c.personId && (c.personIndex === null || e.index === c.personIndex));
     if (matches.length !== 1) throw new Error(`Candidate ${c.personId} did not match exactly one person`);
     const e = matches[0];
-    if (reqStr(e.person.image)) throw new Error(`Refusing to overwrite existing image for ${c.personId}`);
+    if (reqStr(e.person.image) && !repair?.has(c.personId)) throw new Error(`Refusing to overwrite existing image for ${c.personId}`);
+    if (repair && (!repair.has(c.personId) || e.person.image !== repair.get(c.personId)?.oldImage || e.person.cardImage !== repair.get(c.personId)?.oldCardImage)) throw new Error('Exact five portrait repair preimage mismatch');
     const imageBase = path.join(IMAGE_DIR(), safeId(c.personId));
-    const plannedImage = path.relative(ROOT(), imageBase).replace(/\\/g, '/');
+    const plannedImage = repair?.get(c.personId)?.imagePath || path.relative(ROOT(), imageBase).replace(/\\/g, '/');
     planned.push({ personId: c.personId, personName: c.personName, sourceFile: c.sourceFile, imageFile: plannedImage });
     if (!write) {
       console.log(`[dry-run] would apply ${c.personId} (${c.personName}) from ${c.commonsFileName} to ${plannedImage}`);
