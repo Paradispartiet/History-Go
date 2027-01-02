@@ -1180,7 +1180,8 @@
         event.preventDefault();
         if (modal.closest?.("#civiSectionPopup.is-open")) window.CivicationMiniSectionsUI?.closePopup?.();
         else close();
-        document.querySelector('.civi-footer button[data-category="minDag"]')?.click();
+        const dayButton = /** @type {HTMLButtonElement | null} */ (document.querySelector('.civi-footer button[data-category="minDag"]'));
+        dayButton?.click();
         return;
       }
 

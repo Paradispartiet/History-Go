@@ -2079,6 +2079,7 @@
     }
   }
 
+  /** @param {{baseOnly?: boolean, resolvedSocialPlaces?: any[]}} [options] */
   async function getCityModel({ baseOnly = false, resolvedSocialPlaces } = {}) {
     const { locations, friends, snapshots } = await loadData();
     // Existing game nodes and friend phase memory are usable before the
