@@ -331,3 +331,29 @@ test("credit-required People portrait remains a pictured contextual circle with 
     assert.equal(group?.querySelector('[data-pc-people-context-person="b"] .pc-person-photo-credit'),null);
   } finally {w.close();}
 });
+
+test("legacy compact People selector retains ordinary first-image order and a neutral rights-sensitive corner", () => {
+  // Execute the actual legacy preview block (the direct PlaceCard lifecycle
+  // remains elsewhere in this integration suite), not a copied selector.
+  const source=fs.readFileSync("js/ui/place-card.js","utf8");
+  const start=source.indexOf("// People-previewet velger første bildeklare person");
+  const end=source.indexOf("// --- NATURE LIST",start);
+  assert.ok(start>=0&&end>start);
+  const dom=new JSDOM("<body></body>",{runScripts:"outside-only"});
+  try {
+    const w=dom.window;
+    const credited={name:"A",cardImage:"a.jpg",imageMeta:{adjacentCredit:true}};
+    const ordinary={name:"B",image:"b.jpg"};
+    const noImage={name:"C"};
+    for (const [persons,expected] of [
+      [[credited,ordinary],"b.jpg"],[[credited,noImage],""],
+      [[noImage,ordinary],"b.jpg"],[[ordinary,credited],"b.jpg"],[[noImage],""]
+    ]) {
+      w.persons=persons;w.peopleIcon={};
+      let preview=null;w.setRoundPreview=(icon,image)=>{preview=image;};
+      w.eval(source.slice(start,end));
+      assert.equal(preview,expected);
+      assert.equal(w.persons,persons);
+    }
+  } finally {dom.window.close();}
+});

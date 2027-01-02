@@ -2066,7 +2066,10 @@ window.HG_SocialDemoAdapter?.attachToPlaceCard?.(peopleEl || card, place);
 
 // People-previewet velger første bildeklare person uten å filtrere popupinnholdet.
 if (peopleIcon) {
-  const p0 = persons?.find(person => person?.imageMeta?.adjacentCredit !== true && (person?.cardImage || person?.imageCard || person?.image)) || persons?.[0];
+  let p0 = persons?.find(person => person?.cardImage || person?.imageCard || person?.image) || persons?.[0];
+  if (p0?.imageMeta?.adjacentCredit === true) {
+    p0 = persons?.find(person => person?.imageMeta?.adjacentCredit !== true && (person?.cardImage || person?.imageCard || person?.image)) || p0;
+  }
   // The compact corner has no caption geometry. A rights-sensitive portrait
   // remains in the readable People row and contextual illustration instead.
   const previewImage = p0?.imageMeta?.adjacentCredit === true ? "" : p0?.cardImage || p0?.imageCard || p0?.image || "";
