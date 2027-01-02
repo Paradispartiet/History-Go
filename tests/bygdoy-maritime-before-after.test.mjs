@@ -1,0 +1,36 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));
+const place=read('data/places/historie/oslo/places_historie/norsk_maritimt_museum.json');
+const payload=read('data/runtime/place-open/norsk_maritimt_museum.json').place;
+const hash=f=>crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+
+test('Maritime museum compares the same Bygdøynes waterfront before and after the 1974 expansion with verified original photos',()=>{
+ const p=place.for_na;
+ assert.ok(p,'Maritime Før/etter is missing');
+ assert.deepEqual(payload.for_na,p);
+ assert.equal(p.beforeImageMeta.date,'1964');
+ assert.equal(p.beforeImageMeta.archiveId,'A-20027/Uc/0001/1300');
+ assert.equal(p.beforeImageMeta.license,'CC BY-SA 4.0');
+ assert.equal(p.nowImageMeta.date,'2010-06-22');
+ assert.equal(p.nowImageMeta.creator,'Wilhelm Joys Andersen');
+ assert.equal(p.nowImageMeta.license,'CC BY-SA 2.0');
+ assert.equal(p.beforeImageMeta.motifId,'norsk_maritimt_museum');
+ assert.equal(p.nowImageMeta.motifId,'norsk_maritimt_museum');
+ assert.equal(hash(p.beforeImage),'af4a1850ce3cdeea329e2378e24ed503e4a0b8e9cd9bd66928f301a9604cfc5e');
+ assert.equal(hash(p.nowImageMeta.originalPath),'678188749b0e409a4c4b60428280bc63640da9cae7f98d55bfb346abc3c22d7d');
+ assert.equal(hash(p.nowImage),'b3c3d328686989a4dab7b3ac27960ce878539f39ea79dde56968b6f18a1ae4f3');
+ assert.match(p.change,/1974/);
+ assert.match(p.change,/kamerahøyde/);
+ assert.match(p.change,/2010/);
+ assert.ok(p.sources.includes('https://marmuseum.no/om-norsk-maritimt-museum'));
+ assert.equal(p.beforeImageMeta.sourcePage,'https://digitaltmuseum.no/011012645777/norsk-sjofartsmuseum-frammuseet-og-kon-tiki-museet-pa-bygdoy-flyfoto');
+ assert.equal(p.beforeImageMeta.archiveRecord,p.beforeImageMeta.sourcePage);
+ assert.ok(p.nowImageMeta.sourcePage.startsWith('https://commons.wikimedia.org/wiki/File:'));
+ assert.equal(place.lat,59.90287004478952);
+ assert.equal(place.lon,10.698052152795242);
+ assert.equal(place.r,60);
+ assert.equal(place.coordRole,'display_marker');
+});

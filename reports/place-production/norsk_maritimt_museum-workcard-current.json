@@ -5,7 +5,7 @@
   "status": "in_progress",
   "source_file": "data/places/historie/oslo/places_historie/norsk_maritimt_museum.json",
   "base_commit": "e1c010b533fd0aac6dccc021999d75263fbee301",
-  "scope": "Major-kandidat: stedskontekst og fortellingsnavigasjon verifisert lokalt; Før/etter og to portretter gjenstår.",
+  "scope": "Major-kandidat: Før/etter 1964/2010, stedskontekst og fortellingsnavigasjon verifisert lokalt; to portretter og endelig sluttkontroll gjenstår.",
   "badge_basis": {
     "primary": "historie",
     "underbadge_ids_current": [
@@ -76,7 +76,7 @@
       "member_ids": [
         "sandnaes_dampskibs_aktieselskab"
       ],
-      "reason": "Dokumenterte identitetsmerker og stedskoblinger; faktisk logo-/medlemsklikk og detaljprofil besto 390/1440. Separat felles UI-rettelse PR #9171 avventer native og produksjon.",
+      "reason": "Dokumenterte identitetsmerker og stedskoblinger; faktisk logo-/medlemsklikk og detaljprofil besto 390/1440. Separat felles UI-rettelse PR #9171 er merget og verifisert i produksjon; kandidatens nye data er ikke publisert.",
       "sources": [
         "https://marmuseum.no/i-rute",
         "https://commons.wikimedia.org/wiki/File:DS_Sandnaes_(1914).jpg",
@@ -108,7 +108,6 @@
   ],
   "knowledge_and_quiz_status": "70 fullquizspørsmål per sted; 10 QuizCard-spørsmål per sted; 11 kildebaserte Lesespor. Lokal faktisk nettleser-QA: 280 fullquizsvar samlet over begge steder og flere enhetsbredder, samt QuizCard-flip, Fagverk og Brands. Ikke fysisk iPad eller publisering.",
   "open_gates": [
-    "Før/etter: DEX_T_4356_007 har nå CC BY-NC-SA 4.0 i primærarkiv; annen publisert lisens og annen vinkel. Ingen bruk. Søk et rettighetsklart, identisk motiv.",
     "Kildesikre portretter: Trond Eliassen, Birger Lambertz-Nilssen",
     "Fysisk iPad og full native sluttkontroll etter samordning med fersk main ikke bekreftet.",
     "Obligatoriske CI-porter på endelig head, publisering og eksakt produksjonssamsvar"
@@ -202,12 +201,26 @@
       "QuizCard flip og Fagverk",
       "Eksakt kildebelagt stedskontekst ved People-portrett og én kildebelagt relasjonsrad",
       "Faktisk Fortellinger-lenke åpner Norsk Folkemuseum",
-      "Nytt ekte Færøyvik-portrett dekodet og direkte klikk åpnet profil, 390/1440"
+      "Nytt ekte Færøyvik-portrett dekodet og direkte klikk åpnet profil, 390/1440",
+      "Før/etter 1964/2010: faktisk brukerklikk, begge original-/utsnittsbilder dekodet, to kilde- og lisenslenker, visuelt kontrollert 390/768/1440 px. Ulik kamerahøyde og faktisk 2010-dato oppgitt."
     ],
     "shared_ui_pr": 9171,
     "ui_head": "c4de80d80064f96829adcd7a561bb88b7a8bde3b",
     "production_verified": false,
     "physical_ipad_verified": false,
-    "ui_release": "PR #9171 merget b906b73974ad3fbca883ac38fa525a4462601cc7, produksjonskontroll pågår"
+    "ui_release": "PR #9171 merget b906b73974ad3fbca883ac38fa525a4462601cc7; produksjonens JS verifisert eksakt, kandidatens data ikke publisert.",
+    "before_after_pair": {
+      "status": "local_candidate_pass",
+      "viewports": [
+        390,
+        768,
+        1440
+      ],
+      "old_dimensions": "708x446",
+      "new_dimensions": "1980x1247",
+      "source_links": 2,
+      "same_motif": "Bygdøynes sjøfront ved Norsk Maritimt Museum før og etter Triangelbygget 1974",
+      "scope": "Faktisk lokal app, ikke produksjons- eller fysisk iPad-verifikasjon"
+    }
   }
 }
