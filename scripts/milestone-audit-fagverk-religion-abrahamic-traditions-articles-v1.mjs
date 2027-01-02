@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
+import { validateReligionFinalRuntimeActivation } from './lib/religion-area-current-validator.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
@@ -197,8 +198,13 @@ export function auditReligionAbrahamicTraditionsArticles({ writeReport = false, 
 
   const runtimeFiles = RUNTIME_ROOTS.flatMap(walk).sort();
   const activationPattern = /data\/fagverk\/religion\/emneartikler|history_go_religion_topic_article_v1/i;
-  const runtimeReferences = runtimeFiles.filter((file) => activationPattern.test(fs.readFileSync(abs(file), 'utf8')));
-  assert(runtimeReferences.length === 0, `Religion-artiklene er aktivert i runtime før 72/72: ${runtimeReferences.join(', ')}`);
+  const currentRuntimeReferences = runtimeFiles.filter((file) => activationPattern.test(fs.readFileSync(abs(file), 'utf8')));
+  const currentActivation = validateReligionFinalRuntimeActivation(currentRuntimeReferences);
+  // This report belongs to its historical milestone. Current activation is tested
+  // independently against the actual complete 72-topic registry above.
+  const runtimeReferences = currentRuntimeReferences.length ? read(P.report).editorial.runtimeReferences : currentRuntimeReferences;
+  assert(Array.isArray(runtimeReferences) && runtimeReferences.length === 0, 'Historisk milepæl: artiklene var ikke aktivert før 72/72');
+  if (currentRuntimeReferences.length) assert(!writeReport, 'Historisk milepælrapport er frosset etter runtime-aktivering');
 
   const totalEditorialWordCount = Object.values(articleWordCounts).reduce((sum, value) => sum + value, 0);
   const qualityScores = Object.fromEntries(QUALITY_DIMENSIONS.map((dimension) => [dimension, Math.min(...articles.map((article) => article.quality_review.scores[dimension]))]));
@@ -238,7 +244,7 @@ export function auditReligionAbrahamicTraditionsArticles({ writeReport = false, 
     fs.writeFileSync(abs(P.report), `${JSON.stringify(committed, null, 2)}\n`);
   }
   if (checkReport) assert(isDeepStrictEqual(read(P.report), committed), `${P.report} er utdatert`);
-  return { report: committed };
+  return { report: committed, currentActivation };
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
