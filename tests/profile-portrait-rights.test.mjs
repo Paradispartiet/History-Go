@@ -84,3 +84,34 @@ test("Min samling recent People card keeps the details and neutral symbol for a 
     assert.ok(recent.querySelector(".collection-recent-symbol"));
   } finally { dom.window.close(); }
 });
+
+test("mini-profile last quiz keeps opted-in person names and only ordinary thumbnails", async () => {
+  const { JSDOM } = await import("jsdom");
+  const dom = new JSDOM('<body><a id="miniProfile"><span id="miniName"></span><span id="miniStats"><span id="linkPlaces"></span><span id="linkQuiz"></span></span><div id="miniLastQuiz"><img id="miniLastQuizImg" src=""><span id="miniLastQuizName"></span></div></a></body>', {url:"https://history-go.test/",runScripts:"outside-only"});
+  try {
+    const w = dom.window;
+    const cases = [
+      {id:"normal",name:"Vanlig",imageCard:"normal-card.jpg"},
+      {id:"credit",name:"Kreditering",imageCard:"credited-card.jpg",imageMeta:{adjacentCredit:true}},
+      {id:"full",name:"Fullt bilde",imageCard:"full-image.jpg",imageMeta:{preserveFullImage:true}},
+      {id:"place",name:"Sted",cardImage:"place-card.jpg"}
+    ];
+    w.PEOPLE=cases.slice(0,3);w.PLACES=[cases[3]];
+    let id="normal";
+    w.HGLearningLog={getQuizHistory:()=>[{id}]};
+    w.eval(fs.readFileSync(fileURLToPath(new URL("../js/ui/mini-profile.js",import.meta.url)),"utf8"));
+    const img=w.document.getElementById("miniLastQuizImg");
+    for(const [item,ordinary] of cases.map((p,i)=>[p,i===0||i===3])){
+      id=item.id;w.initMiniProfile();
+      assert.equal(w.document.getElementById("miniLastQuizName").textContent,item.name);
+      assert.equal(w.document.getElementById("miniLastQuiz").style.display,"flex");
+      assert.equal(w.document.getElementById("linkQuiz").textContent,"1 quizzer");
+      assert.equal(img.hasAttribute("src"),ordinary);
+      assert.equal(img.hidden,!ordinary);
+      if(ordinary)assert.equal(img.getAttribute("src"),item.imageCard||item.cardImage);
+    }
+    w.HGLearningLog={getQuizHistory:()=>[]};
+    w.initMiniProfile();
+    assert.equal(w.document.getElementById("miniLastQuiz").style.display,"none");
+  }finally{dom.window.close();}
+});

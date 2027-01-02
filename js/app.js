@@ -236,7 +236,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
       }
     });
-    await safeRun("loadMiniProfile", () => loadScriptOnce("js/ui/mini-profile.js"));
+    await safeRun("loadMiniProfile", () => loadScriptOnce("js/ui/mini-profile.js?v=20270102-portrait-rights1"));
 
     await safeRun("initMiniProfile", window.initMiniProfile);
     await safeRun("wireMiniProfileLinks", window.wireMiniProfileLinks);

@@ -9,6 +9,7 @@ on:
       - 'css/personal-collection-v1.css'
       - 'css/themed-collections.css'
       - 'js/ui/personal-collection-v1.js'
+      - 'js/ui/mini-profile.js'
       - 'js/profile.js'
       - 'js/profile-place-collection.js'
       - 'tests/profile-portrait-rights.test.mjs'
@@ -60,6 +61,7 @@ jobs:
       - name: Check personal collection runtimes
         run: |
           node --check js/ui/personal-collection-v1.js
+          node --check js/ui/mini-profile.js
           node --check js/ui/personal-collection-map-bridge.js
           node --check js/knowledgePage.js
 

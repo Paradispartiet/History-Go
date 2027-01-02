@@ -195,10 +195,14 @@ function initMiniProfile() {
     const person = PEOPLE.find(p => p.id === last.id);
     const place  = PLACES.find(p => p.id === last.id);
 
-    const img  = person?.imageCard || place?.cardImage || "";
+    const restrictedPortrait = person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true;
+    const img  = restrictedPortrait ? "" : person?.imageCard || place?.cardImage || "";
     const n    = person?.name || place?.name || "Quiz";
 
-    /** @type {HTMLImageElement} */ (document.getElementById("miniLastQuizImg")).src = img;
+    const thumbnail = /** @type {HTMLImageElement} */ (document.getElementById("miniLastQuizImg"));
+    thumbnail.hidden = restrictedPortrait;
+    if (restrictedPortrait) thumbnail.removeAttribute("src");
+    else thumbnail.src = img;
     document.getElementById("miniLastQuizName").textContent = n;
 
     lastQuizBox.style.display = "flex";
