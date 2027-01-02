@@ -468,6 +468,10 @@ function forcePlaceCardOpenState(card, placeId, preserveCollapsed = false) {
 
   delete card.dataset.userCollapsedPlaceId;
   document.body.classList.remove("pc-collapsed");
+  // Map-mode hiding leaves the global collapsed preference set. A real
+  // open is the new live state, including for late background reinitialization.
+  // The explicit same-place collapse branch above intentionally keeps its flag.
+  try { localStorage.setItem("hg_placecard_collapsed_v1", "0"); } catch {}
   setPlaceCardMiniVisible(false);
   card.classList.remove("is-hidden", "is-collapsed");
   card.classList.add("is-open");

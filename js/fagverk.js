@@ -602,6 +602,30 @@
     host.hidden = false;
   }
 
+  function renderPhilosophyArticlePanel(packet) {
+    if(!packet)return '';
+    const {article:a,sources}=packet,e=escapeHtml;
+    const sourceLink=id=>`<a href="#philosophy-source-${e(id)}">${e(sources.find(s=>s.id===id)?.title||id)}</a>`;
+    return `<section id="fagverkPhilosophyArticle" class="fagverk-philosophy-article" data-article-id="${e(a.id)}"><h4>Fullstendig emneartikkel</h4><p class="fagverk-kicker">Universitetsfaglig gjennomgått lærestoff</p><nav class="fagverk-contents" aria-label="Artikkelinnhold">${a.sections.map(s=>`<a href="#philosophy-section-${e(s.id)}">${e(s.title)}</a>`).join('')}</nav>
+    ${a.sections.map(s=>`<section class="fagverk-section" id="philosophy-section-${e(s.id)}" data-section-id="${e(s.id)}"><h4>${e(s.title)}</h4><div class="fagverk-prose">${s.paragraphs.map(p=>`<p>${e(p)}</p>`).join('')}</div></section>`).join('')}
+    <section class="fagverk-section"><h4>Kildegrunnlag</h4><p>De registrerte påstandene er knyttet til artikkelens kilder. De er ikke en kildehenvisning til hvert enkelt avsnitt.</p><details><summary>Registrerte påstander (${a.claims.length})</summary>${a.claims.map(c=>`<article data-claim-id="${e(c.id)}"><p>${e(c.text)}</p><p class="fagverk-kicker">${c.source_ids.map(sourceLink).join(' · ')}</p></article>`).join('')}</details><ul>${sources.map(s=>`<li id="philosophy-source-${e(s.id)}"><a href="${e(s.url)}" target="_blank" rel="noopener noreferrer">${e(s.title)} ↗</a> · ${e(s.publisher)}<p>${e(s.use)}</p></li>`).join('')}</ul></section></section>`;
+  }
+
+  async function appendPhilosophyArticlePanel(model,emne) {
+    const host=document.getElementById('fagverkCanonicalEmne');
+    if(!host)return;
+    let articlePanel;
+    try{
+      if(!model.philosophyArticles)throw new Error('Artikkelregisteret er utilgjengelig');
+      articlePanel=renderPhilosophyArticlePanel(await model.philosophyArticles.loadArticle(emne.id));
+    }catch(error){
+      articlePanel='<section><h4>Fullstendig emneartikkel</h4><p>Artikkelen kunne ikke lastes. Emneoversikten og eksisterende progresjon er fortsatt tilgjengelig.</p></section>';
+      console.error('[fagverk-filosofi]',error);
+    }
+    const grid=host.querySelector('.fagverk-canonical-emne-grid');
+    if(grid)grid.insertAdjacentHTML('beforebegin',articlePanel);else host.insertAdjacentHTML('afterbegin',articlePanel);
+  }
+
   function renderEmne(model, emne, placeId, selectedConcept) {
     hideAllViews();
     const domain = model.domainsById.get(emne.domainId);
@@ -695,6 +719,12 @@
     renderObjectives(chapter);
     renderContents(chapter);
     renderSections(chapter);
+    if(model.subject.id==='filosofi'&&model.philosophyArticles){
+      const ids=model.philosophyArticles.chapterArticleIds.get(chapterMeta.id);
+      if(!ids||JSON.stringify(ids)!==JSON.stringify(chapter.article_ids))throw new Error('Filosofi: kapittelets artikkelkoblinger avviker');
+      const placeId=text(new URLSearchParams(global.location.search).get('place'));
+      document.getElementById('fagverkSections').insertAdjacentHTML('afterbegin',`<section id="fagverkPhilosophyChapterArticles" class="fagverk-section"><h3>Fullstendige emneartikler</h3><p>Dette kapittelet er en lesesti. Fordypningen ligger i emnenes fullstendige artikler.</p><div class="fagverk-general-domain-grid">${ids.map(id=>{const emne=model.emnersById.get(id);return `<a class="fagverk-general-domain-card" href="${escapeHtml(MODEL.emneUrl('filosofi',emne.domainId,id,{place:placeId}))}"><strong>${escapeHtml(emne.title)}</strong><small>Les emneartikkelen →</small></a>`;}).join('')}</div></section>`);
+    }
     renderChapterEditorial(chapter);
     renderChapterCards('fagverkExamples', chapter.workedExamples, (example) => `<article class="fagverk-learning-card"><p class="fagverk-kicker">Arbeidseksempel</p><h4>${escapeHtml(example.title)}</h4><p>${escapeHtml(example.situation)}</p><ol>${list(example.analysis).map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol></article>`);
     renderChapterCards('fagverkMisconceptions', chapter.commonMisconceptions, (item) => `<article class="fagverk-learning-card fagverk-misconception"><p class="fagverk-kicker">Påstand</p><h4>${escapeHtml(item.claim)}</h4><p>${escapeHtml(item.correction)}</p></article>`);
@@ -757,6 +787,7 @@
       else if (emne) renderEmne(model, emne, placeId, selectedConcept);
       else if (domain) renderDomain(model, domain, progress, placeId);
       else renderOverview(model, progress, placeId);
+      if (!chapter && emne && model.subject.id==='filosofi') await appendPhilosophyArticlePanel(model,emne);
 
       loading.hidden = true;
       content.hidden = false;
