@@ -74,6 +74,7 @@
     const percent = Math.max(0, Math.min(100, Number(row.percent || 0)));
     const directChapters = model.chapters.filter((chapter) => chapter.emneIds.includes(emne.id));
     const primaryChapter = directChapters[0] || null;
+    const fullArticle = host.querySelector('#fagverkPhilosophyArticle');
 
     host.insertAdjacentHTML('afterbegin', `
       <section class="fagverk-ia-emne-status" aria-label="Din progresjon i emnet">
@@ -81,12 +82,12 @@
         <div class="fagverk-ia-emne-status-bar" aria-hidden="true"><i style="width:${percent}%"></i></div>
         <small>Dette er beregnet læringsdekning fra eksisterende quiz- og læringssignaler, ikke en egen lagret emnestatus.</small>
       </section>
-      ${primaryChapter ? `<a class="fagverk-ia-emne-primary-learning" href="${escapeHtml(MODEL.chapterUrl(model.subject.id, primaryChapter.id, { domain: emne.domainId, emne: emne.id, place: placeId }))}"><span><span class="fagverk-kicker">Redigert lærestoff</span><strong>${escapeHtml(primaryChapter.title)}</strong><small>${escapeHtml(primaryChapter.subtitle)}</small></span><b>Les kapittelet →</b></a>` : ''}
+      ${fullArticle ? `<a class="fagverk-ia-emne-primary-learning" href="#fagverkPhilosophyArticle"><span><span class="fagverk-kicker">Redigert lærestoff</span><strong>Fullstendig emneartikkel</strong><small>Les argumenter, uenighet, metoder og kilder</small></span><b>Les →</b></a>` : primaryChapter ? `<a class="fagverk-ia-emne-primary-learning" href="${escapeHtml(MODEL.chapterUrl(model.subject.id, primaryChapter.id, { domain: emne.domainId, emne: emne.id, place: placeId }))}"><span><span class="fagverk-kicker">Redigert lærestoff</span><strong>${escapeHtml(primaryChapter.title)}</strong><small>${escapeHtml(primaryChapter.subtitle)}</small></span><b>Les kapittelet →</b></a>` : ''}
     `);
 
     const chapterSection = [...host.querySelectorAll(':scope > section')]
       .find((section) => text(section.querySelector('h4')?.textContent) === 'Relevante lærekapitler');
-    if (chapterSection && primaryChapter) chapterSection.classList.add('fagverk-ia-secondary-learning');
+    if (chapterSection && primaryChapter && !fullArticle) chapterSection.classList.add('fagverk-ia-secondary-learning');
   }
 
   function enhanceDomain(model, progress, domain) {
@@ -98,6 +99,7 @@
   }
 
   function enhanceChapter(model, chapter, placeId) {
+    if(document.getElementById('fagverkPhilosophyChapterArticles'))return;
     const diagnostic = document.querySelector('.fagverk-diagnostic');
     if (!diagnostic || !chapter?.emneIds?.length) return;
     const emners = chapter.emneIds.map((id) => model.emnersById.get(id)).filter(Boolean);
