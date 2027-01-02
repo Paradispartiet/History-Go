@@ -81,3 +81,72 @@ export function validateReligionAreaCurrentState({ areaId, reportPath }) {
   assert(report.coverage?.materializedArticleCount === 6, `${reportPath}: milestone-rapport mangler 6/6 artikler`);
   return { report };
 }
+
+const FINAL_AREA_REPORT_SUFFIXES = Object.freeze({
+  theory_method: 'theory-method',
+  history_comparison: 'history-comparison',
+  west_asian_abrahamic: 'abrahamic-traditions',
+  south_asian_religions: 'south-asian',
+  east_asian_religions: 'east-asian',
+  indigenous_sami: 'indigenous-sami',
+  ritual_materiality_space: 'ritual-materiality-space',
+  texts_myths_authority: 'texts-myths-authority',
+  society_politics_law: 'society-politics-law',
+  lived_identity_migration: 'lived-identity-migration',
+  secular_new_media: 'secular-new-media',
+  nature_science_ethics: 'nature-science-ethics'
+});
+
+export function assertReligionFinalRuntimeActivationGate(completion, actual) {
+  const allowed = ['js/fagverk-subject-model.js'];
+  assert(actual.length === allowed.length && [...actual].sort().every((p,i)=>p===allowed[i]), `Ugodkjente Religion runtime-peker(e): ${actual.join(', ')}`);
+  assert(completion?.schema === 'history_go_religion_university_completion_v1' &&
+    completion.subject_id === 'religion' && completion.status === 'complete' &&
+    completion.complete_ready === true && completion.university_area_count === 12 &&
+    completion.canonical_topic_count === 72 && completion.standalone_article_count === 72 &&
+    completion.required_method_count === 18 && completion.registered_claim_count === 432 &&
+    completion.registered_source_count === 235 &&
+    completion.readiness_matrix === 'data/fag/religion/religion_university_readiness_v1.json' &&
+    completion.concept_registry === 'data/fag/religion/begreper_religion_canonical_v1.json',
+    'Religion kan ikke kobles før sluttporten 72/72');
+}
+
+export function validateReligionFinalRuntimeActivation(currentRuntimeReferences) {
+  const actual = [...currentRuntimeReferences].sort();
+  if (!actual.length) return {runtimeReferences:actual,activation:'not_connected'};
+  const completion=read('data/fag/religion/religion_university_completion_v1.json');
+  assertReligionFinalRuntimeActivationGate(completion,actual);
+  const readiness=read(completion.readiness_matrix), concepts=read(completion.concept_registry), registry=read('data/fag/religion/kilder_religion_canonical_v1.json');
+  const areas=Object.keys(readiness.required_topics_by_area), topics=areas.flatMap(id=>readiness.required_topics_by_area[id]);
+  const completedAreas=readiness.production_progress.completed_area_ids, materializedTopics=readiness.production_progress.materialized_topic_ids;
+  assert(areas.length===12 && topics.length===72 && new Set(topics).size===72 &&
+    concepts.status==='complete' && concepts.concept_count===72 &&
+    completedAreas.length===12 && areas.every(id=>completedAreas.includes(id)) &&
+    materializedTopics.length===72 && topics.every(id=>materializedTopics.includes(id)) &&
+    readiness.required_method_ids.length===18,'Religion sluttmatrise ugyldig');
+  for(const areaId of areas){
+    const suffix=FINAL_AREA_REPORT_SUFFIXES[areaId];
+    assert(Object.hasOwn(FINAL_AREA_REPORT_SUFFIXES,areaId),'Ukjent Religion sluttområde');
+    validateReligionAreaCurrentState({areaId,reportPath:`reports/fagverk/religion-${suffix}-articles-v1-audit.json`});
+  }
+  const docs=registry.source_documents.map(read),claimCount=docs.reduce((n,d)=>n+d.claims.length,0),sourceCount=docs.reduce((n,d)=>n+d.sources.length,0);
+  assert(docs.length===12 && new Set(docs.map(d=>d.area_id)).size===12 && claimCount===432 && sourceCount===235,'Religion sluttkilderegister avviker');
+  const claimIds=new Set();
+  for(const doc of docs){
+    const sources = new Set(doc.sources.map(s=>s.id));
+    const claims = new Map(doc.claims.map(c=>[c.id,c]));
+    for(const c of doc.claims){
+      assert(!claimIds.has(c.id) && sources.size===doc.sources.length && c.source_ids.length>0 && c.source_ids.every(id=>sources.has(id)),`${c.id}: ugyldig kilde eller duplisert claim`);
+      claimIds.add(c.id);
+    }
+    for(const topic of readiness.required_topics_by_area[doc.area_id]){
+      const a=read(`${ARTICLE_DIR}/${topic}.json`);
+      const expectedClaims=a.claim_ids, expectedSources=a.source_ids;
+      assert(expectedClaims.every(id=>claims.get(id)?.topic_id===topic) && expectedSources.every(id=>sources.has(id)),`${topic}: ukjent artikkelgrunnlag`);
+      for(const row of [...a.theories_researchers_and_findings,...a.documented_cases_or_teaching_scenarios]){
+        assert(row.claim_ids.every(id=>expectedClaims.includes(id)) && row.source_ids.every(id=>expectedSources.includes(id)),`${topic}: uløst avsnittskilde`);
+      }
+    }
+  }
+  return {runtimeReferences:actual,activation:'final_completion_verified',areas:areas.length,articles:topics.length,claims:claimCount,sourceRecords:sourceCount};
+}

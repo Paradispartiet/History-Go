@@ -26,8 +26,9 @@ export const auditReligionNatureScienceEthicsArticles = run;
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
-    const { report } = run();
+    const { report, currentActivation } = run();
     console.log(`Religion milestone-audit OK: ${report.status || basename}`);
+    console.log('Religion gjeldende runtime:', JSON.stringify(currentActivation));
   } catch (error) {
     console.error(`Religion milestone-audit FEIL: ${error.message}`);
     process.exitCode = 1;

@@ -194,7 +194,7 @@
     const methodDetails = model.methods.map((method) => `<details><summary>${escapeHtml(method.title)}</summary>${method.description ? `<p>${escapeHtml(method.description)}</p>` : ''}${method.limitations.length ? `<p><strong>Begrensninger:</strong> ${escapeHtml(method.limitations.join(' · '))}</p>` : ''}</details>`).join('');
 
     host.innerHTML = `
-      ${model.chapters.length ? `<div class="fagverk-ia-chapter-grid">${chapterCards}</div>` : '<p class="fagverk-ia-empty">Faget har ikke registrerte redigerte lærekapitler i registryet ennå. Emnene og fagområdene er fortsatt tilgjengelige som canonical fagstruktur.</p>'}
+      ${model.chapters.length ? `<div class="fagverk-ia-chapter-grid">${chapterCards}</div>` : model.university ? '<p class="fagverk-ia-empty">Les de eksisterende emneartiklene i <a href="#religionUniversityEntry">universitetsfaglig fordypning →</a>.</p>' : '<p class="fagverk-ia-empty">Faget har ikke registrerte redigerte lærekapitler i registryet ennå. Emnene og fagområdene er fortsatt tilgjengelige som canonical fagstruktur.</p>'}
       <div id="fagverkIaCurriculumSlot"></div>
       ${model.methods.length ? `<details class="fagverk-ia-methods"><summary>Metoderegister (${model.methods.length})</summary><div>${methodDetails}</div></details>` : ''}
     `;
@@ -296,7 +296,7 @@
     const chapterId = text(params.get('chapter'));
     const placeId = text(params.get('place'));
 
-    if (!subjectId || domainId || emneId || chapterId) return;
+    if (!subjectId || domainId || emneId || chapterId || params.has('universityArea') || params.has('universityTopic')) return;
 
     try {
       await waitForBaseRender();
@@ -307,6 +307,13 @@
       if (!nav || !root) throw new Error('Fagverk IA-verter mangler i fagverk.html');
 
       renderOverview(model, progress);
+      // Move the single canonical reading entry into the visible IA overview.
+      // Do not duplicate the religion article registry or alter study progress.
+      if (model.subject.id === 'religion') {
+        const entry = document.getElementById('religionUniversityEntry');
+        const overview = document.getElementById('fagverkIaOverviewContent');
+        if (entry && overview) overview.appendChild(entry);
+      }
       // Politikk's canonical Poland exercise is authored once in the underlying
       // Fagverk view. Move its existing node (including listeners) into the
       // visible IA-v3 overview instead of creating a parallel quiz or duplicate.
