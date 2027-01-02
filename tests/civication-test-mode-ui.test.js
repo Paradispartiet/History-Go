@@ -12,6 +12,7 @@ const vm = require('vm');
 const assert = require('assert');
 
 const repoRoot = path.resolve(__dirname, '..');
+const fetchCalls = [];
 
 function makeStorage() {
   const store = new Map();
@@ -26,6 +27,7 @@ function makeStorage() {
 function makeFetch(rootDir) {
   return async function fetchMock(url) {
     const clean = String(url || '').split('?')[0].replace(/^\/+/, '');
+    fetchCalls.push(clean);
     const fullPath = path.resolve(rootDir, clean);
     if (!fullPath.startsWith(rootDir)) return { ok: false, status: 400, async json() { return null; } };
     try {
@@ -124,7 +126,26 @@ async function run() {
 
   // Rolleliste bygges datadrevet fra manifest. loadRoles() venter på async
   // datahenting, mens listRoles() er det synkrone konsoll-API-et.
+  // The permanent Test button must not fetch the catalog during ordinary boot.
+  assert.strictEqual(fetchCalls.length, 0, 'normal boot must request no role catalog files');
+  assert.strictEqual(TM.inspect().roleLoaded, false);
+  TM.enable();
+  await Promise.resolve();
+  assert.strictEqual(fetchCalls.length, 0, 'enabling button alone must not fetch roles');
+  TM.disable();
+
+  // Explicit panel opening retains the same complete catalog and shared cache.
+  TM.openPanel();
   await TM.loadRoles();
+  const catalogCount = fetchCalls.length;
+  const manifest = JSON.parse(fs.readFileSync(path.join(repoRoot, 'data/Civication/roleModels/manifest.json'), 'utf8'));
+  assert.strictEqual(fetchCalls.filter(p => p.startsWith('data/Civication/roleModels/')).length,
+    manifest.files.length + 1, 'explicit open loads manifest and each role once');
+  assert.strictEqual(TM.inspect().panelOpen, true);
+  TM.closePanel();
+  TM.openPanel();
+  await TM.loadRoles();
+  assert.strictEqual(fetchCalls.length, catalogCount, 'reopen and explicit load share cache');
   const roles = TM.listRoles();
   assert(Array.isArray(roles), 'listRoles skal returnere en Array');
   assert(roles.length > 50, `rolleliste skal bygges fra data (fikk ${roles.length})`);
