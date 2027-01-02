@@ -428,9 +428,9 @@
     doc.dispatchEvent(new Event("DOMContentLoaded", { bubbles: true }));
   }
 
-  async function startDayLayer() {
+  async function startDayLayer(phaseBridgeReady = false) {
     try {
-      await loadScripts(DAY_SCRIPTS);
+      await loadScripts(phaseBridgeReady ? DAY_SCRIPTS.filter(src => src !== "js/Civication/systems/day/dayCalendarBridge.js") : DAY_SCRIPTS);
       await (/** @type {any} */ (globalScope).CivicationDayBoot)?.start?.();
     } catch (error) {
       console.error("[CivicationShellLoader] day/mail-laget feilet (skallet er upåvirket)", error);
@@ -444,7 +444,22 @@
     revealLegacySections();
     const richMap = shouldLoadRichMap();
     Object.assign(globalScope, richMap ? RICH_MAP_FLAGS : LITE_MAP_FLAGS);
-    await loadScripts(SHELL_SCRIPTS);
+    // Map travel uses the same authoritative phase anchors as Min dag. Load
+    // the independent bridge immediately after its calendar owner, before any
+    // map UI, without making shell boot depend on the day/mail layer.
+    let phaseBridgeReady = false;
+    for (const src of SHELL_SCRIPTS) {
+      await injectScript(src);
+      if (src === "js/Civication/core/civicationCalendar.js") {
+        try {
+          await injectScript("js/Civication/systems/day/dayCalendarBridge.js");
+          phaseBridgeReady = typeof (/** @type {any} */ (globalScope)).CivicationCalendar?.getCurrentPhaseEndMinute === "function";
+        } catch (error) {
+          // The day layer retries it; missing phase never implies a time.
+          console.warn("[CivicationShellLoader] dagsfase ikke klar for reise ennå", error);
+        }
+      }
+    }
     if (richMap) {
       try {
         await loadScripts(RICH_MAP_SCRIPTS);
@@ -465,7 +480,7 @@
       }
     }
 
-    await startDayLayer();
+    await startDayLayer(phaseBridgeReady);
     return true;
   }
 
