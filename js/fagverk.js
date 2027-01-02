@@ -504,6 +504,46 @@
     host.hidden = false;
   }
 
+  const religionUrl = (area, topic, place) => MODEL.subjectUrl('religion', { universityArea: area, universityTopic: topic, place });
+  function religionOverview(model, placeId) {
+    if (model.universityError) return '<section id="religionUniversityEntry"><h3>Universitetsfaglig fordypning</h3><p>Fordypningen kunne ikke lastes. Grunnfaget er fortsatt tilgjengelig.</p></section>';
+    if (!model.university) return '';
+    return `<section id="religionUniversityEntry"><h3>Universitetsfaglig fordypning</h3><p class="fagverk-section-intro">Utforsk religionenes historie, praksis og betydning gjennom 72 emneartikler fordelt på 12 fagområder. Fordypningen bygger på fagets eksisterende kilder og metoder. Du kan lese fritt, uten å endre progresjonen i grunnfaget.</p><div class="fagverk-general-domain-grid">${model.university.areas.map(a => `<a class="fagverk-general-domain-card" href="${escapeHtml(religionUrl(a.id, '', placeId))}"><span class="fagverk-kicker">${a.topicIds.length} emneartikler</span><strong>${escapeHtml(a.label)}</strong><span>${escapeHtml(a.description)}</span><small>Les fordypningen →</small></a>`).join('')}</div></section>`;
+  }
+  async function renderReligionUniversity(model, areaId, topicId, placeId) {
+    const university = model.university;
+    if (!university || !university.areasById.has(areaId) || (topicId && university.topicToArea.get(topicId) !== areaId)) throw new Error('Ukjent eller utilgjengelig religionsfaglig fordypning.');
+    const area = university.areasById.get(areaId);
+    const overviewLink = escapeHtml(MODEL.subjectUrl('religion', {place:placeId}));
+    const areaLink = escapeHtml(religionUrl(areaId, '', placeId));
+    const host = document.getElementById('fagverkCanonicalEmne');
+    hideAllViews();
+    if (!topicId) {
+      const packets = await university.loadArea(areaId);
+      renderHero('Universitetsfaglig fordypning', area.label, `${packets.length} emneartikler`, area.description);
+      host.innerHTML = `<p><a href="${overviewLink}">← Religion – fagoversikt</a></p><div class="fagverk-canonical-emne-list">${packets.map(({article:a}) => `<a href="${escapeHtml(religionUrl(areaId,a.topic_id,placeId))}"><span><strong>${escapeHtml(a.title)}</strong><small>${escapeHtml(a.definition)}</small></span><b>Les →</b></a>`).join('')}</div>`;
+    } else {
+      const {article:a,claims,sources} = await university.loadArticle(areaId,topicId);
+      const e = escapeHtml;
+      const paragraphList = rows => rows.map(row=>`<p>${e(row)}</p>`).join('');
+      const bulletList = rows => `<ul>${rows.map(row=>`<li>${e(row)}</li>`).join('')}</ul>`;
+      const refs = row => `<p class="fagverk-kicker">Kilder: ${row.source_ids.map(id=>`<a href="#rel-source-${e(id)}">${e(sources.find(s=>s.id===id)?.title || id)}</a>`).join(' · ')} · Påstander: ${row.claim_ids.map(id=>`<a href="#rel-claim-${e(id)}">${e(id)}</a>`).join(' · ')}</p>`;
+      renderHero('Universitetsfaglig emneartikkel', a.title, area.label, a.definition);
+      host.innerHTML = `<p><a href="${overviewLink}">Religion</a> · <a href="${areaLink}">${e(area.label)}</a></p>
+      <section><h4>Bakgrunn og sammenheng</h4>${paragraphList(a.historical_or_systemic_background)}</section>
+      <section><h4>Teorier, forskere og funn</h4>${a.theories_researchers_and_findings.map(r=>`<article><h5>${e(r.title)}</h5><p>${e(r.content)}</p>${refs(r)}</article>`).join('')}</section>
+      <section><h4>Metoder og begrensninger</h4>${a.methods_and_limitations.map(r=>`<article><h5>${e(model.methodsById.get(r.method_id)?.title || r.method_id)}</h5><p>${e(r.application)}</p><p><strong>Begrensning:</strong> ${e(r.limitations)}</p></article>`).join('')}</section>
+      <section><h4>Faglige skillelinjer og uenighet</h4>${a.boundaries_and_disagreements.map(r=>`<article><h5>${e(r.question)}</h5>${bulletList(r.positions)}<p><strong>Nødvendig evidens:</strong> ${e(r.evidence_needed)}</p></article>`).join('')}</section>
+      <section><h4>Case og øvingssituasjoner</h4>${a.documented_cases_or_teaching_scenarios.map(r=>`<article><p class="fagverk-kicker">${r.case_status==='documented_method_case'?'Dokumentert metodecase':'Analytisk undervisningsscenario'}</p><h5>${e(r.title)}</h5><p>${e(r.analysis)}</p>${refs(r)}</article>`).join('')}</section>
+      <section><h4>Kjernespørsmål</h4>${bulletList(a.key_questions)}</section>
+      <section><h4>Faglig og representasjonsetisk avgrensning</h4><p>${e(a.representation_guard)}</p></section>
+      <section><h4>Kildegrunnlag</h4><details><summary>Påstander og kildehenvisninger</summary>${claims.map(c=>`<article id="rel-claim-${e(c.id)}"><strong>${e(c.id)}</strong><p>${e(c.claim)}</p><p>${c.source_ids.map(id=>`<a href="#rel-source-${e(id)}">${e(sources.find(s=>s.id===id)?.title || id)}</a>`).join(' · ')}</p></article>`).join('')}</details><ul>${sources.map(s=>`<li id="rel-source-${e(s.id)}"><a target="_blank" rel="noopener noreferrer" href="${e(s.url)}">${e(s.title)}</a> ${e([s.author,s.publisher,s.year].filter(Boolean).join(' · '))}<p>${e(s.source_location)}</p></li>`).join('')}</ul></section>
+      <p><a href="${areaLink}">← Tilbake til ${e(area.label)}</a></p>`;
+      host.querySelectorAll('a[href^="#rel-claim-"]').forEach(link=>link.addEventListener('click',()=>{const target=document.getElementById(link.hash.slice(1));const details=target?.closest('details');if(details)details.open=true;}));
+    }
+    host.hidden = false;
+  }
+
   function renderOverview(model, progress, placeId) {
     if (model.subject.id === 'historie' && model.source.curriculum?.status === 'active_curriculum_navigation') {
       renderHistoryCurriculumOverview(model, progress, placeId);
@@ -528,6 +568,7 @@
         <h3>Fagområder</h3>
         <div class="fagverk-general-domain-grid">${model.domains.map((domain) => domainCard(model, domain, progressById, placeId)).join('')}</div>
       </section>
+      ${religionOverview(model, placeId)}
       ${model.chapters.length ? `<section>
         <h3>Lærekapitler</h3>
         <div class="fagverk-general-domain-grid">${model.chapters.map((chapter) => `<a class="fagverk-general-domain-card" href="${escapeHtml(MODEL.chapterUrl(model.subject.id, chapter.id, { place: placeId }))}"><span class="fagverk-kicker">${chapter.role === 'specialization' ? 'Faglig fordypning' : 'Canonicalt grunnkapittel'}</span><strong>${escapeHtml(chapter.title)}</strong><span>${escapeHtml(chapter.subtitle)}</span><small>Les kapittelet →</small></a>`).join('')}</div>
@@ -681,6 +722,8 @@
     const chapterId = text(params.get('chapter'));
     const placeId = text(params.get('place'));
     const selectedConcept = text(params.get('concept'));
+    const universityArea = text(params.get('universityArea'));
+    const universityTopic = text(params.get('universityTopic'));
     const loading = document.getElementById('fagverkLoading');
     const content = document.getElementById('fagverkContent');
     const errorBox = document.getElementById('fagverkError');
@@ -688,6 +731,7 @@
     try {
       if (!subjectId) throw new Error('Mangler subject i adressen. Åpne faget fra Fagverkforsiden.');
       const model = await MODEL.load(subjectId);
+      if ((universityArea || universityTopic) && (model.subject.id !== 'religion' || !universityArea || domainId || emneId || chapterId || selectedConcept)) throw new Error('Ugyldig kombinasjon av faglige ruter.');
       const domain = domainId ? model.domainsById.get(domainId) : null;
       const emne = emneId ? model.emnersById.get(emneId) : null;
       const chapter = chapterId ? model.chaptersById.get(chapterId) : null;
@@ -708,7 +752,8 @@
       renderChapterNav(model, chapterId, placeId);
       renderPlaceContext(model, placeId);
 
-      if (chapter) await renderChapter(model, chapter, selectedConcept);
+      if (universityArea) await renderReligionUniversity(model, universityArea, universityTopic, placeId);
+      else if (chapter) await renderChapter(model, chapter, selectedConcept);
       else if (emne) renderEmne(model, emne, placeId, selectedConcept);
       else if (domain) renderDomain(model, domain, progress, placeId);
       else renderOverview(model, progress, placeId);
