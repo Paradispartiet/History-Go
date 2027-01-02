@@ -266,6 +266,13 @@
   // konkrete rollemailen som faglige perspektiver; de er ikke en fri kontaktliste.
   // Maks tre per mail holder koblingen lesbar. Utvalget roterer deterministisk
   // mellom mailer/dager, slik at hele den relevante samlingen kan komme frem over tid.
+  // Role mail does not provide adjacent attribution or uncropped photo
+  // framing. The generated index already omits these URLs; guard direct rows too.
+  function captionlessPortrait(person) {
+    if (person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true) return null;
+    return norm(person?.cardImage || person?.image) || null;
+  }
+
   async function loadHistoryPeople(roleModel, mail) {
     const bridge = window.CivicationHistoryPeopleBridge;
     const category = norm(roleModel?.category);
@@ -281,7 +288,7 @@
           description: norm(person?.desc),
           place_id: norm(person?.placeId) || null,
           year: Number.isFinite(Number(person?.year)) ? Number(person.year) : null,
-          image: norm(person?.cardImage || person?.image) || null
+          image: captionlessPortrait(person)
         }))
         .filter(person => person.id && person.name);
     } catch {
@@ -356,7 +363,7 @@
         id: person.id, name: person.name, category: person.category,
         description: norm(person.desc), place_id: norm(person.placeId) || null,
         year: Number.isFinite(Number(person.year)) ? Number(person.year) : null,
-        image: norm(person.cardImage || person.image) || null,
+        image: captionlessPortrait(person),
         relevance: relevantById.get(person.id)
       }));
       return result(people.length ? "linked" : "no_collected_candidate", people);

@@ -71,10 +71,16 @@ function toLightPerson(row: PersonRow): LightPerson | null {
   if (placeId) light.placeId = placeId;
   const year = Number(row.year);
   if (Number.isFinite(year)) light.year = year;
-  const image = str(row.image);
-  if (image) light.image = image;
-  const cardImage = str(row.cardImage);
-  if (cardImage) light.cardImage = cardImage;
+  // This compact index feeds surfaces without adjacent credit or full-image
+  // framing. Keep the person and aliases, but not a restricted portrait URL.
+  const imageMeta = row.imageMeta && typeof row.imageMeta === "object"
+    ? row.imageMeta as Record<string, unknown> : {};
+  if (imageMeta.adjacentCredit !== true && imageMeta.preserveFullImage !== true) {
+    const image = str(row.image);
+    if (image) light.image = image;
+    const cardImage = str(row.cardImage);
+    if (cardImage) light.cardImage = cardImage;
+  }
   if (Array.isArray(row.legacyIds)) {
     const aliases = [...new Set(row.legacyIds.map(str).filter(Boolean))];
     if (aliases.length) light.legacyIds = aliases;

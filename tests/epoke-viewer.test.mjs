@@ -365,7 +365,11 @@ test("a place domain without an epoch catalogue stays in its own domain", async 
 
 test("History v2 renders cross-category evidence, analysis, sources and an interactive parallel track", async () => {
   const { dom, w } = makeWindow();
-  w.PEOPLE = [{ id: "historiker_a", name: "Historiker A", image: "bilder/people/historiker-a.webp" }];
+  w.PEOPLE = [
+    { id: "historiker_a", name: "Historiker A", image: "bilder/people/historiker-a.webp" },
+    { id: "credit", name: "Kreditering", image:"credit.jpg",cardImage:"credit-card.jpg",imageMeta:{adjacentCredit:true} },
+    { id: "watermark", name: "Vannmerket", image:"full.jpg",cardImage:"padded.png",imageMeta:{preserveFullImage:true} }
+  ];
   const industrial = w.EPOKER_INDEX.byDomain.historie.byId.industrial;
   industrial.analysis = {
     what_changed: "Arbeid og transport ble organisert på nye måter.",
@@ -396,7 +400,7 @@ test("History v2 renders cross-category evidence, analysis, sources and an inter
                   ]
                 }],
                 connections: {
-                  person_ids: ["historiker_a"],
+                  person_ids: ["historiker_a", "credit", "watermark"],
                   works: [{ id: "arkivobjekt", title: "Arkivprotokollen", type: "dokument" }],
                   stories: [
                     { id: "fortelling_a", title: "Omsorg før velferdsstaten", year: 1890, type: "historical_place" },
@@ -466,6 +470,12 @@ test("History v2 renders cross-category evidence, analysis, sources and an inter
   assert.equal(root.querySelectorAll('[data-story-id="fortelling_a"]').length, 1);
   assert.doesNotMatch(root.querySelector(".hg-epoke-connections").textContent, /Omsorg før velferdsstaten/);
   assert.ok(root.querySelector('[data-epoke-person-id="historiker_a"] img'));
+  for (const id of ["credit", "watermark"]) {
+    const button = root.querySelector('[data-epoke-person-id="'+id+'"]');
+    assert.ok(button);
+    assert.match(button.textContent,id==="credit"?/Kreditering/:/Vannmerket/);
+    assert.equal(button.querySelector("img"),null);
+  }
   assert.equal(root.querySelector(".hg-epoke-milestone .hg-epoke-source").getAttribute("href"), "https://example.test/source");
   assert.equal(w.PLACES.find((place) => place.id === "d").domain, "helse", "primary category remains unchanged");
 

@@ -307,7 +307,7 @@
           description: norm(person?.description || person?.desc),
           place_id: norm(person?.place_id || person?.placeId) || null,
           year: Number.isFinite(Number(person?.year)) ? Number(person.year) : null,
-          image: norm(person?.image) || null,
+          image: person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true ? null : norm(person?.image) || null,
           relevance: person?.relevance || null
         };
       })

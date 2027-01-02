@@ -678,6 +678,13 @@ function closeBadgeModal() {
 // ------------------------------------------------------------
 // PERSONER
 // ------------------------------------------------------------
+/** Compact profile thumbnails cannot show adjacent source credit or ensure full framing.
+ * @param {any} person
+ */
+function profilePortraitRequiresContext(person) {
+  return person?.imageMeta?.adjacentCredit === true || person?.imageMeta?.preserveFullImage === true;
+}
+
 function renderPeopleCollection() {
   const grid = document.getElementById("peopleGrid");
   if (!grid) return;
@@ -694,7 +701,7 @@ function renderPeopleCollection() {
 
   grid.innerHTML = peopleUnlocked.map(p => `
     <div class="avatar-card" data-person="${p.id}">
-      ${p.image
+      ${p.image && !profilePortraitRequiresContext(p)
         ? `<img src="${p.image}" class="avatar-img">`
         : `<div class="avatar-img" style="display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.15);border-radius:999px;">👤</div>`
       }
@@ -771,7 +778,7 @@ function renderTimeline() {
       id:p.id,
       name:p.name,
       year:Number(p.year)||0,
-      image: p.image || `bilder/people/${p.id}.PNG`
+      image: profilePortraitRequiresContext(p) ? "" : p.image || `bilder/people/${p.id}.PNG`
     }))
   ].sort((a,b)=>a.year - b.year);
 
@@ -783,7 +790,7 @@ function renderTimeline() {
 
   body.innerHTML = items.map(x => `
     <div class="timeline-card ${x.type}" data-id="${x.id}">
-      <img src="${x.image}">
+      ${x.image ? `<img src="${x.image}">` : ""}
       <div class="timeline-name">${x.name}</div>
       <div class="timeline-year">${x.year || "–"}</div>
     </div>
@@ -843,7 +850,8 @@ function renderCollectionCards() {
       id: p.id,
       name: p.name,
       year: Number(p.year) || 0,
-      image: p.cardImage
+      image: p.cardImage,
+      hideImage: false
     }));
 
   const personCards = PEOPLE
@@ -852,7 +860,8 @@ function renderCollectionCards() {
       id: p.id,
       name: p.name,
       year: Number(p.year) || 0,
-      image: p.imageCard
+      image: p.imageCard,
+      hideImage: profilePortraitRequiresContext(p)
     }));
 
   const items = [...placeCards, ...personCards].sort((a,b) => a.year - b.year);
@@ -864,7 +873,7 @@ function renderCollectionCards() {
 
   body.innerHTML = items.map(x => `
     <div class="collection-card" data-id="${x.id}">
-      <img src="${x.image}" alt="${x.name}">
+      ${x.hideImage ? "" : `<img src="${x.image}" alt="${x.name}">`}
       <div class="collection-card-name">${x.name}</div>
       <div class="collection-card-year">${x.year || ""}</div>
     </div>

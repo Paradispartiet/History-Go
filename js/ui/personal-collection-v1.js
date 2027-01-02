@@ -108,6 +108,8 @@
 
   function imageFor(name, id) {
     const row = byId(name, id);
+    // Recent cards cannot guarantee adjacent credit or uncropped framing.
+    if (name === "PEOPLE" && (row?.imageMeta?.adjacentCredit === true || row?.imageMeta?.preserveFullImage === true)) return "";
     return s(row?.cardImage || row?.imageCard || row?.image || row?.frontImage || row?.icon);
   }
 

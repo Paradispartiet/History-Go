@@ -73,7 +73,9 @@
       }
 
       const script = document.createElement("script");
-      script.src = new URL("js/ui/epoke-viewer.js", document.baseURI).toString();
+      const viewerUrl = new URL("js/ui/epoke-viewer.js", document.baseURI);
+      viewerUrl.searchParams.set("v", "20270102-portrait-rights1");
+      script.src = viewerUrl.toString();
       script.async = true;
       script.dataset.hgEpokeViewer = "1";
       script.addEventListener("load", () => resolve(getEpokeViewer() || null), { once: true });

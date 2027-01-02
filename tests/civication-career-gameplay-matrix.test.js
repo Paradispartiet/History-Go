@@ -21,6 +21,9 @@ assert.strictEqual(new Set(matrix.worlds.map((world) => world.key)).size, matrix
 assert(matrix.worlds.every((world) =>
   (world.artifacts?.role_tests || []).every((file) => !/^tests\/civication-psychology-room-/.test(file))
 ), 'Psychology Room learning tests must not certify any Civication career world');
+assert(matrix.worlds.every((world) =>
+  (world.artifacts?.role_tests || []).every((file) => file !== 'tests/civication-portrait-rights.test.js')
+), 'Cross-role portrait rights tests must not certify any Civication career world');
 
 const canonicalCategories = new Set(categoryContract.runtimeCategories || []);
 assert(matrix.worlds.every((world) => canonicalCategories.has(world.category)), 'career matrix contains only canonical runtime categories');
