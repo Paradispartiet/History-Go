@@ -31,9 +31,9 @@ const reports=[];
 let browser;
 try {
  browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_BIN||undefined,args:['--no-sandbox','--disable-dev-shm-usage']});
- for (const width of [390,1440]) {
-  const viewport={width,height:width===390?844:1000};
-  const context=await browser.newContext({viewport,isMobile:width===390,hasTouch:width===390});
+ for (const width of [390,768,1440]) {
+  const viewport={width,height:width===390?844:width===768?1024:1000};
+  const context=await browser.newContext({viewport,isMobile:width<=768,hasTouch:width<=768});
   await context.addInitScript(()=>{
    localStorage.setItem('hg_onboarding_shown_v1','1');
    localStorage.setItem('HG_TEST_MODE','1');
@@ -49,26 +49,30 @@ try {
    await page.evaluate(place=>window.openPlaceCard(place),data.place);
    await page.waitForFunction(()=>document.getElementById('pcFrontImage')?.complete && document.getElementById('pcFrontImage')?.naturalWidth>0,null,{timeout:25000});
    const photo=await page.locator('#pcFrontImage').evaluate(img=>({src:img.currentSrc||img.src,width:img.naturalWidth,height:img.naturalHeight}));
-   assert.ok(photo.src.includes('sentrum_scene_front_portrait.webp'),'Wrong Sentrum Scene portrait');
-   entry.checks.push('Portrait WebP decoded in real PlaceCard');
+   assert.ok(photo.src.includes('sentrum-scene-front-2013-portrait-original.jpg'),'Wrong Sentrum Scene portrait');
+   assert.deepEqual([photo.width,photo.height],[1728,2592],'actual original portrait must be standing');
+   await page.waitForFunction(()=>['pcHeaderImage','pcFrontImage'].every(id=>{const img=document.getElementById(id),r=img?.getBoundingClientRect();return img?.complete&&img.naturalWidth>0&&r?.width>0&&r?.height>0&&getComputedStyle(img).objectFit==='cover'}),null,{timeout:25000});
+   const composition=await page.evaluate(()=>{
+    const inspect=id=>{const n=document.getElementById(id),r=n.getBoundingClientRect(),style=getComputedStyle(n);return {src:n.currentSrc||n.src,ratio:n.naturalWidth/n.naturalHeight,frame:r.width/r.height,fit:style.objectFit,position:style.objectPosition,visibleFraction:Math.min((n.naturalWidth/n.naturalHeight)/(r.width/r.height),(r.width/r.height)/(n.naturalWidth/n.naturalHeight))};};
+    return {hero:inspect('pcHeaderImage'),front:inspect('pcFrontImage')};
+   });
+   assert.ok(composition.hero.src.includes('sentrum-scene-samfunnshuset-2009-original.jpg'));
+   assert.equal(composition.hero.fit,'cover');assert.equal(composition.front.fit,'cover');
+   assert.equal(composition.hero.position,data.place.imageComposition.heroPosition);
+   assert.equal(composition.front.position,data.place.imageComposition.portraitPosition);
+   assert.ok(composition.hero.visibleFraction>=0.5,'Hero crops majority: '+JSON.stringify(composition.hero));
+   assert.ok(composition.front.visibleFraction>=0.75,'Portrait crops too much: '+JSON.stringify(composition.front));
+   entry.checks.push('Licensed original hero and genuine portrait pass actual phone/tablet/desktop source retention');
+   entry.checks.push('Independent original front photograph decoded in real PlaceCard');
 
    await page.waitForFunction(title=>{const el=document.getElementById('pcQuizCardContent');return !el?.hidden && el?.querySelector('h3')?.textContent===title && el.querySelectorAll('.pc-rendered-quiz-list > li').length===10},card.title,{timeout:20000});
    const flip=page.locator('#pcFrontCardFlip');
    await page.evaluate(()=>document.querySelector('#hgOnboardingModal .hg-onb-close')?.click());
-   await flip.scrollIntoViewIfNeeded();
-   // The card may extend beyond a mobile viewport; click the first unobstructed point.
-   const point=await flip.evaluate(el=>{
-     const r=el.getBoundingClientRect(),minY=Math.max(r.top,0),maxY=Math.min(r.bottom,innerHeight);
-     for(const fraction of [0.5,0.75,0.25,0.9,0.1]){
-       const y=minY+(maxY-minY)*fraction;
-       for(const x of [r.left+20,r.left+r.width/2]){
-         if(el.contains(document.elementFromPoint(x,y)))return {x:x-r.left,y:y-r.top};
-       }
-     }
-     return null;
-   });
-   assert.ok(point,'PlaceCard flip not clickable');
-   await flip.click({position:point,timeout:20000});
+   // Direct photo viewing now has a separate visible QuizCard button.
+   // Exercise the public user control, then assert the canonical flip owner.
+   const publicFlip=page.locator('#placeCard .pc-photo-quiz-flip');
+   await publicFlip.waitFor({state:'visible',timeout:20000});
+   await publicFlip.click({timeout:20000});
    assert.equal(await flip.evaluate(el=>el.classList.contains('is-flipped')),true);
    await page.locator('#pcQuizExpandBtn').click({timeout:20000});
    const expanded=page.locator('#pcQuizExpanded');
@@ -146,4 +150,4 @@ try {
  await new Promise(resolve=>server.close(resolve));
  fs.writeFileSync(path.join(out,'report.json'),JSON.stringify({scope:'Real app on 390 and 1440; no mocks; fullquiz separately',reports},null,2)+'\n');
 }
-assert.deepEqual(reports.map(r=>r.status),['PASS','PASS'],'Both viewports must pass Sentrum Scene PlaceCard/Fagverk QA');
+assert.deepEqual(reports.map(r=>r.status),['PASS','PASS','PASS'],'Phone, tablet and desktop must pass Sentrum Scene PlaceCard/Fagverk QA');

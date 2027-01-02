@@ -89,6 +89,14 @@ test('actual native map/GeoJSON marker uses the same display point while canonic
  assert.equal(feature.properties.mapDisplayOnly,true);assert.match(feature.properties.coordinateTrustNote,/GPS-innsjekk uendret/);
  assert.equal(p.coordinateTrust,ctx.HGMap.getCoordinateTrust(old));
  assert.deepEqual({lat:p.lat,lon:p.lon,r:p.r},before);
+ // Same actual native GeoJSON path for the individually approved Oslo place.
+ const lambert={...lambertSample,category:'historie'};
+ ctx.HGMap.setPlaces([p,lambert]);
+ const lambertFeature=sources.get('hg-places').data.features.find(f=>f.properties.id===lambert.id);
+ assert.ok(lambertFeature);
+ assert.deepEqual(JSON.parse(JSON.stringify(lambertFeature.geometry.coordinates)),[lambertPoint.lon,lambertPoint.lat]);
+ assert.equal(lambertFeature.properties.mapDisplayOnly,true);
+ assert.deepEqual([lambert.lat,lambert.lon,lambert.r],[lambertOld.lat,lambertOld.lon,lambertOld.r]);
 });
 
 import {createRequire} from 'node:module';
@@ -164,7 +172,7 @@ test('the two actual approved places have exact display metadata across canonica
   assert.equal(JSON.stringify(canon.mapDisplayCoordinate),JSON.stringify(row.mapDisplayCoordinate));
   assert.deepEqual(payload.mapDisplayCoordinate,canon.mapDisplayCoordinate);
  }
- for(const p of index)if(!p.id.startsWith('lisbon_'))assert.equal(p.mapDisplayCoordinate,undefined,'no unscoped display overrides');
+ for(const p of index)if(!p.id.startsWith('lisbon_')&&p.id!=='lambertseter_gard')assert.equal(p.mapDisplayCoordinate,undefined,'no unscoped display overrides');
 });
 
 test('Pink Street documentary source and credits are synchronized and original cache suffix is retained',()=>{
@@ -183,4 +191,70 @@ test('Pink Street documentary source and credits are synchronized and original c
  }
  assert.deepEqual(payload.imageMeta,canon.imageMeta);
  assert.match(read('index.html'),/js\/app\.js\?v=[^"]*lisboa-display-coordinate-v1[^"]*criciuma-header-pt-v1044-map-credit1-muzoo-v1077(?:-20261230-compact-footer1)?"/);
+});
+
+const lambertOld={id:'lambertseter_gard',name:'Lambertseter gård',lat:59.8736713675549,lon:10.814339406372168,r:60};
+const lambertPoint={displayOnly:true,lat:59.87208559536245,lon:10.814247632541534,locatorType:'building',sourceProvider:'osm',sourceObjectId:'osm:way:159296981',sourceUrl:'https://www.openstreetmap.org/way/159296981',geocodeAccuracy:'building',coordRole:'display_marker',coordType:'address_inside_named_building',coordStatus:'verified_geometry',coordNote:'Geonorge 2C, gnr/bnr 159/1, 3.5 m inside named OSM building; digital display only, not a physical entry or GPS anchor.'};
+const lambertSample={...lambertOld,mapDisplayCoordinate:lambertPoint};
+
+test('Lambertseter approved building point moves the map only, not GPS or other Oslo places',()=>{
+ const map=loadMap(),before=JSON.stringify(lambertSample);
+ const actual=map.getDisplayCoordinate(lambertSample);
+ assert.deepEqual([actual.lat,actual.lon,actual.trust,actual.displayOnly],[lambertPoint.lat,lambertPoint.lon,'verified',true]);
+ assert.equal(JSON.stringify(lambertSample),before);
+ for(const p of [{...lambertSample,id:'other_oslo_place'},{...lambertSample,mapDisplayCoordinate:{...lambertPoint,r:60}},{...lambertSample,mapDisplayCoordinate:{...lambertPoint,coordRole:'unlock_point'}},{...lambertSample,mapDisplayCoordinate:{...lambertPoint,sourceObjectId:'not_verified'}},{...lambertSample,mapDisplayCoordinate:{...lambertPoint,sourceObjectId:'osm:way:111548139'}}]){
+  const fallback=map.getDisplayCoordinate(p);
+  assert.deepEqual([fallback.lat,fallback.lon,fallback.displayOnly],[lambertOld.lat,lambertOld.lon,false]);
+ }
+});
+
+test('Lambertseter indexed display point wins over stale cached payload, while old GPS is unchanged',()=>{
+ const indexed={...lambertSample,sourceFile:'places/lambertseter.json'};
+ const cached={...lambertSample,mapDisplayCoordinate:{...lambertPoint,lat:59.8800},popupDesc:'cached'};
+ const ctx={window:null,console,PLACES:[indexed],navigator:{onLine:true}};ctx.window=ctx;
+ vm.runInNewContext(read('js/data/place-open-loader.js'),ctx);
+ let result=ctx.HGPlaceOpen.mergeIndexedGeography(cached);
+ assert.equal(result.mapDisplayCoordinate.lat,lambertPoint.lat);
+ assert.deepEqual([result.lat,result.lon,result.r],[lambertOld.lat,lambertOld.lon,lambertOld.r]);
+ ctx.PLACES=[{...lambertOld,sourceFile:'places/lambertseter.json'}];
+ assert.equal(ctx.HGPlaceOpen.mergeIndexedGeography(cached).mapDisplayCoordinate,undefined);
+});
+
+test('Lambertseter map camera uses the approved point and opens the same place',()=>{
+ const h=loadCamera(lambertSample,{lat:lambertOld.lat,lng:lambertOld.lon},loadMap());
+ assert.equal(h.win.HGMapView.openPlace(lambertSample.id),true);
+ assert.equal(h.flights.length,1,"camera must fly to the distinct digital point");
+ assert.deepEqual(h.flights[0].center,[lambertPoint.lon,lambertPoint.lat]);
+ h.setCenter({lat:lambertPoint.lat,lng:lambertPoint.lon});h.once[0]();assert.deepEqual(h.opened,[lambertOld.id]);
+});
+
+test('Lambertseter real GPS visit/discovery permissions remain byte-for-byte equivalent at both points',()=>{
+ for(const pos of [lambertOld,lambertPoint,{lat:59.86,lon:10.80}]){
+  for(const withHelper of [true,false]){
+   const before=gpsRuntime({...lambertOld},pos,withHelper),after=gpsRuntime(structuredClone(lambertSample),pos,withHelper);
+   assert.deepEqual(JSON.parse(JSON.stringify(before.win.getPlaceDistanceTargets(lambertOld))),JSON.parse(JSON.stringify(after.win.getPlaceDistanceTargets(lambertSample))));
+   assert.deepEqual(JSON.parse(JSON.stringify(before.physical.getPhysicalVisitGate(before.win,lambertOld))),JSON.parse(JSON.stringify(after.physical.getPhysicalVisitGate(after.win,lambertSample))));
+   before.discovery.autoUnlockPlacesFromPosition(pos.lat,pos.lon);after.discovery.autoUnlockPlacesFromPosition(pos.lat,pos.lon);
+   assert.deepEqual(after.visits,before.visits);
+   if(pos===lambertPoint)assert.deepEqual(after.visits,[],'digital-only point is 176m from old 60m GPS radius');
+   if(pos===lambertOld)assert.deepEqual(after.visits,[lambertOld.id]);
+  }
+ }
+});
+
+test('Lambertseter only adds approved display metadata across actual source, index and runtime; GPS fields remain original',()=>{
+ const index=JSON.parse(read('data/places/places_index.json'));
+ const row=index.find(p=>p.id===lambertOld.id);assert.ok(row);
+ const canon=JSON.parse(read('data/'+row.sourceFile)),payload=JSON.parse(read('data/runtime/place-open/'+lambertOld.id+'.json')).place;
+ for(const p of [canon,row,payload]){
+   assert.deepEqual([p.lat,p.lon,p.r],[lambertOld.lat,lambertOld.lon,lambertOld.r]);
+   assert.equal(p.address.number,'2B');
+   assert.equal(p.sourceObjectId,'geonorge-adresser-v1:0301:14120:2B');
+   assert.ok(p.mapDisplayCoordinate,'approved display override absent');
+   assert.deepEqual([p.mapDisplayCoordinate.lat,p.mapDisplayCoordinate.lon,p.mapDisplayCoordinate.sourceObjectId],[lambertPoint.lat,lambertPoint.lon,lambertPoint.sourceObjectId]);
+   assert.ok(!('r' in p.mapDisplayCoordinate)&&!('anchors' in p.mapDisplayCoordinate));
+   const c=loadMap().getDisplayCoordinate(p);assert.deepEqual([c.lat,c.lon,c.displayOnly],[lambertPoint.lat,lambertPoint.lon,true]);
+ }
+ assert.deepEqual(canon.mapDisplayCoordinate,row.mapDisplayCoordinate);
+ assert.deepEqual(canon.mapDisplayCoordinate,payload.mapDisplayCoordinate);
 });

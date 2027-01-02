@@ -16,7 +16,9 @@ const sourceById = new Map(sourceQuestions.map(question => [question.id, questio
 
 test('Vår Frelsers keeps its existing Place and 4 × 7 Knowledge-linked questions', () => {
   assert.equal(place.id, placeId);
-  assert.equal(place.fagverk?.article?.length, 3);
+  // The sourced place article is now full Fagverk; quiz/card parity remains unchanged.
+  assert.equal(place.fagverk?.level, 'full');
+  assert.equal(place.fagverk?.article?.length, 6);
   assert.equal(quiz.sets.length, 4);
   assert.deepEqual(quiz.sets.map(set => set.questions.length), [7, 7, 7, 7]);
   assert.ok(place.image);

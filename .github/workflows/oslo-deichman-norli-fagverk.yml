@@ -1,0 +1,28 @@
+name: Oslo Deichman and Norli Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/litteratur/oslo/places_litteratur/deichman_grunerlokka.json'
+      - 'data/places/litteratur/oslo/places_litteratur/norli_universitetsgata.json'
+      - 'data/runtime/place-open/deichman_grunerlokka.json'
+      - 'data/runtime/place-open/norli_universitetsgata.json'
+      - 'bilder/places/litteratur/deichman-schous-2008-original.jpg'
+      - 'bilder/places/litteratur/deichman-schous-skarpmoen-original.jpg'
+      - 'bilder/places/litteratur/norli-universitetsgata-2025-original.jpg'
+      - 'tests/oslo-deichman-norli-fagverk.test.mjs'
+      - '.github/workflows/oslo-deichman-norli-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-deichman-norli-fagverk.test.mjs

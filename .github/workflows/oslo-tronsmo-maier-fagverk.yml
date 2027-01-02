@@ -1,0 +1,26 @@
+name: Oslo Tronsmo and Ruth Maier Fagverk source QA
+on:
+  pull_request:
+    paths:
+      - 'data/places/litteratur/oslo/places_litteratur/tronsmo_bokhandel.json'
+      - 'data/places/litteratur/oslo/places_litteratur/ruth_maier_minne.json'
+      - 'data/runtime/place-open/tronsmo_bokhandel.json'
+      - 'data/runtime/place-open/ruth_maier_minne.json'
+      - 'bilder/places/litteratur/dalsbergstien-3-original.jpg'
+      - 'tests/oslo-tronsmo-maier-fagverk.test.mjs'
+      - '.github/workflows/oslo-tronsmo-maier-fagverk.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  source-and-projection:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test tests/oslo-tronsmo-maier-fagverk.test.mjs
