@@ -80,6 +80,9 @@ try {
    // fallback is valid only when no canonical portrait asset is available.
    const portraitCandidates=data.people.flatMap(p=>[p.cardImage,p.imageCard,p.image]).filter(Boolean);
    const availablePortraits=portraitCandidates.filter(src=>/^https?:\/\//i.test(src)||fs.existsSync(path.resolve(root,src.replace(/^\/+/,''))));
+   // Compact preview has no adjacent attribution or full-image framing.
+   const eligiblePreviewCandidates=data.people.filter(p=>p.imageMeta?.adjacentCredit!==true&&p.imageMeta?.preserveFullImage!==true).flatMap(p=>[p.cardImage,p.imageCard,p.image]).filter(Boolean);
+   const availablePreviewPortraits=eligiblePreviewCandidates.filter(src=>availablePortraits.includes(src));
    await page.waitForFunction(({expected,hasPortrait})=>{
      const card=document.getElementById('placeCard');
      const source=document.getElementById('pcPeopleIcon');
@@ -98,9 +101,9 @@ try {
        return !hasPortrait&&Boolean(symbol)&&!photo&&inline.querySelector(':scope > span[aria-hidden="true"]')?.textContent===symbol;
      }
      const rect=source.getBoundingClientRect();return rect.width>0&&rect.height>0;
-   },{expected:data.people.length,hasPortrait:availablePortraits.length>0},{timeout:25000});
+   },{expected:data.people.length,hasPortrait:availablePreviewPortraits.length>0},{timeout:25000});
    const actualPreview=await peopleSource.evaluate(el=>el.querySelector(':scope > img')?'portrait':'symbol');
-   if(actualPreview==='symbol')assert.equal(availablePortraits.length,0,'Available portrait must not silently become a fallback');
+   if(actualPreview==='symbol')assert.equal(availablePreviewPortraits.length,0,'An available unprotected portrait must not silently become a fallback');
    entry.checks.push('Contextual People control: '+actualPreview+'; count '+data.people.length+'; missing canonical portrait paths '+portraitCandidates.filter(p=>!availablePortraits.includes(p)).join(', '));
    assert.equal(await peopleSource.getAttribute('aria-hidden'),'false');
    const editorial=await page.locator('#placeCard').evaluate(card=>card.classList.contains('is-place-sheet-direct')&&card.classList.contains('is-unified-place'));

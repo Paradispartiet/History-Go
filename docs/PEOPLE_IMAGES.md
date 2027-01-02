@@ -157,3 +157,9 @@ Endringer i tillatte kilder, lisensmatrise, kandidatformat, review-payload, writ
 3. dette dokumentet;
 4. relevante Actions-workflows;
 5. people schema/audit dersom canonical personfelter endres.
+
+### Avgrenset engangsreparasjon – fem manglende portretter (2027-01-02)
+
+Den eksplisitte eiergodkjente reparasjonen er begrenset til de fem gamle, manglende filreferansene for Bugge Wesseltoft, Mari Boine, Joachim Nielsen, Morten Harket og Sigrid. Den låste manifestfilen `data/people/missing_portraits_20270102.json` dokumenterer eksakt identitet, eksisterende canonical-preimage, kilder, lisens, kreditering, originalhash og målfiler. Den ordinære apply-funksjonen avviser fortsatt eksisterende bildefelt; bare `--repair-missing-five`, den komplette anmeldte femvalgspakken og den eksakte, hash-låste manifestfilen kan bruke denne særskilte stien. Både Git HEAD, Git-indeksen og case-insensitiv filkontroll må fastslå at gamle og nye filer ikke finnes. Alle fem originale JPEG-filer må være verifisert før noen skriving. Originalene endres ikke. Joachims separate 780×780 transparente kort beholder alle 425×624 originale piksler og vannmerket.
+
+`apply-exact-five-missing-portraits-20270102.yml` bruker egen lese-begrenset PR-kontroll og den samme verifikasjonen ved sammenslåing av det låste manifestet. Bare den verifiserte output-pakken kan åpne et separat draft-PR; den kan ikke publiseres direkte til main. Scope-kontrollen sammenligner alle People-identiteter, alle stedspayloads utenom de fem portrettfeltene, alle øvrige krediteringer og hele Civication-indeksen. Bugge og Joachim skal ha dokumentert kreditt i People-visningen; kompakte Civication-flater presenterer nøytral profil uten portrait-URL når kreditt/helbilde ikke kan oppfylles. Ingen kildeutvidelse, andre portrettutskiftninger, quiz-, GPS- eller stedssystemendringer er omfattet.
