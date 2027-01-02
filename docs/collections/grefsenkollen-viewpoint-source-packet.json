@@ -15,6 +15,18 @@
       "url": "https://www.grefsenkollen.no/historie",
       "publisher": "Grefsenkollen restaurant",
       "supports": "Virksomhetens egen historikk; brukes med attribusjon."
+    },
+    {
+      "id": "ridge",
+      "url": "https://oslobyleksikon.no/side/Grefsen%C3%A5sen",
+      "publisher": "Oslo byleksikon",
+      "supports": "Åsens historie; gjelder større landskap enn utsiktspunktet."
+    },
+    {
+      "id": "restaurant_lexicon",
+      "url": "https://oslobyleksikon.no/side/Grefsenkollen_restaurant",
+      "publisher": "Oslo byleksikon",
+      "supports": "Arkitekt og dokumentert krigsbruk; omstridte årstall utelatt."
     }
   ],
   "descDraft": "Fra Grefsenkollen ser man Oslo, fjorden, Holmenkollen og Marka. Utsikten er selve turmålet; sportsstua ved toppen forteller om et utfartsliv der servering, skiturer og kulturarrangementer møtes.",
@@ -48,6 +60,61 @@
       "id": "festival",
       "source": "venue",
       "text": "Historikken daterer første OverOslo til 2011."
+    },
+    {
+      "id": "additional_7",
+      "source": "ridge",
+      "text": "Grefsenåsen ligger sørvest i Lillomarka."
+    },
+    {
+      "id": "additional_8",
+      "source": "ridge",
+      "text": "Området var gårdsskog til Østre Grefsen."
+    },
+    {
+      "id": "additional_9",
+      "source": "ridge",
+      "text": "Naturparken var et kommunalt friluftsprosjekt."
+    },
+    {
+      "id": "additional_10",
+      "source": "ridge",
+      "text": "Rensing og oppdemming skulle gi badeplass."
+    },
+    {
+      "id": "additional_11",
+      "source": "ridge",
+      "text": "Sandakerbekken begynner i Grefsenåsen."
+    },
+    {
+      "id": "additional_12",
+      "source": "ridge",
+      "text": "Hytta er et spor etter boligmangel."
+    },
+    {
+      "id": "additional_13",
+      "source": "restaurant_lexicon",
+      "text": "Sverre Poulsen var arkitekten."
+    },
+    {
+      "id": "additional_14",
+      "source": "restaurant_lexicon",
+      "text": "Sambandet gikk til Korsvolltoppen."
+    },
+    {
+      "id": "additional_15",
+      "source": "restaurant_lexicon",
+      "text": "Posten lå i restaurantens første etasje."
+    },
+    {
+      "id": "additional_16",
+      "source": "restaurant_lexicon",
+      "text": "Milorg overtok etter frigjøringen."
+    },
+    {
+      "id": "additional_17",
+      "source": "restaurant_lexicon",
+      "text": "Antennene inngikk i sambandsanlegget."
     }
   ],
   "quizCardDraft": [
@@ -231,5 +298,314 @@
     "description": "Publisert turforslag fra Akebakken i Grefsenkollveien via vei, bom/parkering og sti til Grefsenkollen.",
     "boundary": "Dokumenterer vanlig turadkomst til Grefsenkollen, men ikke nøyaktig siste meter til OSM-punktet, dagens føre eller universell tilgjengelighet.",
     "status": "route_source_reviewed_anchor_approach_not_verified"
+  },
+  "fullQuizDraft": [
+    {
+      "q": "Hvilken fjord inngår i utsikten?",
+      "options": [
+        "Oslofjorden",
+        "Sognefjorden",
+        "Trondheimsfjorden"
+      ],
+      "correctIndex": 0,
+      "claim": "view",
+      "id": "grefsenkollen_q01",
+      "explanation": "Oslofjorden.",
+      "scope": "utsikt_og_tur"
+    },
+    {
+      "q": "Hvilket skianlegg nevnes i turbeskrivelsens utsyn?",
+      "options": [
+        "Holmenkollen",
+        "Granåsen",
+        "Lysgårdsbakkene"
+      ],
+      "correctIndex": 0,
+      "claim": "view",
+      "id": "grefsenkollen_q02",
+      "explanation": "Holmenkollen.",
+      "scope": "utsikt_og_tur"
+    },
+    {
+      "q": "Hva er lengden én vei for kildens tur?",
+      "options": [
+        "3,1 km",
+        "8,4 km",
+        "12 km"
+      ],
+      "correctIndex": 0,
+      "claim": "route",
+      "id": "grefsenkollen_q03",
+      "explanation": "3,1 km.",
+      "scope": "utsikt_og_tur"
+    },
+    {
+      "q": "Hva betyr de oppgitte 140 høydemeterne?",
+      "options": [
+        "Rutens høydeforskjell",
+        "Toppens høyde over havet",
+        "Restaurantens høyde"
+      ],
+      "correctIndex": 0,
+      "claim": "route",
+      "id": "grefsenkollen_q04",
+      "explanation": "Rutens høydeforskjell.",
+      "scope": "utsikt_og_tur"
+    },
+    {
+      "q": "Hvilket materiale preger sportsstua?",
+      "options": [
+        "Laftet tømmer",
+        "Stålplater",
+        "Glassblokker"
+      ],
+      "correctIndex": 0,
+      "claim": "timber",
+      "id": "grefsenkollen_q05",
+      "explanation": "Laftet tømmer.",
+      "scope": "utfartshistorie_ved_toppen"
+    },
+    {
+      "q": "Hvem bygde sportsstua ifølge historikken?",
+      "options": [
+        "Ringnes",
+        "NSB",
+        "Postverket"
+      ],
+      "correctIndex": 0,
+      "claim": "timber",
+      "id": "grefsenkollen_q06",
+      "explanation": "Ringnes.",
+      "scope": "utfartshistorie_ved_toppen"
+    },
+    {
+      "q": "Hvordan ble materialer fraktet før veien kom?",
+      "options": [
+        "Med hester",
+        "Med taubane",
+        "Med helikopter"
+      ],
+      "correctIndex": 0,
+      "claim": "transport",
+      "id": "grefsenkollen_q07",
+      "explanation": "Med hester.",
+      "scope": "utfartshistorie_ved_toppen"
+    },
+    {
+      "q": "Hvilken funksjon fikk stedet under okkupasjonen?",
+      "options": [
+        "Radio- og peilestasjon",
+        "Skipsverft",
+        "Kornmølle"
+      ],
+      "correctIndex": 0,
+      "claim": "war",
+      "id": "grefsenkollen_q08",
+      "explanation": "Radio- og peilestasjon.",
+      "scope": "utfartshistorie_ved_toppen"
+    },
+    {
+      "q": "Hvilken festival knyttes til toppen?",
+      "options": [
+        "OverOslo",
+        "Øyafestivalen",
+        "Inferno"
+      ],
+      "correctIndex": 0,
+      "claim": "festival",
+      "id": "grefsenkollen_q09",
+      "explanation": "OverOslo.",
+      "scope": "utfartshistorie_ved_toppen"
+    },
+    {
+      "q": "Når ble OverOslo først arrangert ifølge historikken?",
+      "options": [
+        "2011",
+        "1981",
+        "1951"
+      ],
+      "correctIndex": 0,
+      "claim": "festival",
+      "id": "grefsenkollen_q10",
+      "explanation": "2011.",
+      "scope": "utfartshistorie_ved_toppen"
+    },
+    {
+      "id": "grefsenkollen_q11",
+      "q": "Hvilken markadel ligger Grefsenåsen i?",
+      "options": [
+        "Lillomarka",
+        "Vestmarka",
+        "Østmarka"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_7",
+      "explanation": "Grefsenåsen ligger sørvest i Lillomarka.",
+      "scope": "grefsenasen_omrade"
+    },
+    {
+      "id": "grefsenkollen_q12",
+      "q": "Hvilken gård hadde åsen som gårdsskog?",
+      "options": [
+        "Østre Grefsen",
+        "Bogstad",
+        "Abildsø"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_8",
+      "explanation": "Området var gårdsskog til Østre Grefsen.",
+      "scope": "grefsenasen_omrade"
+    },
+    {
+      "id": "grefsenkollen_q13",
+      "q": "Hva het naturparkprosjektet her?",
+      "options": [
+        "Grefsenåsen naturpark",
+        "Sognsvann badeland",
+        "Ekeberg naturpark"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_9",
+      "explanation": "Naturparken var et kommunalt friluftsprosjekt.",
+      "scope": "grefsenasen_omrade"
+    },
+    {
+      "id": "grefsenkollen_q14",
+      "q": "Hva ble Trollvann tilrettelagt for?",
+      "options": [
+        "Bading",
+        "Godshavn",
+        "Flyplass"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_10",
+      "explanation": "Rensing og oppdemming skulle gi badeplass.",
+      "scope": "grefsenasen_omrade"
+    },
+    {
+      "id": "grefsenkollen_q15",
+      "q": "Hvilken bekk har utspring i åsen?",
+      "options": [
+        "Sandakerbekken",
+        "Alna",
+        "Hoffselva"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_11",
+      "explanation": "Sandakerbekken begynner i Grefsenåsen.",
+      "scope": "grefsenasen_omrade"
+    },
+    {
+      "id": "grefsenkollen_q16",
+      "q": "Hva minner Uteliggerhytta i åsen om?",
+      "options": [
+        "Boligmangel etter krigen",
+        "Middelaldergruvedrift",
+        "Vikingtidens handel"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_12",
+      "explanation": "Hytta er et spor etter boligmangel.",
+      "scope": "grefsenasen_omrade"
+    },
+    {
+      "id": "grefsenkollen_q17",
+      "q": "Hvem tegnet sportsstua?",
+      "options": [
+        "Sverre Poulsen",
+        "Lars Backer",
+        "Henrik Bull"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_13",
+      "explanation": "Sverre Poulsen var arkitekten.",
+      "scope": "restaurantens_historie"
+    },
+    {
+      "id": "grefsenkollen_q18",
+      "q": "Hvilket sted hadde samband med observasjonsposten?",
+      "options": [
+        "Korsvolltoppen",
+        "Oscarsborg",
+        "Gaustatoppen"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_14",
+      "explanation": "Sambandet gikk til Korsvolltoppen.",
+      "scope": "restaurantens_historie"
+    },
+    {
+      "id": "grefsenkollen_q19",
+      "q": "Hvor lå sambandsposten i bygningen?",
+      "options": [
+        "Første etasje",
+        "Kjelleren",
+        "Et frittstående naust"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_15",
+      "explanation": "Posten lå i restaurantens første etasje.",
+      "scope": "restaurantens_historie"
+    },
+    {
+      "id": "grefsenkollen_q20",
+      "q": "Hvem overtok anlegget etter frigjøringen?",
+      "options": [
+        "Milorg",
+        "NSB",
+        "Televerket"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_16",
+      "explanation": "Milorg overtok etter frigjøringen.",
+      "scope": "restaurantens_historie"
+    },
+    {
+      "id": "grefsenkollen_q21",
+      "q": "Hvilken funksjon hadde antennene under krigen?",
+      "options": [
+        "Samband",
+        "Vannforsyning",
+        "Kornlagring"
+      ],
+      "correctIndex": 0,
+      "claim": "additional_17",
+      "explanation": "Antennene inngikk i sambandsanlegget.",
+      "scope": "restaurantens_historie"
+    }
+  ],
+  "quizDraftProfile": {
+    "profile": "narrow",
+    "sets": [
+      [
+        "grefsenkollen_q01",
+        "grefsenkollen_q02",
+        "grefsenkollen_q03",
+        "grefsenkollen_q04",
+        "grefsenkollen_q05",
+        "grefsenkollen_q06",
+        "grefsenkollen_q07"
+      ],
+      [
+        "grefsenkollen_q08",
+        "grefsenkollen_q09",
+        "grefsenkollen_q10",
+        "grefsenkollen_q11",
+        "grefsenkollen_q12",
+        "grefsenkollen_q13",
+        "grefsenkollen_q14"
+      ],
+      [
+        "grefsenkollen_q15",
+        "grefsenkollen_q16",
+        "grefsenkollen_q17",
+        "grefsenkollen_q18",
+        "grefsenkollen_q19",
+        "grefsenkollen_q20",
+        "grefsenkollen_q21"
+      ]
+    ],
+    "status": "editorial_draft_not_runtime_validated",
+    "scopeBoundary": "Nærliggende ås og restaurant merkes eksplisitt; historien hevdes ikke å ha skjedd på det nøyaktige OSM-utsiktspunktet."
   }
 }
