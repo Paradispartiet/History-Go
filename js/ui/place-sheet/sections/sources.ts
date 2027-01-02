@@ -17,6 +17,7 @@ type MapIllustrationCredit = {
 
 type PlaceSheetSourcesRuntime = Window & typeof globalThis & {
   HGPlaceMapLogos?: { load?: () => Promise<void>; getCredit?: (id: string) => MapIllustrationCredit | null };
+  HGPlaceSnlLinks?: { get: (id: string) => string | null };
   PLACES?: PlaceLike[];
   HGPlaceOpen?: { getPlace?: (place: unknown) => PlaceLike | null };
   HG_I18N?: {
@@ -195,7 +196,9 @@ function renderSourceView(place: PlaceLike, articles: SourceLike[] = []): string
     text(place?.for_na?.beforeImageMeta?.sourcePage || place?.for_na?.beforeImageMeta?.sourceUrl || place?.for_na?.before_image_meta?.sourcePage || place?.for_na?.before_image_meta?.sourceUrl),
     text(place?.for_na?.nowImageMeta?.sourcePage || place?.for_na?.nowImageMeta?.sourceUrl || place?.for_na?.now_image_meta?.sourcePage || place?.for_na?.now_image_meta?.sourceUrl)
   ].map(url => ({ type: "image_source", label: "Bilde- og sammenligningskilde", url: safeHttpsUrl(url) }));
-  const links: SourceLink[] = uniqueBy([...configuredLinks, ...beforeAfterLinks].filter(link => link.url), link => link.url);
+  const snlUrl = safeHttpsUrl(runtime.HGPlaceSnlLinks?.get(text(place.id)));
+  const snlLinks: SourceLink[] = snlUrl ? [{ type: "source", label: "Store norske leksikon", url: snlUrl }] : [];
+  const links: SourceLink[] = uniqueBy([...configuredLinks, ...beforeAfterLinks, ...snlLinks].filter(link => link.url), link => link.url);
   const photos = links.filter(link =>
     link.type === "image_source" && link.previewImage && link.credit && sourcePhotoLicenses.has(link.license));
   const illustrations = links.filter(editorialSource);

@@ -168,3 +168,22 @@ test("original explanatory figures have a separate, safely gated source-gallery 
  assert.equal(dom.window.document.querySelectorAll("img").length,2);
  } finally {dom.window.close();}
 });
+
+
+test("verified SNL link is rendered without duplicates or guessing", () => {
+  const dom = new JSDOM("<!doctype html><html><body></body></html>", {url:"https://history-go.test/",runScripts:"outside-only"});
+  dom.window.eval(fs.readFileSync("js/place-snl-links.js","utf8"));
+  dom.window.eval(runtimeSource);
+  const render=dom.window.HGPlaceSheetSections.sources.renderHtml;
+  const url="https://snl.no/Heddal_stavkirke";
+  dom.window.document.body.innerHTML=render({id:"heddal_stavkirke"});
+  const link=dom.window.document.querySelector('a[href="'+url+'"]');
+  assert.ok(link);
+  assert.equal(link.target,"_blank");
+  assert.equal(link.rel,"noopener noreferrer");
+  dom.window.document.body.innerHTML=render({id:"heddal_stavkirke",externalLinks:[{type:"source",label:"Eksisterende kilde",url}]});
+  assert.equal(dom.window.document.querySelectorAll('a[href="'+url+'"]').length,1);
+  dom.window.document.body.innerHTML=render({id:"unknown-place"});
+  assert.equal(dom.window.document.querySelector('a[href*="snl.no"]'),null);
+  dom.window.close();
+});
