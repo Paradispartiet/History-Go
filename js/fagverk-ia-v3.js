@@ -296,7 +296,9 @@
     const chapterId = text(params.get('chapter'));
     const placeId = text(params.get('place'));
 
-    if (!subjectId || domainId || emneId || chapterId || params.has('universityArea') || params.has('universityTopic')) return;
+    if (!subjectId || domainId || emneId || chapterId) return;
+    // University article/area routes use the existing canonical detail surface.
+    if (params.has('universityArea') || params.has('universityTopic')) return;
 
     try {
       await waitForBaseRender();
